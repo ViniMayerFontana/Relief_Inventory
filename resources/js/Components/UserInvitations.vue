@@ -64,7 +64,8 @@ onMounted(load);
 						· open until {{ when(i.expires_at) }}
 					</span>
 				</span>
-				<span class="flex gap-2">
+<!-- flex-wrap: longer pt-BR button captions shouldn't overflow the list row -->
+				<span class="flex flex-wrap gap-2">
 					<SecondaryButton :disabled="busy" @click="resend(i)">{{ i.source === 'restore' ? $t('Commons.button.email_invitation') : $t('Commons.button.resend') }}</SecondaryButton>
 					<SecondaryButton :disabled="busy" @click="withdraw(i)">{{ $t('Commons.button.withdraw', {}) }}</SecondaryButton>
 				</span>

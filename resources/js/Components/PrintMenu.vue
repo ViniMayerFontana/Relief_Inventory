@@ -484,6 +484,8 @@ export default {
 	justify-content: flex-end;
 	gap: 10px;
 	margin-top: 18px;
+	/* pt-BR captions are longer; wrap instead of overflowing the dialog */
+	flex-wrap: wrap;
 }
 .pm_dot {
 	width: 9px;

@@ -174,7 +174,8 @@ function historyEntries(report) {
 					: (composing.reopening ? 'Required: why is this being reopened?' : (['review', 'resolved'].includes(composing.status) ? 'Required: what was done or decided' : 'Optional note to the reporter'))"
 			></textarea>
 			<div v-if="error" class="text-red-700 text-xs">{{ error }}</div>
-			<div class="flex gap-2">
+<!-- flex-wrap: pt-BR button captions run longer than EN -->
+			<div class="flex flex-wrap gap-2">
 				<PrimaryButton @click="onConfirmCompose">
 					{{ composing.isNote ? $t('Commons.button.add_note') : (composing.reopening ? $t('Commons.button.reopen') : actionLabels[composing.status]) }}
 				</PrimaryButton>
@@ -182,7 +183,7 @@ function historyEntries(report) {
 			</div>
 		</div>
 
-		<div v-else-if="report.status !== 'resolved'" class="mt-3 pl-4 flex gap-4 text-xs">
+		<div v-else-if="report.status !== 'resolved'" class="mt-3 pl-4 flex flex-wrap gap-4 text-xs">
 			<button class="text-blue-600 underline" @click="onStartNote(report)">
 				{{ $t('Components.button.add_note', {}) }}
 			</button>

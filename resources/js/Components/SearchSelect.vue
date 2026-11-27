@@ -522,13 +522,17 @@ export default {
 	display: flex;
 	gap: 0.6em;
 	align-items: baseline;
-	white-space: nowrap;
+	/* was nowrap: long pt-BR option names overflowed the 26rem dropdown */
+	white-space: normal;
 }
 .ss_secondary {
 	color: #666;
 	font-size: 0.9em;
 	overflow: hidden;
 	text-overflow: ellipsis;
+	/* keep the secondary on one line (ellipsis intent) while the primary wraps */
+	white-space: nowrap;
+	min-width: 0;
 }
 .ss_option:hover,
 .ss_highlighted {

@@ -325,5 +325,7 @@ export default {
 	display: flex;
 	gap: 10px;
 	margin-top: 14px;
+	/* pt-BR captions are longer; wrap instead of overflowing the modal */
+	flex-wrap: wrap;
 }
 </style>

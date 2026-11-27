@@ -97,7 +97,8 @@ export default {
 }
 .pt_link {
 	text-decoration: underline;
-	white-space: nowrap;
+	/* was nowrap: a long pt-BR link overflowed the 380px toast */
+	overflow-wrap: anywhere;
 }
 .pt_close {
 	background: none;
