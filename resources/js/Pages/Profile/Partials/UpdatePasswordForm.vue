@@ -45,7 +45,7 @@ const updatePassword = () => {
             </p>
         </header>
 
-        <form @submit.prevent="updatePassword" class="mt-6 space-y-6">
+        <form class="mt-6 space-y-6" @submit.prevent="updatePassword">
             <div>
                 <InputLabel for="current_password" :value="$t('Commons.label.current_password')" />
 
@@ -58,10 +58,7 @@ const updatePassword = () => {
                     autocomplete="current-password"
                 />
 
-                <InputError
-                    :message="form.errors.current_password"
-                    class="mt-2"
-                />
+                <InputError :message="form.errors.current_password" class="mt-2" />
             </div>
 
             <div>
@@ -80,10 +77,7 @@ const updatePassword = () => {
             </div>
 
             <div>
-                <InputLabel
-                    for="password_confirmation"
-                    :value="$t('Commons.title.confirm_password')"
-                />
+                <InputLabel for="password_confirmation" :value="$t('Commons.title.confirm_password')" />
 
                 <TextInput
                     id="password_confirmation"
@@ -93,10 +87,7 @@ const updatePassword = () => {
                     autocomplete="new-password"
                 />
 
-                <InputError
-                    :message="form.errors.password_confirmation"
-                    class="mt-2"
-                />
+                <InputError :message="form.errors.password_confirmation" class="mt-2" />
             </div>
 
             <div class="flex items-center gap-4">
@@ -108,10 +99,7 @@ const updatePassword = () => {
                     leave-active-class="transition ease-in-out"
                     leave-to-class="opacity-0"
                 >
-                    <p
-                        v-if="form.recentlySuccessful"
-                        class="text-sm text-gray-600"
-                    >
+                    <p v-if="form.recentlySuccessful" class="text-sm text-gray-600">
                         {{ $t('Pages.Profile.Partials.text.saved', {}) }}
                     </p>
                 </Transition>

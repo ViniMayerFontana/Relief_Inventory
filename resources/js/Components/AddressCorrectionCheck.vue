@@ -32,70 +32,77 @@
 import Modal from '@/Components/Modal.vue';
 
 defineProps({
-	status: { type: String, default: 'idle' },
-	casingOnly: { type: Boolean, default: false },
-	entered: { type: Object, default: () => ({}) },
-	suggested: { type: Object, default: () => ({}) },
+    status: { type: String, default: 'idle' },
+    casingOnly: { type: Boolean, default: false },
+    entered: { type: Object, default: () => ({}) },
+    suggested: { type: Object, default: () => ({}) },
 });
 
 defineEmits(['accept', 'keep']);
 </script>
 
 <template>
-	<p v-if="status === 'checking'" class="acc_checking">{{ $t('Components.text.looking_up_address', {}) }}</p>
-	<Modal :show="status === 'ready'" @close="$emit('keep')">
-		<div class="acc_body">
-			<h2 class="acc_title">{{ $t('Commons.heading.confirm_address', {}) }}</h2>
-			<template v-if="casingOnly">
-				<p class="acc_line">{{ $t('Commons.text.corrected', {}) }} <strong>{{ suggested.address }}</strong></p>
-				<div class="acc_actions">
-					<button type="button" class="ri_defaultbutton" @click="$emit('accept')">{{ $t('Commons.button.accept_address', {}) }}</button>
-					<button type="button" class="ri_formbutton" @click="$emit('keep')">{{ $t('Components.button.keep_as_typed', {}) }}</button>
-				</div>
-			</template>
-			<template v-else>
-				<p class="acc_line">{{ $t('Components.text.geocodio_found_a_different', {}) }}</p>
-				<div class="acc_actions acc_actions_stacked">
-					<button type="button" class="ri_defaultbutton" @click="$emit('accept')">
-						{{ $t('Commons.button.use_2') }} {{ suggested.address }}, {{ suggested.city }}, {{ suggested.state }} {{ suggested.zip }}
-					</button>
-					<button type="button" class="ri_formbutton" @click="$emit('keep')">
-						{{ $t('Commons.button.keep_2') }} {{ entered.address }}
-					</button>
-				</div>
-			</template>
-		</div>
-	</Modal>
+    <p v-if="status === 'checking'" class="acc_checking">{{ $t('Components.text.looking_up_address', {}) }}</p>
+    <Modal :show="status === 'ready'" @close="$emit('keep')">
+        <div class="acc_body">
+            <h2 class="acc_title">{{ $t('Commons.heading.confirm_address', {}) }}</h2>
+            <template v-if="casingOnly">
+                <p class="acc_line">
+                    {{ $t('Commons.text.corrected', {}) }} <strong>{{ suggested.address }}</strong>
+                </p>
+                <div class="acc_actions">
+                    <button type="button" class="ri_defaultbutton" @click="$emit('accept')">
+                        {{ $t('Commons.button.accept_address', {}) }}
+                    </button>
+                    <button type="button" class="ri_formbutton" @click="$emit('keep')">
+                        {{ $t('Components.button.keep_as_typed', {}) }}
+                    </button>
+                </div>
+            </template>
+            <template v-else>
+                <p class="acc_line">{{ $t('Components.text.geocodio_found_a_different', {}) }}</p>
+                <div class="acc_actions acc_actions_stacked">
+                    <button type="button" class="ri_defaultbutton" @click="$emit('accept')">
+                        {{ $t('Commons.button.use_2') }} {{ suggested.address }}, {{ suggested.city }},
+                        {{ suggested.state }} {{ suggested.zip }}
+                    </button>
+                    <button type="button" class="ri_formbutton" @click="$emit('keep')">
+                        {{ $t('Commons.button.keep_2') }} {{ entered.address }}
+                    </button>
+                </div>
+            </template>
+        </div>
+    </Modal>
 </template>
 
 <style scoped>
 .acc_checking {
-	color: #6b7280;
-	font-size: 0.85rem;
-	font-style: italic;
-	margin: 0.3em 0;
+    color: #6b7280;
+    font-size: 0.85rem;
+    font-style: italic;
+    margin: 0.3em 0;
 }
 .acc_body {
-	padding: 1.5em;
+    padding: 1.5em;
 }
 .acc_title {
-	font-size: 1.25rem;
-	font-weight: 700;
-	color: #111827;
-	margin: 0 0 0.8em;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.8em;
 }
 .acc_line {
-	margin: 0 0 0.8em;
-	font-size: 0.95rem;
-	color: #374151;
+    margin: 0 0 0.8em;
+    font-size: 0.95rem;
+    color: #374151;
 }
 .acc_actions {
-	display: flex;
-	gap: 0.6em;
-	flex-wrap: wrap;
+    display: flex;
+    gap: 0.6em;
+    flex-wrap: wrap;
 }
 .acc_actions_stacked {
-	flex-direction: column;
-	align-items: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
 }
 </style>

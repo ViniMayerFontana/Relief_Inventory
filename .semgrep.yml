@@ -1,0 +1,102 @@
+# Regras customizadas Semgrep — Relief Inventory (Guardian Quality Architect)
+# Escopo: app/ (PHP/Laravel) e resources/js (Vue). Regras genéricas vêm de --config auto.
+
+rules:
+  # ---------- PHP / Laravel ----------
+
+  - id: laravel-raw-query-no-bindings
+    languages: [php]
+    severity: WARNING
+    message: >
+      DB::raw / whereRaw sem bindings: risco de SQL injection. Prefira query builder
+      com bindings ou valide rigorosamente a interpolação.
+    paths:
+      include:
+        - app/**
+    patterns:
+      - pattern-either:
+          - pattern: DB::raw($sql)
+          - pattern: ->whereRaw($sql)
+          - pattern: ->orderByRaw($sql)
+          - pattern: ->selectRaw($sql)
+
+  - id: laravel-model-unguarded
+    languages: [php]
+    severity: WARNING
+    message: >
+      $guarded = [] desativa mass assignment protection no model.
+      Prefira $fillable explícito.
+    paths:
+      include:
+        - app/Models/**
+    patterns:
+      - pattern: |
+          protected $guarded = [];
+
+  - id: php-dangerous-functions
+    languages: [php]
+    severity: ERROR
+    message: >
+      unserialize(), eval(), shell_exec() são vetores clássicos de RCE/deserialização
+      insegura. Remova ou justifique com sanitização rigorosa.
+    paths:
+      include:
+        - app/**
+    pattern-either:
+      - pattern: unserialize(...)
+      - pattern: eval(...)
+      - pattern: shell_exec(...)
+
+  - id: laravel-path-traversal-backup-restore
+    languages: [php]
+    severity: WARNING
+    message: >
+      Uso de request input direto para montar caminhos em controllers de
+      backup/restore/artefatos. Valide com basename()/allowlist antes de usar.
+    paths:
+      include:
+        - app/Http/Controllers/**
+    pattern-either:
+      - pattern: storage_path($req->input(...))
+      - pattern: storage_path($req->...)
+      - pattern: Storage::delete($req->input(...))
+      - pattern: Storage::get($req->input(...))
+      - pattern: Storage::download($req->input(...))
+
+  # ---------- Vue ----------
+
+  - id: vue-v-html
+    languages: [generic]
+    severity: WARNING
+    message: >
+      v-html pode introduzir XSS. Use interpolação normal ou sanitize
+      (DOMPurify) antes de renderizar HTML de origem não confiável.
+    paths:
+      include:
+        - resources/js/**/*.vue
+    pattern: v-html
+
+  # ---------- Blade ----------
+
+  - id: blade-raw-echo
+    languages: [generic]
+    severity: WARNING
+    message: >
+      {!! !!} ignora escaping (XSS). Use {{ }} ou sanitize explicitamente.
+    paths:
+      include:
+        - resources/views/**/*.blade.php
+    pattern: "{!!"
+
+  - id: hardcoded-credentials
+    languages: [generic]
+    severity: ERROR
+    message: >
+      Possível credencial hardcoded (password/secret/api_key/token com valor
+      literal). Use .env / config().
+    paths:
+      include:
+        - app/**
+        - resources/js/**
+        - config/**
+    pattern-regex: (?i)(password|secret|api_key|apikey|access_token)\s*[:=]\s*['"][^'"\s]{8,}['"]

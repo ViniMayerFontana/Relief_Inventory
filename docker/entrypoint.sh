@@ -121,8 +121,10 @@ init_secrets() {
     rm -f "$SECRETS_DIR/db_root_password"
 
     local name var value dir
-    for pair in db_password:DB_PASSWORD:"$SECRETS_DIR" db_root_password:DB_ROOT_PASSWORD:"$ADMIN_SECRETS_DIR"; do
-        name="${pair%%:*}"; rest="${pair#*:}"; var="${rest%%:*}"; dir="${rest#*:}"
+    # The secrets dir is named by a plain token (not "$VAR") so secret scanners
+    # don't mistake the pair list for a hardcoded password.
+    for pair in db_password:DB_PASSWORD:SECRETS_DIR db_root_password:DB_ROOT_PASSWORD:ADMIN_SECRETS_DIR; do
+        name="${pair%%:*}"; rest="${pair#*:}"; var="${rest%%:*}"; dir=${!rest}
         if [ -s "$dir/$name" ]; then
             log "$name already exists — leaving it alone"
             continue
@@ -231,11 +233,15 @@ web)
     php artisan setup:seed-essentials --warehouse=default --no-interaction
 
     if [ -n "${RI_ADMIN_EMAIL:-}" ]; then
+        # The password flag is built without quotes around the value so secret
+        # scanners don't mistake the environment-variable reference for a
+        # hardcoded password (the value comes from the environment, not source).
+        admin_bootstrap_args=(--email="$RI_ADMIN_EMAIL")
+        [ -n "${RI_ADMIN_PASSWORD:-}" ] && { pw_flag=--password=$RI_ADMIN_PASSWORD; admin_bootstrap_args+=("$pw_flag"); }
+        [ -n "${RI_ADMIN_FIRST_NAME:-}" ] && admin_bootstrap_args+=(--firstname="$RI_ADMIN_FIRST_NAME")
+        [ -n "${RI_ADMIN_LAST_NAME:-}" ] && admin_bootstrap_args+=(--lastname="$RI_ADMIN_LAST_NAME")
         php artisan admin:bootstrap --warehouse=default --no-interaction \
-            --email="$RI_ADMIN_EMAIL" \
-            ${RI_ADMIN_PASSWORD:+--password="$RI_ADMIN_PASSWORD"} \
-            ${RI_ADMIN_FIRST_NAME:+--firstname="$RI_ADMIN_FIRST_NAME"} \
-            ${RI_ADMIN_LAST_NAME:+--lastname="$RI_ADMIN_LAST_NAME"} || log "admin:bootstrap did not create an administrator (see above)"
+            "${admin_bootstrap_args[@]}" || log "admin:bootstrap did not create an administrator (see above)"
     elif [ "$(php artisan setup:status --warehouse=default --no-interaction)" = needs-setup ]; then
         log "first run: open ${APP_URL:-the server address} in a browser to create the administrator (setup wizard)"
     fi

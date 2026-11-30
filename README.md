@@ -69,6 +69,17 @@ Building from source, running a development instance and running the tests are c
 [BUILDING.md](dev/BUILDING.md). The architecture and conventions are in
 [dev/README.md](dev/README.md) (doc map) and [CLAUDE.md](CLAUDE.md).
 
+### Security scanning (Semgrep)
+
+`npm run sec:semgrep` runs [Semgrep](https://semgrep.dev) with its recommended rules plus the project
+rules in [.semgrep.yml](.semgrep.yml). The Semgrep CLI is not bundled with the project; install it first:
+
+```bash
+pipx install semgrep
+# ou, via Docker:
+docker run --rm -v "%CD%:/src" semgrep/semgrep semgrep scan --config auto --config .semgrep.yml
+```
+
 # License
 
 ## Relief Inventory - Open Source Software

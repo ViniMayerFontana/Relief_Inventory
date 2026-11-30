@@ -29,116 +29,116 @@
 
 <script setup>
 const props = defineProps({
-	modelValue: {
-		default: null,
-	},
-	options: {
-		// [{ value, label, icon }] — icon is either an emoji/short text
-		// string, or an image path (anything starting with "/" or "http",
-		// matching the style of the Dashboard menu tile graphics under
-		// public/img/).
-		type: Array,
-		required: true,
-	},
-	enabled: {
-		type: Boolean,
-		default: true,
-	},
-	multiple: {
-		type: Boolean,
-		default: false,
-	},
+    modelValue: {
+        default: null,
+    },
+    options: {
+        // [{ value, label, icon }] — icon is either an emoji/short text
+        // string, or an image path (anything starting with "/" or "http",
+        // matching the style of the Dashboard menu tile graphics under
+        // public/img/).
+        type: Array,
+        required: true,
+    },
+    enabled: {
+        type: Boolean,
+        default: true,
+    },
+    multiple: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const emit = defineEmits(['update:modelValue']);
 
 function isImageIcon(icon) {
-	return typeof icon === 'string' && (icon.startsWith('/') || icon.startsWith('http'));
+    return typeof icon === 'string' && (icon.startsWith('/') || icon.startsWith('http'));
 }
 
 function isActive(value) {
-	return props.multiple ? (props.modelValue || []).includes(value) : props.modelValue === value;
+    return props.multiple ? (props.modelValue || []).includes(value) : props.modelValue === value;
 }
 
 function select(value) {
-	if (!props.multiple) {
-		emit('update:modelValue', value);
-		return;
-	}
-	const current = props.modelValue || [];
-	const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
-	emit('update:modelValue', next);
+    if (!props.multiple) {
+        emit('update:modelValue', value);
+        return;
+    }
+    const current = props.modelValue || [];
+    const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
+    emit('update:modelValue', next);
 }
 </script>
 
 <template>
-	<div class="tileselect_group ri_formcontrol">
-		<button
-			v-for="option in options"
-			:key="option.value"
-			type="button"
-			class="tileselect_tile"
-			:class="{ tileselect_tile_active: isActive(option.value) }"
-			:disabled="!enabled"
-			@click="select(option.value)"
-		>
-			<img v-if="isImageIcon(option.icon)" :src="option.icon" :alt="option.label" class="tileselect_iconimg" />
-			<span v-else class="tileselect_icon">{{ option.icon }}</span>
-			<span class="tileselect_label">{{ option.label }}</span>
-		</button>
-	</div>
+    <div class="tileselect_group ri_formcontrol">
+        <button
+            v-for="option in options"
+            :key="option.value"
+            type="button"
+            class="tileselect_tile"
+            :class="{ tileselect_tile_active: isActive(option.value) }"
+            :disabled="!enabled"
+            @click="select(option.value)"
+        >
+            <img v-if="isImageIcon(option.icon)" :src="option.icon" :alt="option.label" class="tileselect_iconimg" />
+            <span v-else class="tileselect_icon">{{ option.icon }}</span>
+            <span class="tileselect_label">{{ option.label }}</span>
+        </button>
+    </div>
 </template>
 
 <style scoped>
 .tileselect_group {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-	gap: 0.5em;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 0.5em;
 }
 .tileselect_tile {
-	width: 84px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: flex-start;
-	gap: 0.35em;
-	border: none;
-	border-radius: 10px;
-	background: transparent;
-	cursor: pointer;
-	padding: 0.4em;
-	text-align: center;
+    width: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.35em;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    padding: 0.4em;
+    text-align: center;
 }
 .tileselect_tile:disabled {
-	cursor: default;
-	opacity: 0.6;
+    cursor: default;
+    opacity: 0.6;
 }
 .tileselect_tile:hover:not(:disabled) {
-	background: #f3f4f6;
+    background: #f3f4f6;
 }
 .tileselect_icon {
-	font-size: 2.2rem;
-	line-height: 1;
+    font-size: 2.2rem;
+    line-height: 1;
 }
 .tileselect_iconimg {
-	width: 64px;
-	height: 64px;
-	object-fit: contain;
-	border-radius: 12px;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 12px;
 }
 .tileselect_label {
-	font-size: 0.75rem;
-	font-weight: bold;
-	color: #333;
-	line-height: 1.15;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #333;
+    line-height: 1.15;
 }
 .tileselect_tile_active {
-	background: #007bff;
+    background: #007bff;
 }
 .tileselect_tile_active .tileselect_label {
-	color: white;
+    color: white;
 }
 .tileselect_tile_active:hover:not(:disabled) {
-	background: #0056b3;
+    background: #0056b3;
 }
 </style>

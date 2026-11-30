@@ -13,10 +13,10 @@ import { injectScan, isTextField } from '@/scanInject';
 import { t } from '@/i18n';
 
 const props = defineProps({
-  target: { type: Function, default: null },
-  label: { type: String, default: () => t('Commons.text.scan') },
-  // Icon only, squared off on the left so it sits flush against the text box to its left.
-  compact: { type: Boolean, default: false },
+    target: { type: Function, default: null },
+    label: { type: String, default: () => t('Commons.text.scan') },
+    // Icon only, squared off on the left so it sits flush against the text box to its left.
+    compact: { type: Boolean, default: false },
 });
 
 const open = ref(false);
@@ -26,60 +26,101 @@ const hasCamera = typeof navigator !== 'undefined' && !!navigator.mediaDevices?.
 
 // Remember the last text field they were in; clicking the button moves focus onto the button itself.
 let lastField = null;
-function trackFocus(e) { if (isTextField(e.target)) lastField = e.target; }
+function trackFocus(e) {
+    if (isTextField(e.target)) lastField = e.target;
+}
 onMounted(() => document.addEventListener('focusin', trackFocus));
 onBeforeUnmount(() => document.removeEventListener('focusin', trackFocus));
 
 function begin() {
-  error.value = null;
-  if (!hasCamera || !secure) {
-    error.value = !secure
-      ? t('Components.text.the_camera_only_works')
-      : t('Components.text.this_browser_has_no');
-    return;
-  }
-  open.value = true;
+    error.value = null;
+    if (!hasCamera || !secure) {
+        error.value = !secure ? t('Components.text.the_camera_only_works') : t('Components.text.this_browser_has_no');
+        return;
+    }
+    open.value = true;
 }
 
 async function onScanned(code) {
-  open.value = false;
-  await nextTick();
-  let el = null;
-  try { el = props.target ? props.target() : null; } catch (e) { el = null; }
-  el = el?.$el?.querySelector?.('input') ?? el; // a component instance → its input
-  if (!isTextField(el)) el = lastField && document.contains(lastField) ? lastField : null;
-  if (!injectScan(code, el)) error.value = t('Components.text.scanned_placeholder_but_there', { placeholder: code });
+    open.value = false;
+    await nextTick();
+    let el;
+    try {
+        el = props.target ? props.target() : null;
+    } catch (e) {
+        el = null;
+    }
+    el = el?.$el?.querySelector?.('input') ?? el; // a component instance → its input
+    if (!isTextField(el)) el = lastField && document.contains(lastField) ? lastField : null;
+    if (!injectScan(code, el)) error.value = t('Components.text.scanned_placeholder_but_there', { placeholder: code });
 }
 
 function onCameraError(message) {
-  open.value = false;
-  error.value = message;
+    open.value = false;
+    error.value = message;
 }
 </script>
 
 <template>
-  <span class="scanbtn">
-    <button type="button" class="ri_formbutton" :class="{ scanbtn_compact: compact }" :title="compact ? t('Components.text.scan_with_camera') : null" :aria-label="compact ? t('Components.text.scan_with_camera') : null" @click="begin">📷<template v-if="!compact"> {{ label }}</template></button>
-    <span v-if="error" class="scanbtn_error" role="alert">{{ error }}</span>
-    <Teleport to="body">
-      <div v-if="open" class="scanbtn_overlay" @click.self="open = false">
-        <div class="scanbtn_panel">
-          <QrScanner @scanned="onScanned" @error="onCameraError" />
-          <button type="button" class="ri_formbutton scanbtn_cancel" @click="open = false">{{ $t('Commons.button.cancel', {}) }}</button>
-        </div>
-      </div>
-    </Teleport>
-  </span>
+    <span class="scanbtn">
+        <button
+            type="button"
+            class="ri_formbutton"
+            :class="{ scanbtn_compact: compact }"
+            :title="compact ? t('Components.text.scan_with_camera') : null"
+            :aria-label="compact ? t('Components.text.scan_with_camera') : null"
+            @click="begin"
+        >
+            📷<template v-if="!compact"> {{ label }}</template>
+        </button>
+        <span v-if="error" class="scanbtn_error" role="alert">{{ error }}</span>
+        <Teleport to="body">
+            <div v-if="open" class="scanbtn_overlay" @click.self="open = false">
+                <div class="scanbtn_panel">
+                    <QrScanner @scanned="onScanned" @error="onCameraError" />
+                    <button type="button" class="ri_formbutton scanbtn_cancel" @click="open = false">
+                        {{ $t('Commons.button.cancel', {}) }}
+                    </button>
+                </div>
+            </div>
+        </Teleport>
+    </span>
 </template>
 
 <style scoped>
-.scanbtn { display: inline-block; }
-.scanbtn_compact { height: 100%; margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.scanbtn_error { margin-left: 0.5rem; color: #b00020; font-size: 0.85rem; }
-.scanbtn_overlay {
-  position: fixed; inset: 0; z-index: 10000; background: rgba(0, 0, 0, 0.85);
-  display: flex; align-items: center; justify-content: center; padding: 1rem;
+.scanbtn {
+    display: inline-block;
 }
-.scanbtn_panel { width: 100%; max-width: 680px; background: #fff; border-radius: 8px; padding: 1rem; text-align: center; }
-.scanbtn_cancel { margin-top: 0.75rem; }
+.scanbtn_compact {
+    height: 100%;
+    margin-left: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+.scanbtn_error {
+    margin-left: 0.5rem;
+    color: #b00020;
+    font-size: 0.85rem;
+}
+.scanbtn_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+.scanbtn_panel {
+    width: 100%;
+    max-width: 680px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+.scanbtn_cancel {
+    margin-top: 0.75rem;
+}
 </style>

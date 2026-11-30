@@ -1,0 +1,11 @@
+vendor/
+node_modules/
+public/
+storage/
+backups/
+launcher/
+print-client/
+rstation/
+package-lock.json
+composer.lock
+*.min.js

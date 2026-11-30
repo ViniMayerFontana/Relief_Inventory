@@ -32,24 +32,44 @@
         "codegraph:index": "codegraph index",
         "codegraph:status": "codegraph status",
         "codegraph:query": "codegraph query",
-        "husk:prepare": "husky || true"
+        "husk:prepare": "husky || true",
+        "postinstall": "patch-package",
+        "test:integration": "php artisan test --testsuite=Feature",
+        "lint": "eslint resources/js",
+        "lint:fix": "eslint resources/js --fix",
+        "format": "prettier --write \"resources/js/**/*.{js,vue,css}\"",
+        "format:check": "prettier --check \"resources/js/**/*.{js,vue,css}\"",
+        "sec:kguard": "npx kguard scan --fix",
+        "sec:kguard:check": "npx kguard scan",
+        "sec:semgrep": "semgrep scan --config auto --config .semgrep.yml --error"
     },
     "devDependencies": {
         "@colbymchenry/codegraph": "1.6.2",
+        "@eslint/js": "10.0.1",
         "@inertiajs/vue3": "2.0.3",
         "@tailwindcss/forms": "0.5.3",
         "@vitejs/plugin-vue": "5.2.1",
+        "ai-squeeze": "1.0.1",
         "autoprefixer": "10.4.12",
-        "axios": "1.7.9",
         "concurrently": "9.0.1",
+        "eslint": "10.15.0",
+        "eslint-config-prettier": "10.1.8",
+        "eslint-plugin-vue": "10.12.1",
+        "globals": "17.14.0",
         "husky": "9.1.7",
+        "kguard": "0.1.0",
         "laravel-vite-plugin": "1.2",
+        "lint-staged": "15.5.2",
+        "patch-package": "8.0.1",
         "postcss": "8.4.31",
+        "prettier": "3.10.1",
+        "prettier-plugin-tailwindcss": "0.8.1",
         "tailwindcss": "3.2.1",
         "vite": "6.2.0",
         "vue": "3.5.13"
     },
     "dependencies": {
+        "axios": "1.7.9",
         "chart.js": "4.6.1",
         "html2canvas": "1.4.1",
         "html5-qrcode": "2.3.8",
@@ -59,6 +79,12 @@
     },
     "overrides": {
         "postcss-selector-parser": "7.1.6"
+    },
+    "lint-staged": {
+        "resources/js/**/*.{js,vue}": [
+            "eslint --fix",
+            "prettier --write"
+        ]
     },
     "allowScripts": {
         "esbuild@0.25.0": true

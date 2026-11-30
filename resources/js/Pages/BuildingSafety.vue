@@ -29,56 +29,61 @@ import { Head } from '@inertiajs/vue3';
 </script>
 
 <template>
-	<Head :title="$t('Pages.title.who_s_in_the')" />
-	<AuthenticatedLayout>
-		<div class="bs_page">
-			<h1 class="bs_title">{{ $t('Pages.heading.who_s_in_the', {}) }}</h1>
+    <Head :title="$t('Pages.title.who_s_in_the')" />
+    <AuthenticatedLayout>
+        <div class="bs_page">
+            <h1 class="bs_title">{{ $t('Pages.heading.who_s_in_the', {}) }}</h1>
 
-			<p v-if="loading" class="bs_hint">{{ $t('Commons.button.loading', {}) }}</p>
-			<p v-else-if="error" class="bs_error">{{ error }}</p>
+            <p v-if="loading" class="bs_hint">{{ $t('Commons.button.loading', {}) }}</p>
+            <p v-else-if="error" class="bs_error">{{ error }}</p>
 
-			<template v-else-if="rollCall">
-				<div class="bs_rollcall_banner">
-					<strong>{{ $t('Pages.text.active_roll_call', {}) }}</strong> {{ $t('Commons.text.started') }} {{ formatTime(rollCall.started_at) }}.
-					{{ rollCall.confirmed_count }} of {{ rollCall.total }} {{ $t('Pages.text.accounted_for') }}
-				</div>
-				<p class="bs_hint">
-					{{ $t('Pages.text.as_people_respond_have', {}) }}
-				</p>
+            <template v-else-if="rollCall">
+                <div class="bs_rollcall_banner">
+                    <strong>{{ $t('Pages.text.active_roll_call', {}) }}</strong> {{ $t('Commons.text.started') }}
+                    {{ formatTime(rollCall.started_at) }}. {{ rollCall.confirmed_count }} of {{ rollCall.total }}
+                    {{ $t('Pages.text.accounted_for') }}
+                </div>
+                <p class="bs_hint">
+                    {{ $t('Pages.text.as_people_respond_have', {}) }}
+                </p>
 
-				<button class="ri_formbutton" :disabled="refreshing" @click="load">{{ $t('Commons.button.refresh', {}) }}</button>
+                <button class="ri_formbutton" :disabled="refreshing" @click="load">
+                    {{ $t('Commons.button.refresh', {}) }}
+                </button>
 
-				<div class="bs_list">
-					<button
-						v-for="person in rollCall.roster"
-						:key="person.id"
-						type="button"
-						class="bs_row"
-						:class="{ bs_row_confirmed: person.confirmed }"
-						:disabled="person.confirmed || confirming === person.id"
-						@click="confirm(person)"
-					>
-						<span>{{ person.name }}</span>
-						<span v-if="person.confirmed" class="bs_row_badge">{{ $t('Commons.text.safe', {}) }}</span>
-						<span v-else class="bs_row_hint">{{ $t('Pages.text.tap_when_confirmed', {}) }}</span>
-					</button>
-				</div>
-			</template>
+                <div class="bs_list">
+                    <button
+                        v-for="person in rollCall.roster"
+                        :key="person.id"
+                        type="button"
+                        class="bs_row"
+                        :class="{ bs_row_confirmed: person.confirmed }"
+                        :disabled="person.confirmed || confirming === person.id"
+                        @click="confirm(person)"
+                    >
+                        <span>{{ person.name }}</span>
+                        <span v-if="person.confirmed" class="bs_row_badge">{{ $t('Commons.text.safe', {}) }}</span>
+                        <span v-else class="bs_row_hint">{{ $t('Pages.text.tap_when_confirmed', {}) }}</span>
+                    </button>
+                </div>
+            </template>
 
-			<template v-else>
-				<p class="bs_hint">{{ $t('Pages.text.no_active_roll_call', {}) }}</p>
-				<div class="bs_list">
-					<div v-for="person in occupants" :key="person.id" class="bs_row">
-						<span>{{ person.name }}</span>
-						<span class="bs_row_hint">
-							{{ $t('Commons.text.since') }} {{ formatTime(person.signed_in_at) }} — {{ person.why }}
-						</span>
-					</div>
-					<p v-if="occupants.length === 0" class="bs_hint">{{ $t('Pages.text.nobody_is_currently_signed', {}) }}</p>
-				</div>
-			</template>
-		</div>
-	</AuthenticatedLayout>
+            <template v-else>
+                <p class="bs_hint">{{ $t('Pages.text.no_active_roll_call', {}) }}</p>
+                <div class="bs_list">
+                    <div v-for="person in occupants" :key="person.id" class="bs_row">
+                        <span>{{ person.name }}</span>
+                        <span class="bs_row_hint">
+                            {{ $t('Commons.text.since') }} {{ formatTime(person.signed_in_at) }} — {{ person.why }}
+                        </span>
+                    </div>
+                    <p v-if="occupants.length === 0" class="bs_hint">
+                        {{ $t('Pages.text.nobody_is_currently_signed', {}) }}
+                    </p>
+                </div>
+            </template>
+        </div>
+    </AuthenticatedLayout>
 </template>
 
 <script>
@@ -86,113 +91,113 @@ import axios from 'axios';
 import { t } from '@/i18n';
 
 export default {
-	data() {
-		return {
-			loading: true,
-			refreshing: false,
-			error: null,
-			rollCall: null,
-			occupants: [],
-			confirming: null,
-		};
-	},
-	methods: {
-		formatTime(value) {
-			if (!value) return '';
-			return new Date(value).toLocaleString(undefined, { hour: 'numeric', minute: '2-digit' });
-		},
-		async load() {
-			this.refreshing = true;
-			this.error = null;
-			try {
-				const activeResponse = await axios.get('/json/building-safety/roll-calls/active');
-				this.rollCall = activeResponse.data.record;
-				if (!this.rollCall) {
-					const occupancyResponse = await axios.get('/json/building-safety/occupancy');
-					this.occupants = occupancyResponse.data.records;
-				}
-			} catch (e) {
-				this.error = t('Pages.text.could_not_load_building');
-			} finally {
-				this.loading = false;
-				this.refreshing = false;
-			}
-		},
-		async confirm(person) {
-			this.confirming = person.id;
-			try {
-				const response = await axios.post(
-					`/json/building-safety/roll-calls/${this.rollCall.id}/confirmations/${person.id}`
-				);
-				this.rollCall = response.data.record;
-			} catch (e) {
-				this.error = t('Pages.text.could_not_confirm_this');
-			} finally {
-				this.confirming = null;
-			}
-		},
-	},
-	mounted() {
-		this.load();
-	},
+    data() {
+        return {
+            loading: true,
+            refreshing: false,
+            error: null,
+            rollCall: null,
+            occupants: [],
+            confirming: null,
+        };
+    },
+    mounted() {
+        this.load();
+    },
+    methods: {
+        formatTime(value) {
+            if (!value) return '';
+            return new Date(value).toLocaleString(undefined, { hour: 'numeric', minute: '2-digit' });
+        },
+        async load() {
+            this.refreshing = true;
+            this.error = null;
+            try {
+                const activeResponse = await axios.get('/json/building-safety/roll-calls/active');
+                this.rollCall = activeResponse.data.record;
+                if (!this.rollCall) {
+                    const occupancyResponse = await axios.get('/json/building-safety/occupancy');
+                    this.occupants = occupancyResponse.data.records;
+                }
+            } catch (e) {
+                this.error = t('Pages.text.could_not_load_building');
+            } finally {
+                this.loading = false;
+                this.refreshing = false;
+            }
+        },
+        async confirm(person) {
+            this.confirming = person.id;
+            try {
+                const response = await axios.post(
+                    `/json/building-safety/roll-calls/${this.rollCall.id}/confirmations/${person.id}`,
+                );
+                this.rollCall = response.data.record;
+            } catch (e) {
+                this.error = t('Pages.text.could_not_confirm_this');
+            } finally {
+                this.confirming = null;
+            }
+        },
+    },
 };
 </script>
 
 <style scoped>
 .bs_page {
-	padding: 1em;
-	max-width: 640px;
+    padding: 1em;
+    max-width: 640px;
 }
 .bs_title {
-	font-size: 1.4rem;
-	font-weight: bold;
-	margin-bottom: 0.75em;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 0.75em;
 }
 .bs_hint {
-	color: #666;
-	margin: 0.75em 0;
+    color: #666;
+    margin: 0.75em 0;
 }
 .bs_error {
-	color: #b91c1c;
+    color: #b91c1c;
 }
 .bs_rollcall_banner {
-	background: #fef3c7;
-	border: 1px solid #f59e0b;
-	border-radius: 8px;
-	padding: 0.75em 1em;
-	margin-bottom: 0.5em;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 0.75em 1em;
+    margin-bottom: 0.5em;
 }
 .bs_list {
-	margin-top: 1em;
-	display: flex;
-	flex-direction: column;
-	gap: 0.5em;
+    margin-top: 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
 }
 .bs_row {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	border: 1px solid #d1d5db;
-	border-radius: 8px;
-	padding: 0.75em 1em;
-	background: white;
-	text-align: left;
-	font-size: 1rem;
-	cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0.75em 1em;
+    background: white;
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
 }
 button.bs_row:disabled {
-	cursor: default;
+    cursor: default;
 }
 .bs_row_confirmed {
-	background: #ecfdf5;
-	border-color: #10b981;
+    background: #ecfdf5;
+    border-color: #10b981;
 }
 .bs_row_badge {
-	color: #047857;
-	font-weight: bold;
+    color: #047857;
+    font-weight: bold;
 }
 .bs_row_hint {
-	color: #888;
-	font-size: 0.85rem;
+    color: #888;
+    font-size: 0.85rem;
 }
 </style>
