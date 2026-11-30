@@ -563,3 +563,44 @@ Todas as 11 issues foram abertas no repo upstream (github.com/VenMail/localizer)
 - [x] Issue 10 — extract pega strings de comentários → [#11](https://github.com/VenMail/localizer/issues/11)
 - [x] Issue 11 — segundo bloco <script> ignorado → [#12](https://github.com/VenMail/localizer/issues/12)
 - Anexo `dev/notes/I18N_GLOSSARY.md` ("Limitações conhecidas") referenciado nos corpos quando útil.
+
+---
+
+## Issue 12 (rascunho) — Config só em `package.json#aiI18n`; sem arquivo externo nem `--config`
+
+**Título (EN):**
+
+> `No external config file or --config flag: aiI18n settings must live in package.json`
+
+**Corpo (EN):**
+
+````markdown
+### What happens
+
+`@ai-localizer/core` `src/i18n/lib/projectConfig.js` → `getAiI18nConfig(projectRoot)`
+reads the settings exclusively from `readPackageJson(projectRoot).aiI18n`. There is no
+support for a dedicated config file (`ai-i18n.config.json`, `.ai-i18nrc.json`, …) and
+the CLI accepts no `--config` flag.
+
+This forces projects to keep the `aiI18n` block inside `package.json`, which is noisy
+for tools that treat `package.json` as tool-agnostic metadata and makes per-environment
+overrides impossible.
+
+### Expected
+
+Support a dedicated config file (e.g. `ai-i18n.config.json`, resolved from the project
+root) and/or a `--config <path>` flag, with `package.json#aiI18n` kept as a fallback.
+
+### Environment
+
+`@ai-localizer/cli` / `@ai-localizer/core` v0.1.1 (HEAD 6d478b3), Windows 11,
+Node v24.20.0.
+
+Happy to contribute a PR (Apache-2.0).
+````
+
+> **Nota local (2026-11-29):** por falta desse suporte, a configuração `aiI18n`
+> **permanece no `package.json`** deste repo — externalizá-la quebraria a CLI
+> (`getAiI18nConfig` não lê arquivo externo nem aceita `--config`). Reavaliar
+> quando/upstream implementar arquivo externo ou flag.
+

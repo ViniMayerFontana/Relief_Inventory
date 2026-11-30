@@ -54,9 +54,7 @@ const closeModal = () => {
 
         <Modal :show="confirmingUserDeletion" @close="closeModal">
             <div class="p-6">
-                <h2
-                    class="text-lg font-medium text-gray-900"
-                >
+                <h2 class="text-lg font-medium text-gray-900">
                     {{ $t('Pages.Profile.Partials.heading.are_you_sure_you', {}) }}
                 </h2>
 
@@ -65,11 +63,7 @@ const closeModal = () => {
                 </p>
 
                 <div class="mt-6">
-                    <InputLabel
-                        for="password"
-                        :value="$t('Commons.placeholder.password')"
-                        class="sr-only"
-                    />
+                    <InputLabel for="password" :value="$t('Commons.placeholder.password')" class="sr-only" />
 
                     <TextInput
                         id="password"

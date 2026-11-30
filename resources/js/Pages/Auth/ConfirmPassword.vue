@@ -30,9 +30,9 @@ const submit = () => {
                 <InputLabel for="password" :value="$t('Commons.placeholder.password')" />
                 <TextInput
                     id="password"
+                    v-model="form.password"
                     type="password"
                     class="mt-1 block w-full"
-                    v-model="form.password"
                     required
                     autocomplete="current-password"
                     autofocus
@@ -41,11 +41,7 @@ const submit = () => {
             </div>
 
             <div class="mt-4 flex justify-end">
-                <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
+                <PrimaryButton class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     {{ $t('Commons.button.confirm', {}) }}
                 </PrimaryButton>
             </div>

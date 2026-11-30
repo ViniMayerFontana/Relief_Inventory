@@ -150,6 +150,10 @@ button.ri_deletebutton.ri_confirming, a.ri_deletebutton.ri_confirming {
   display: flex;
   align-items: center;
   gap: var(--ri-action-gap);
+  /* pt-BR button captions run longer than EN; let the floated group wrap to a
+     second row instead of overflowing left over the page title. */
+  flex-wrap: wrap;
+  max-width: 100%;
 }
 
 button.ri_defaultbutton, button.ri_formbutton, button.ri_deletebutton,

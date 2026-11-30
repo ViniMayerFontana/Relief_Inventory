@@ -9,9 +9,9 @@ import StarDays from './DeliveryDays/StarDays.vue';
 import GridDays from './DeliveryDays/GridDays.vue';
 
 export default {
-	'delivery-days': {
-		cycle: CycleDays,
-		star: StarDays,
-		grid: GridDays,
-	},
+    'delivery-days': {
+        cycle: CycleDays,
+        star: StarDays,
+        grid: GridDays,
+    },
 };

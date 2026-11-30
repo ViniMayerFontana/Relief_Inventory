@@ -6,20 +6,13 @@ import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
-    <div
-        class="guest-splash relative flex min-h-screen flex-col items-center px-4 sm:px-0"
-    >
-        <Link
-            href="/"
-            class="absolute left-4 top-4 text-sm font-semibold text-indigo-600 hover:underline"
-        >
+    <div class="guest-splash relative flex min-h-screen flex-col items-center px-4 sm:px-0">
+        <Link href="/" class="absolute left-4 top-4 text-sm font-semibold text-indigo-600 hover:underline">
             &larr; Home
         </Link>
 
         <!-- The splash image carries the logo and name; the box starts below them. -->
-        <div
-            class="guest-box mb-8 w-full overflow-hidden bg-white px-6 py-4 shadow-md sm:max-w-md sm:rounded-lg"
-        >
+        <div class="guest-box mb-8 w-full overflow-hidden bg-white px-6 py-4 shadow-md sm:max-w-md sm:rounded-lg">
             <slot />
         </div>
     </div>

@@ -38,7 +38,11 @@ export function warehouseStorageKey(key) {
 // A JSON call refused because the tab is stale: send the tab to the page that explains it (an Inertia visit gets
 // the same through its own 409 + X-Inertia-Location handling).
 window.axios.interceptors.response.use(undefined, (error) => {
-    if (error?.response?.status === 409 && error.response.data?.warehouse_switched && !error.response.headers?.['x-inertia']) {
+    if (
+        error?.response?.status === 409 &&
+        error.response.data?.warehouse_switched &&
+        !error.response.headers?.['x-inertia']
+    ) {
         window.location.href = '/warehouse-switched';
     }
     return Promise.reject(error);
@@ -51,13 +55,13 @@ window.axios.interceptors.response.use(undefined, (error) => {
 // token (419): reload, which picks up a fresh token. Neither request ran,
 // and it never settles, so the page doesn't flash an error while leaving.
 window.axios.interceptors.response.use(undefined, (error) => {
-	if (error.response?.headers?.['x-ri-login-required']) {
-		window.location.assign('/login');
-		return new Promise(() => {});
-	}
-	if (error.response?.status === 419) {
-		window.location.reload();
-		return new Promise(() => {});
-	}
-	return Promise.reject(error);
+    if (error.response?.headers?.['x-ri-login-required']) {
+        window.location.assign('/login');
+        return new Promise(() => {});
+    }
+    if (error.response?.status === 419) {
+        window.location.reload();
+        return new Promise(() => {});
+    }
+    return Promise.reject(error);
 });

@@ -9,18 +9,18 @@ import { reactive } from 'vue';
 export const WEEK_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export function blankDays() {
-	return reactive(Object.fromEntries(WEEK_DAYS.map((day) => [day, 'no'])));
+    return reactive(Object.fromEntries(WEEK_DAYS.map((day) => [day, 'no'])));
 }
 
 export function resetDays(days) {
-	for (const day of WEEK_DAYS) days[day] = 'no';
+    for (const day of WEEK_DAYS) days[day] = 'no';
 }
 
 /** "Can accept: Tue, Wed, Thu · Preferred: Tue" — what the request would record. */
 export function summarize(days) {
-	const accepted = WEEK_DAYS.filter((day) => days[day] !== 'no');
-	if (!accepted.length) return 'No days chosen yet';
-	const canAccept = accepted.length === 7 ? 'Any day' : accepted.join(', ');
-	const pref = WEEK_DAYS.filter((day) => days[day] === 'pref');
-	return 'Can accept: ' + canAccept + (pref.length ? ' · Preferred: ' + pref.join(', ') : '');
+    const accepted = WEEK_DAYS.filter((day) => days[day] !== 'no');
+    if (!accepted.length) return 'No days chosen yet';
+    const canAccept = accepted.length === 7 ? 'Any day' : accepted.join(', ');
+    const pref = WEEK_DAYS.filter((day) => days[day] === 'pref');
+    return 'Can accept: ' + canAccept + (pref.length ? ' · Preferred: ' + pref.join(', ') : '');
 }
