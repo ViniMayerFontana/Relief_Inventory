@@ -1,0 +1,81 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.19.0
+2 info using node@v24.20.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\projects\Relief_Inventory\.npmrc
+5 silly config load:file:C:\Users\Vini\.npmrc
+6 silly config load:file:C:\Users\Vini\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm pack kguard
+8 verbose argv "pack" "kguard" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:C:\projects\Relief_Inventory\.npm-cache\_logs\2026-11-30T19_11_17_513Z-
+10 verbose logfile C:\projects\Relief_Inventory\.npm-cache\_logs\2026-11-30T19_11_17_513Z-debug-0.log
+11 silly logfile done cleaning log files
+12 http fetch GET 200 https://registry.npmjs.org/kguard 225ms (cache miss)
+13 http fetch GET 200 https://registry.npmjs.org/kguard 51ms (cache revalidated)
+14 http fetch GET 200 https://registry.npmjs.org/kguard/-/kguard-0.1.0.tgz 55ms (cache miss)
+15 notice
+16 notice package: kguard@0.1.0
+17 notice Tarball Contents
+18 notice 5.4kB README.md
+18 notice 260B dist/config.d.ts
+18 notice 3.1kB dist/config.js
+18 notice 2.8kB dist/config.js.map
+18 notice 209B dist/fix.d.ts
+18 notice 8.9kB dist/fix.js
+18 notice 8.4kB dist/fix.js.map
+18 notice 31B dist/index.d.ts
+18 notice 4.5kB dist/index.js
+18 notice 4.8kB dist/index.js.map
+18 notice 133B dist/pillars/config-integrity.d.ts
+18 notice 3.4kB dist/pillars/config-integrity.js
+18 notice 2.7kB dist/pillars/config-integrity.js.map
+18 notice 133B dist/pillars/credentials.d.ts
+18 notice 5.0kB dist/pillars/credentials.js
+18 notice 4.3kB dist/pillars/credentials.js.map
+18 notice 133B dist/pillars/health.d.ts
+18 notice 3.6kB dist/pillars/health.js
+18 notice 3.0kB dist/pillars/health.js.map
+18 notice 133B dist/pillars/secrets.d.ts
+18 notice 5.4kB dist/pillars/secrets.js
+18 notice 4.8kB dist/pillars/secrets.js.map
+18 notice 133B dist/pillars/supply-chain.d.ts
+18 notice 5.1kB dist/pillars/supply-chain.js
+18 notice 4.9kB dist/pillars/supply-chain.js.map
+18 notice 312B dist/scan.d.ts
+18 notice 4.1kB dist/scan.js
+18 notice 5.1kB dist/scan.js.map
+18 notice 936B dist/types.d.ts
+18 notice 44B dist/types.js
+18 notice 102B dist/types.js.map
+18 notice 405B dist/utils/git.d.ts
+18 notice 3.6kB dist/utils/git.js
+18 notice 4.0kB dist/utils/git.js.map
+18 notice 403B dist/utils/github.d.ts
+18 notice 2.2kB dist/utils/github.js
+18 notice 2.0kB dist/utils/github.js.map
+18 notice 236B dist/utils/hash.d.ts
+18 notice 510B dist/utils/hash.js
+18 notice 546B dist/utils/hash.js.map
+18 notice 292B dist/utils/patterns.d.ts
+18 notice 2.3kB dist/utils/patterns.js
+18 notice 1.5kB dist/utils/patterns.js.map
+18 notice 192B dist/utils/yaml.d.ts
+18 notice 555B dist/utils/yaml.js
+18 notice 715B dist/utils/yaml.js.map
+18 notice 1.0kB package.json
+19 notice Tarball Details
+20 notice name: kguard
+21 notice version: 0.1.0
+22 notice filename: kguard-0.1.0.tgz
+23 notice package size: 26.7 kB
+24 notice unpacked size: 112.3 kB
+25 notice shasum: 2d835817a8a538ee42cc15874c4eedfb3a8367aa
+26 notice integrity: sha512-+EFefIAkONCuf[...]wJiLfhMevrvpQ==
+27 notice total files: 47
+28 notice
+29 verbose cwd C:\projects\Relief_Inventory
+30 verbose os Windows_NT 10.0.26300
+31 verbose node v24.20.0
+32 verbose npm  v11.19.0
+33 verbose exit 0
+34 info ok

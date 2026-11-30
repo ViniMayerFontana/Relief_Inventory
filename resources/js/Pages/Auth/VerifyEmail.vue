@@ -19,9 +19,7 @@ const submit = () => {
     form.post(route('verification.send'));
 };
 
-const verificationLinkSent = computed(
-    () => props.status === 'verification-link-sent',
-);
+const verificationLinkSent = computed(() => props.status === 'verification-link-sent');
 </script>
 
 <template>
@@ -32,17 +30,11 @@ const verificationLinkSent = computed(
             {{ $t('Pages.Auth.text.thanks_for_signing_up', {}) }}
         </div>
 
-        <div
-            class="mb-4 text-sm font-medium text-green-600"
-            v-if="verificationLinkSent"
-        >
+        <div v-if="verificationLinkSent" class="mb-4 text-sm font-medium text-green-600">
             {{ $t('Pages.Auth.text.a_new_verification_link', {}) }}
         </div>
 
-        <div
-            class="mb-4 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-700"
-            v-if="email_error"
-        >
+        <div v-if="email_error" class="mb-4 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-700">
             <p class="font-medium">
                 {{ $t('Pages.Auth.text.we_couldn_t_send', {}) }}
             </p>
@@ -54,10 +46,7 @@ const verificationLinkSent = computed(
 
         <form @submit.prevent="submit">
             <div class="mt-4 flex items-center justify-between">
-                <PrimaryButton
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
+                <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     {{ $t('Pages.Auth.button.resend_verification_email', {}) }}
                 </PrimaryButton>
 

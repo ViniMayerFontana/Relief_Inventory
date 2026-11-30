@@ -19,126 +19,188 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
 defineProps({
-	warehouseName: { type: String, default: '' },
-	claimed: { type: Boolean, default: false },
-	locked: { type: Boolean, default: false },
+    warehouseName: { type: String, default: '' },
+    claimed: { type: Boolean, default: false },
+    locked: { type: Boolean, default: false },
 });
 
 // 'fresh' (set the warehouse up empty) or 'restore' (load a backup into it)
 const mode = ref('fresh');
 const codeForm = useForm({ code: '' });
 const form = useForm({
-	login: 'new',
-	first_name: '',
-	last_name: '',
-	email: '',
-	password: '',
-	password_confirmation: '',
-	example_data: false,
+    login: 'new',
+    first_name: '',
+    last_name: '',
+    email: '',
+    password: '',
+    password_confirmation: '',
+    example_data: false,
 });
 
 // The person who will run the warehouse, sent along when a restore is launched (the restore replaces the database, which holds the
 // session, so the server settles who they are first).
 const identity = computed(() => ({
-	login: form.login,
-	first_name: form.first_name,
-	last_name: form.last_name,
-	email: form.email,
-	password: form.password,
-	password_confirmation: form.password_confirmation,
+    login: form.login,
+    first_name: form.first_name,
+    last_name: form.last_name,
+    email: form.email,
+    password: form.password,
+    password_confirmation: form.password_confirmation,
 }));
-const identityReady = computed(() =>
-	form.first_name.trim() && form.last_name.trim() && /^\S+@\S+\.\S+$/.test(form.email) && form.password
-	&& (form.login === 'existing' || form.password === form.password_confirmation),
+const identityReady = computed(
+    () =>
+        form.first_name.trim() &&
+        form.last_name.trim() &&
+        /^\S+@\S+\.\S+$/.test(form.email) &&
+        form.password &&
+        (form.login === 'existing' || form.password === form.password_confirmation),
 );
 
 const submitCode = () => codeForm.post(route('activate.code'), { onFinish: () => codeForm.reset() });
-const submit = () => form.post(route('activate.setup'), { onFinish: () => form.reset('password', 'password_confirmation') });
+const submit = () =>
+    form.post(route('activate.setup'), { onFinish: () => form.reset('password', 'password_confirmation') });
 </script>
 
 <template>
-	<GuestLayout>
-		<Head :title="`Set up ${warehouseName}`" />
+    <GuestLayout>
+        <Head :title="`Set up ${warehouseName}`" />
 
-		<h1 class="text-lg font-semibold text-gray-900">{{ warehouseName }}</h1>
+        <h1 class="text-lg font-semibold text-gray-900">{{ warehouseName }}</h1>
 
-		<form v-if="!claimed" @submit.prevent="submitCode">
-			<p class="mt-1 text-sm text-gray-600">
-				{{ $t('Pages.Setup.text.this_warehouse_is_ready', {}) }}
-			</p>
-			<div class="mt-4">
-				<InputLabel for="code" :value="$t('Commons.label.setup_code')" />
-				<TextInput id="code" type="text" class="mt-1 block w-full font-mono uppercase" v-model="codeForm.code" autofocus autocomplete="off" placeholder="ABCDE-FGHJK" />
-				<InputError class="mt-2" :message="codeForm.errors.code" />
-				<p v-if="locked && !codeForm.errors.code" class="mt-2 text-xs text-amber-800">{{ $t('Pages.Setup.text.too_many_wrong_tries', {}) }}</p>
-			</div>
-			<div class="mt-6 flex justify-end">
-				<PrimaryButton :class="{ 'opacity-25': codeForm.processing }" :disabled="codeForm.processing">{{ $t('Commons.button.continue', {}) }}</PrimaryButton>
-			</div>
-		</form>
+        <form v-if="!claimed" @submit.prevent="submitCode">
+            <p class="mt-1 text-sm text-gray-600">
+                {{ $t('Pages.Setup.text.this_warehouse_is_ready', {}) }}
+            </p>
+            <div class="mt-4">
+                <InputLabel for="code" :value="$t('Commons.label.setup_code')" />
+                <TextInput
+                    id="code"
+                    v-model="codeForm.code"
+                    type="text"
+                    class="mt-1 block w-full font-mono uppercase"
+                    autofocus
+                    autocomplete="off"
+                    placeholder="ABCDE-FGHJK"
+                />
+                <InputError class="mt-2" :message="codeForm.errors.code" />
+                <p v-if="locked && !codeForm.errors.code" class="mt-2 text-xs text-amber-800">
+                    {{ $t('Pages.Setup.text.too_many_wrong_tries', {}) }}
+                </p>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <PrimaryButton :class="{ 'opacity-25': codeForm.processing }" :disabled="codeForm.processing">{{
+                    $t('Commons.button.continue', {})
+                }}</PrimaryButton>
+            </div>
+        </form>
 
-		<form v-else @submit.prevent="mode === 'fresh' ? submit() : null">
-			<p class="mt-1 text-sm text-gray-600">
-				{{ $t('Pages.Setup.text.code_accepted_who_will', {}) }}
-			</p>
+        <form v-else @submit.prevent="mode === 'fresh' ? submit() : null">
+            <p class="mt-1 text-sm text-gray-600">
+                {{ $t('Pages.Setup.text.code_accepted_who_will', {}) }}
+            </p>
 
-			<div class="mt-3 flex gap-4 text-sm">
-				<label class="flex items-center gap-2"><input type="radio" value="fresh" v-model="mode" /> {{ $t('Commons.label.start_empty', {}) }}</label>
-				<label class="flex items-center gap-2"><input type="radio" value="restore" v-model="mode" /> {{ $t('Pages.Setup.label.restore_a_backup_into', {}) }}</label>
-			</div>
+            <div class="mt-3 flex gap-4 text-sm">
+                <label class="flex items-center gap-2"
+                    ><input v-model="mode" type="radio" value="fresh" />
+                    {{ $t('Commons.label.start_empty', {}) }}</label
+                >
+                <label class="flex items-center gap-2"
+                    ><input v-model="mode" type="radio" value="restore" />
+                    {{ $t('Pages.Setup.label.restore_a_backup_into', {}) }}</label
+                >
+            </div>
 
-			<div class="mt-4 flex gap-4 text-sm">
-				<label class="flex items-center gap-2"><input type="radio" value="new" v-model="form.login" /> {{ $t('Pages.Setup.label.i_need_a_new', {}) }}</label>
-				<label class="flex items-center gap-2"><input type="radio" value="existing" v-model="form.login" /> {{ $t('Pages.Setup.label.i_already_have_a', {}) }}</label>
-			</div>
+            <div class="mt-4 flex gap-4 text-sm">
+                <label class="flex items-center gap-2"
+                    ><input v-model="form.login" type="radio" value="new" />
+                    {{ $t('Pages.Setup.label.i_need_a_new', {}) }}</label
+                >
+                <label class="flex items-center gap-2"
+                    ><input v-model="form.login" type="radio" value="existing" />
+                    {{ $t('Pages.Setup.label.i_already_have_a', {}) }}</label
+                >
+            </div>
 
-			<div class="mt-4 grid grid-cols-2 gap-3">
-				<div>
-					<InputLabel for="first_name" :value="$t('Commons.placeholder.first_name')" />
-					<TextInput id="first_name" type="text" class="mt-1 block w-full" v-model="form.first_name" autofocus autocomplete="given-name" />
-					<InputError class="mt-2" :message="form.errors.first_name" />
-				</div>
-				<div>
-					<InputLabel for="last_name" :value="$t('Commons.placeholder.last_name')" />
-					<TextInput id="last_name" type="text" class="mt-1 block w-full" v-model="form.last_name" autocomplete="family-name" />
-					<InputError class="mt-2" :message="form.errors.last_name" />
-				</div>
-			</div>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+                <div>
+                    <InputLabel for="first_name" :value="$t('Commons.placeholder.first_name')" />
+                    <TextInput
+                        id="first_name"
+                        v-model="form.first_name"
+                        type="text"
+                        class="mt-1 block w-full"
+                        autofocus
+                        autocomplete="given-name"
+                    />
+                    <InputError class="mt-2" :message="form.errors.first_name" />
+                </div>
+                <div>
+                    <InputLabel for="last_name" :value="$t('Commons.placeholder.last_name')" />
+                    <TextInput
+                        id="last_name"
+                        v-model="form.last_name"
+                        type="text"
+                        class="mt-1 block w-full"
+                        autocomplete="family-name"
+                    />
+                    <InputError class="mt-2" :message="form.errors.last_name" />
+                </div>
+            </div>
 
-			<div class="mt-4">
-				<InputLabel for="email" :value="$t('Commons.label.email_used_to_sign_in')" />
-				<TextInput id="email" type="email" class="mt-1 block w-full" v-model="form.email" autocomplete="username" />
-				<InputError class="mt-2" :message="form.errors.email" />
-			</div>
+            <div class="mt-4">
+                <InputLabel for="email" :value="$t('Commons.label.email_used_to_sign_in')" />
+                <TextInput
+                    id="email"
+                    v-model="form.email"
+                    type="email"
+                    class="mt-1 block w-full"
+                    autocomplete="username"
+                />
+                <InputError class="mt-2" :message="form.errors.email" />
+            </div>
 
-			<div class="mt-4">
-				<InputLabel for="password" :value="form.login === 'existing' ? 'Your password' : 'Password'" />
-				<TextInput id="password" type="password" class="mt-1 block w-full" v-model="form.password" :autocomplete="form.login === 'existing' ? 'current-password' : 'new-password'" />
-				<InputError class="mt-2" :message="form.errors.password" />
-			</div>
+            <div class="mt-4">
+                <InputLabel for="password" :value="form.login === 'existing' ? 'Your password' : 'Password'" />
+                <TextInput
+                    id="password"
+                    v-model="form.password"
+                    type="password"
+                    class="mt-1 block w-full"
+                    :autocomplete="form.login === 'existing' ? 'current-password' : 'new-password'"
+                />
+                <InputError class="mt-2" :message="form.errors.password" />
+            </div>
 
-			<div v-if="form.login === 'new'" class="mt-4">
-				<InputLabel for="password_confirmation" :value="$t('Commons.label.confirm_password_lower')" />
-				<TextInput id="password_confirmation" type="password" class="mt-1 block w-full" v-model="form.password_confirmation" autocomplete="new-password" />
-			</div>
+            <div v-if="form.login === 'new'" class="mt-4">
+                <InputLabel for="password_confirmation" :value="$t('Commons.label.confirm_password_lower')" />
+                <TextInput
+                    id="password_confirmation"
+                    v-model="form.password_confirmation"
+                    type="password"
+                    class="mt-1 block w-full"
+                    autocomplete="new-password"
+                />
+            </div>
 
-			<label v-if="mode === 'fresh'" class="mt-4 flex items-start gap-2 text-sm text-gray-700">
-				<input type="checkbox" class="mt-1" v-model="form.example_data" />
-				<span>{{ $t('Pages.Setup.text.load_example_data_fictional', {}) }}</span>
-			</label>
+            <label v-if="mode === 'fresh'" class="mt-4 flex items-start gap-2 text-sm text-gray-700">
+                <input v-model="form.example_data" type="checkbox" class="mt-1" />
+                <span>{{ $t('Pages.Setup.text.load_example_data_fictional', {}) }}</span>
+            </label>
 
-			<InputError class="mt-2" :message="form.errors.code" />
+            <InputError class="mt-2" :message="form.errors.code" />
 
-			<div v-if="mode === 'fresh'" class="mt-6 flex justify-end">
-				<PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-					{{ form.processing ? $t('Commons.button.setting_up') : $t('Commons.button.finish_setup') }}
-				</PrimaryButton>
-			</div>
+            <div v-if="mode === 'fresh'" class="mt-6 flex justify-end">
+                <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                    {{ form.processing ? $t('Commons.button.setting_up') : $t('Commons.button.finish_setup') }}
+                </PrimaryButton>
+            </div>
 
-			<div v-else class="mt-6">
-				<p v-if="!identityReady" class="text-sm text-amber-800">{{ $t('Pages.Setup.text.fill_in_who_will', {}) }}</p>
-				<RestoreBackup v-else base="/activate/restore" :identity="identity" @back="mode = 'fresh'" />
-			</div>
-		</form>
-	</GuestLayout>
+            <div v-else class="mt-6">
+                <p v-if="!identityReady" class="text-sm text-amber-800">
+                    {{ $t('Pages.Setup.text.fill_in_who_will', {}) }}
+                </p>
+                <RestoreBackup v-else base="/activate/restore" :identity="identity" @back="mode = 'fresh'" />
+            </div>
+        </form>
+    </GuestLayout>
 </template>

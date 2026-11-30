@@ -25,11 +25,11 @@ import ScanButton from '@/Components/ScanButton.vue';
 import axios from 'axios';
 import { t } from '@/i18n';
 
-const props = defineProps({
-	deviceApproved: { type: Boolean, required: true },
-	people: { type: Array, default: () => [] },
-	requireBadgeAndPin: { type: Boolean, default: false },
-	badgeLoginEnabled: { type: Boolean, default: false },
+defineProps({
+    deviceApproved: { type: Boolean, required: true },
+    people: { type: Array, default: () => [] },
+    requireBadgeAndPin: { type: Boolean, default: false },
+    badgeLoginEnabled: { type: Boolean, default: false },
 });
 
 const selectedPerson = ref(null);
@@ -46,152 +46,163 @@ const badgeEl = ref(null);
 const pinValue = computed(() => pinDigits.value.join(''));
 
 function selectPerson(person) {
-	selectedPerson.value = person;
-	pinDigits.value = ['', '', '', '', ''];
-	pinError.value = null;
-	nextTick(() => pinInputs.value[0]?.focus());
+    selectedPerson.value = person;
+    pinDigits.value = ['', '', '', '', ''];
+    pinError.value = null;
+    nextTick(() => pinInputs.value[0]?.focus());
 }
 
 function cancelSelection() {
-	selectedPerson.value = null;
-	pinDigits.value = ['', '', '', '', ''];
-	pinError.value = null;
+    selectedPerson.value = null;
+    pinDigits.value = ['', '', '', '', ''];
+    pinError.value = null;
 }
 
 function onDigitInput(index, event) {
-	const value = event.target.value.replace(/\D/g, '').slice(-1);
-	pinDigits.value[index] = value;
-	if (value && index < 4) {
-		nextTick(() => pinInputs.value[index + 1]?.focus());
-	}
-	if (pinValue.value.length === 5) {
-		submitPin();
-	}
+    const value = event.target.value.replace(/\D/g, '').slice(-1);
+    pinDigits.value[index] = value;
+    if (value && index < 4) {
+        nextTick(() => pinInputs.value[index + 1]?.focus());
+    }
+    if (pinValue.value.length === 5) {
+        submitPin();
+    }
 }
 
 function onDigitKeydown(index, event) {
-	if (event.key === 'Backspace' && !pinDigits.value[index] && index > 0) {
-		nextTick(() => pinInputs.value[index - 1]?.focus());
-	}
+    if (event.key === 'Backspace' && !pinDigits.value[index] && index > 0) {
+        nextTick(() => pinInputs.value[index - 1]?.focus());
+    }
 }
 
 async function submitPin() {
-	if (pinValue.value.length !== 5 || !selectedPerson.value) return;
-	pinSubmitting.value = true;
-	pinError.value = null;
-	try {
-		const response = await axios.post('/unlock/pin', {
-			person_id: selectedPerson.value.id,
-			pin: pinValue.value,
-		});
-		window.location.href = response.data.redirect || '/dashboard';
-	} catch (error) {
-		pinError.value = error.response?.data?.message || t('Pages.Auth.text.could_not_unlock_please');
-		pinDigits.value = ['', '', '', '', ''];
-		nextTick(() => pinInputs.value[0]?.focus());
-	} finally {
-		pinSubmitting.value = false;
-	}
+    if (pinValue.value.length !== 5 || !selectedPerson.value) return;
+    pinSubmitting.value = true;
+    pinError.value = null;
+    try {
+        const response = await axios.post('/unlock/pin', {
+            person_id: selectedPerson.value.id,
+            pin: pinValue.value,
+        });
+        window.location.href = response.data.redirect || '/dashboard';
+    } catch (error) {
+        pinError.value = error.response?.data?.message || t('Pages.Auth.text.could_not_unlock_please');
+        pinDigits.value = ['', '', '', '', ''];
+        nextTick(() => pinInputs.value[0]?.focus());
+    } finally {
+        pinSubmitting.value = false;
+    }
 }
 
 async function submitBadge() {
-	const code = badgeInput.value.trim();
-	if (!code) return;
-	badgeScanning.value = true;
-	badgeError.value = null;
-	try {
-		const response = await axios.post('/unlock/badge', { badge_code: code });
-		selectPerson(response.data.person);
-	} catch (error) {
-		badgeError.value = error.response?.data?.message || t('Pages.Auth.text.badge_not_recognized');
-	} finally {
-		badgeInput.value = '';
-		badgeScanning.value = false;
-	}
+    const code = badgeInput.value.trim();
+    if (!code) return;
+    badgeScanning.value = true;
+    badgeError.value = null;
+    try {
+        const response = await axios.post('/unlock/badge', { badge_code: code });
+        selectPerson(response.data.person);
+    } catch (error) {
+        badgeError.value = error.response?.data?.message || t('Pages.Auth.text.badge_not_recognized');
+    } finally {
+        badgeInput.value = '';
+        badgeScanning.value = false;
+    }
 }
-
 </script>
 
 <template>
-	<Head :title="$t('Commons.title.unlock')" />
-	<GuestLayout>
-		<div class="text-center mb-4">
-			<h1 class="text-xl font-bold text-gray-800">{{ $t('Commons.heading.unlock', {}) }}</h1>
-		</div>
+    <Head :title="$t('Commons.title.unlock')" />
+    <GuestLayout>
+        <div class="mb-4 text-center">
+            <h1 class="text-xl font-bold text-gray-800">{{ $t('Commons.heading.unlock', {}) }}</h1>
+        </div>
 
-		<!-- ======================= DEVICE NOT APPROVED ======================= -->
-		<div v-if="!deviceApproved" class="text-center space-y-4">
-			<p class="text-sm text-gray-600">
-				{{ $t('Pages.Auth.text.this_device_isn_t', {}) }} <strong>{{ $t('Pages.Auth.text.pin_login_on_this', {}) }}</strong> {{ $t('Pages.Auth.text.from_your_profile_menu', {}) }}
-			</p>
-			<Link :href="route('login', { email: 1 })"
-				class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
-				{{ $t('Pages.Auth.link.log_in_with_email', {}) }}
-			</Link>
-		</div>
+        <!-- ======================= DEVICE NOT APPROVED ======================= -->
+        <div v-if="!deviceApproved" class="space-y-4 text-center">
+            <p class="text-sm text-gray-600">
+                {{ $t('Pages.Auth.text.this_device_isn_t', {}) }}
+                <strong>{{ $t('Pages.Auth.text.pin_login_on_this', {}) }}</strong>
+                {{ $t('Pages.Auth.text.from_your_profile_menu', {}) }}
+            </p>
+            <Link
+                :href="route('login', { email: 1 })"
+                class="inline-flex items-center rounded-md border border-transparent bg-gray-800 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white hover:bg-gray-700"
+            >
+                {{ $t('Pages.Auth.link.log_in_with_email', {}) }}
+            </Link>
+        </div>
 
-		<!-- ======================= APPROVED: PICK A PERSON ======================= -->
-		<div v-else-if="!selectedPerson" class="space-y-5">
-			<div v-if="(!requireBadgeAndPin || !badgeLoginEnabled) && people.length" class="space-y-2">
-				<p class="text-sm text-gray-600 text-center">{{ $t('Commons.text.select_user', {}) }}</p>
-				<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-					<button v-for="person in people" :key="person.id" @click="selectPerson(person)"
-						class="border rounded-lg py-3 px-2 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-400">
-						{{ person.full_name }}
-					</button>
-				</div>
-			</div>
+        <!-- ======================= APPROVED: PICK A PERSON ======================= -->
+        <div v-else-if="!selectedPerson" class="space-y-5">
+            <div v-if="(!requireBadgeAndPin || !badgeLoginEnabled) && people.length" class="space-y-2">
+                <p class="text-center text-sm text-gray-600">{{ $t('Commons.text.select_user', {}) }}</p>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <button
+                        v-for="person in people"
+                        :key="person.id"
+                        class="rounded-lg border py-3 px-2 text-sm font-medium text-gray-700 hover:border-gray-400 hover:bg-gray-50"
+                        @click="selectPerson(person)"
+                    >
+                        {{ person.full_name }}
+                    </button>
+                </div>
+            </div>
 
-			<div v-if="badgeLoginEnabled" class="space-y-2">
-				<p class="text-sm text-gray-600 text-center">
-					{{ requireBadgeAndPin ? $t('Pages.Auth.text.scan_your_badge_to') : $t('Pages.Auth.text.or_scan_your_badge') }}
-				</p>
-				<p v-if="badgeError" class="text-sm text-red-600 text-center">{{ badgeError }}</p>
-				<div class="flex gap-2">
-					<input
-						ref="badgeEl"
-						type="text"
-						v-model="badgeInput"
-						:disabled="badgeScanning"
-						:placeholder="$t('Pages.Auth.placeholder.scan_badge_or_type')"
-						class="flex-1 border-gray-300 rounded-md shadow-sm"
-						@keydown.enter.prevent="submitBadge"
-					/>
-					<ScanButton :target="() => badgeEl" />
-				</div>
-			</div>
+            <div v-if="badgeLoginEnabled" class="space-y-2">
+                <p class="text-center text-sm text-gray-600">
+                    {{
+                        requireBadgeAndPin
+                            ? $t('Pages.Auth.text.scan_your_badge_to')
+                            : $t('Pages.Auth.text.or_scan_your_badge')
+                    }}
+                </p>
+                <p v-if="badgeError" class="text-center text-sm text-red-600">{{ badgeError }}</p>
+                <div class="flex gap-2">
+                    <input
+                        ref="badgeEl"
+                        v-model="badgeInput"
+                        type="text"
+                        :disabled="badgeScanning"
+                        :placeholder="$t('Pages.Auth.placeholder.scan_badge_or_type')"
+                        class="flex-1 rounded-md border-gray-300 shadow-sm"
+                        @keydown.enter.prevent="submitBadge"
+                    />
+                    <ScanButton :target="() => badgeEl" />
+                </div>
+            </div>
 
-			<div v-if="!requireBadgeAndPin || !badgeLoginEnabled" class="text-center pt-2 border-t">
-				<Link :href="route('login', { email: 1 })" class="text-sm text-gray-500 underline">
-					{{ $t('Pages.Auth.link.log_in_with_email', {}) }}
-				</Link>
-			</div>
-		</div>
+            <div v-if="!requireBadgeAndPin || !badgeLoginEnabled" class="border-t pt-2 text-center">
+                <Link :href="route('login', { email: 1 })" class="text-sm text-gray-500 underline">
+                    {{ $t('Pages.Auth.link.log_in_with_email', {}) }}
+                </Link>
+            </div>
+        </div>
 
-		<!-- ======================= PIN ENTRY ======================= -->
-		<div v-else class="space-y-4 text-center">
-			<button @click="cancelSelection" class="text-sm text-gray-500">{{ $t('Pages.text.larr_back', {}) }}</button>
-			<p class="text-sm text-gray-600">{{ selectedPerson.full_name }}</p>
-			<p class="text-xs text-gray-500">{{ $t('Pages.Auth.text.enter_your_pin', {}) }}</p>
+        <!-- ======================= PIN ENTRY ======================= -->
+        <div v-else class="space-y-4 text-center">
+            <button class="text-sm text-gray-500" @click="cancelSelection">{{ $t('Pages.text.larr_back', {}) }}</button>
+            <p class="text-sm text-gray-600">{{ selectedPerson.full_name }}</p>
+            <p class="text-xs text-gray-500">{{ $t('Pages.Auth.text.enter_your_pin', {}) }}</p>
 
-			<div class="flex justify-center gap-2">
-				<input
-					v-for="(digit, index) in pinDigits"
-					:key="index"
-					:ref="el => pinInputs[index] = el"
-					type="password"
-					inputmode="numeric"
-					maxlength="1"
-					:value="digit"
-					:disabled="pinSubmitting"
-					class="w-12 h-14 text-center text-xl border-gray-300 rounded-md shadow-sm"
-					@input="onDigitInput(index, $event)"
-					@keydown="onDigitKeydown(index, $event)"
-				/>
-			</div>
+            <div class="flex justify-center gap-2">
+                <input
+                    v-for="(digit, index) in pinDigits"
+                    :key="index"
+                    :ref="(el) => (pinInputs[index] = el)"
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="1"
+                    :value="digit"
+                    :disabled="pinSubmitting"
+                    class="h-14 w-12 rounded-md border-gray-300 text-center text-xl shadow-sm"
+                    @input="onDigitInput(index, $event)"
+                    @keydown="onDigitKeydown(index, $event)"
+                />
+            </div>
 
-			<p v-if="pinError" class="text-sm text-red-600">{{ pinError }}</p>
-			<p v-if="pinSubmitting" class="text-sm text-gray-500">{{ $t('Commons.button.checking', {}) }}</p>
-		</div>
-	</GuestLayout>
+            <p v-if="pinError" class="text-sm text-red-600">{{ pinError }}</p>
+            <p v-if="pinSubmitting" class="text-sm text-gray-500">{{ $t('Commons.button.checking', {}) }}</p>
+        </div>
+    </GuestLayout>
 </template>

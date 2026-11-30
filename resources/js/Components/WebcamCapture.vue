@@ -10,7 +10,7 @@
 <script>
 // True when this browser can open a camera at all.
 export function webcamSupported() {
-	return typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && window.isSecureContext;
+    return typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && window.isSecureContext;
 }
 </script>
 
@@ -25,84 +25,84 @@ const ready = ref(false);
 let stream = null;
 
 onMounted(async () => {
-	try {
-		stream = await navigator.mediaDevices.getUserMedia({
-			video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
-			audio: false,
-		});
-		video.value.srcObject = stream;
-		await video.value.play();
-		ready.value = true;
-	} catch (e) {
-		error.value =
-			e?.name === 'NotAllowedError'
-				? 'Camera access was blocked. Allow it in the browser address bar, or use Choose File.'
-				: e?.name === 'NotFoundError'
-					? 'No camera found. Use Choose File instead.'
-					: 'Could not start the camera. Use Choose File instead.';
-	}
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
+            audio: false,
+        });
+        video.value.srcObject = stream;
+        await video.value.play();
+        ready.value = true;
+    } catch (e) {
+        error.value =
+            e?.name === 'NotAllowedError'
+                ? 'Camera access was blocked. Allow it in the browser address bar, or use Choose File.'
+                : e?.name === 'NotFoundError'
+                  ? 'No camera found. Use Choose File instead.'
+                  : 'Could not start the camera. Use Choose File instead.';
+    }
 });
 
 function stop() {
-	stream?.getTracks().forEach((t) => t.stop());
-	stream = null;
+    stream?.getTracks().forEach((t) => t.stop());
+    stream = null;
 }
 
 onBeforeUnmount(stop);
 
 function capture() {
-	const v = video.value;
-	if (!v?.videoWidth) return;
-	const canvas = document.createElement('canvas');
-	canvas.width = v.videoWidth;
-	canvas.height = v.videoHeight;
-	canvas.getContext('2d').drawImage(v, 0, 0);
-	canvas.toBlob(
-		(blob) => {
-			if (!blob) {
-				error.value = 'Could not capture the photo.';
-				return;
-			}
-			stop();
-			emit('captured', new File([blob], 'shipment-' + Date.now() + '.jpg', { type: 'image/jpeg' }));
-		},
-		'image/jpeg',
-		0.9,
-	);
+    const v = video.value;
+    if (!v?.videoWidth) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = v.videoWidth;
+    canvas.height = v.videoHeight;
+    canvas.getContext('2d').drawImage(v, 0, 0);
+    canvas.toBlob(
+        (blob) => {
+            if (!blob) {
+                error.value = 'Could not capture the photo.';
+                return;
+            }
+            stop();
+            emit('captured', new File([blob], 'shipment-' + Date.now() + '.jpg', { type: 'image/jpeg' }));
+        },
+        'image/jpeg',
+        0.9,
+    );
 }
 
 function close() {
-	stop();
-	emit('close');
+    stop();
+    emit('close');
 }
 </script>
 
 <template>
-	<div class="wc_box">
-		<video v-show="!error" ref="video" class="wc_video" playsinline muted></video>
-		<p v-if="error" class="ri_error">{{ error }}</p>
-		<div class="wc_actions">
-			<button v-if="!error" type="button" class="ri_defaultbutton" :disabled="!ready" @click="capture">
-				{{ $t('Commons.button.capture', {}) }}
-			</button>
-			<button type="button" class="ri_formbutton" @click="close">{{ $t('Commons.button.cancel', {}) }}</button>
-		</div>
-	</div>
+    <div class="wc_box">
+        <video v-show="!error" ref="video" class="wc_video" playsinline muted></video>
+        <p v-if="error" class="ri_error">{{ error }}</p>
+        <div class="wc_actions">
+            <button v-if="!error" type="button" class="ri_defaultbutton" :disabled="!ready" @click="capture">
+                {{ $t('Commons.button.capture', {}) }}
+            </button>
+            <button type="button" class="ri_formbutton" @click="close">{{ $t('Commons.button.cancel', {}) }}</button>
+        </div>
+    </div>
 </template>
 
 <style scoped>
 .wc_box {
-	margin: 0.5em 0;
-	max-width: 40em;
+    margin: 0.5em 0;
+    max-width: 40em;
 }
 .wc_video {
-	width: 100%;
-	background: #000;
-	border-radius: 4px;
+    width: 100%;
+    background: #000;
+    border-radius: 4px;
 }
 .wc_actions {
-	display: flex;
-	gap: 0.5em;
-	margin-top: 0.5em;
+    display: flex;
+    gap: 0.5em;
+    margin-top: 0.5em;
 }
 </style>
