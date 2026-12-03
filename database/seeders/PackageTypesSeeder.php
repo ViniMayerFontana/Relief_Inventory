@@ -39,10 +39,6 @@ class PackageTypesSeeder extends Seeder
                 'plural' => 'Pallets',
             ],
             [
-                'singular' => 'Unidade',
-                'plural' => 'Unidade',
-            ],
-            [
                 'singular' => 'Gaylord',
                 'plural' => 'Gaylords',
             ],

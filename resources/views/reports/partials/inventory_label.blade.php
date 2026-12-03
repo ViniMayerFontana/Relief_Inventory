@@ -25,13 +25,13 @@
         $top = round((16 + $bc['length_dots']) * $dot, 4);
     @endphp
     <div style="position:absolute; left:{{ $left }}px; top:{{ $top }}px; width:{{ $lengthPx }}px; height:{{ $barHeightPx + 14 }}px; transform-origin:0 0; transform:rotate(-90deg);">
-        <div style="position:absolute; left:{{ $quietPx }}px; top:0;">{!! $label['barcode']['html'] !!}</div>
+        <div style="position:absolute; left:{{ $quietPx }}px; top:0;">{!! $label['barcode']['html'] !!}</div> {{-- nosemgrep: blade-raw-echo -- HTML de código de barras gerado pela lib DNS1D, não é input de usuário --}}
         <div style="position:absolute; left:0; top:{{ $barHeightPx + 2 }}px; width:{{ $lengthPx }}px; text-align:center; font-size:11px; font-family:monospace; white-space:nowrap;">{{ $label['code'] }}</div>
     </div>
 @else
     <div style="position:absolute; left:{{ round(16 * $dot, 4) }}px; right:0; bottom:40px;">
         <div style="margin:0 auto; width:{{ $lengthPx }}px; position:relative; height:{{ $barHeightPx }}px;">
-            <div style="position:absolute; left:{{ $quietPx }}px; top:0;">{!! $label['barcode']['html'] !!}</div>
+            <div style="position:absolute; left:{{ $quietPx }}px; top:0;">{!! $label['barcode']['html'] !!}</div> {{-- nosemgrep: blade-raw-echo -- HTML de código de barras gerado pela lib DNS1D --}}
         </div>
         <div style="text-align:center; font-size:20px; font-family:monospace; margin-top:6px;">{{ $label['code'] }}</div>
     </div>

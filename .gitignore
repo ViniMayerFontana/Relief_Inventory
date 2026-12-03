@@ -7,6 +7,10 @@
 /storage/*.key
 /storage/pail
 /storage/backups
+/storage/framework
+/storage/logs
+/storage/testtmp
+/tools
 /vendor
 /chatgpt
 /docs
@@ -101,3 +105,5 @@ rstation/product/image/debs/
 .codegraph/
 
 temp/
+
+**/node_modules/

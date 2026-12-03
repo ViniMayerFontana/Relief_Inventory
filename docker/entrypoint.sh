@@ -124,7 +124,7 @@ init_secrets() {
     # The secrets dir is named by a plain token (not "$VAR") so secret scanners
     # don't mistake the pair list for a hardcoded password.
     for pair in db_password:DB_PASSWORD:SECRETS_DIR db_root_password:DB_ROOT_PASSWORD:ADMIN_SECRETS_DIR; do
-        name="${pair%%:*}"; rest="${pair#*:}"; var="${rest%%:*}"; dir=${!rest}
+        name="${pair%%:*}"; rest="${pair#*:}"; var="${rest%%:*}"; dirvar="${rest#*:}"; dir=${!dirvar}
         if [ -s "$dir/$name" ]; then
             log "$name already exists — leaving it alone"
             continue

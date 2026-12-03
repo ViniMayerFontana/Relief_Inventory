@@ -1,6 +1,21 @@
 # Regras customizadas Semgrep — Relief Inventory (Guardian Quality Architect)
 # Escopo: app/ (PHP/Laravel) e resources/js (Vue). Regras genéricas vêm de --config auto.
 
+paths:
+  exclude:
+    - /vendor/
+    - /node_modules/
+    - /public/build/
+    - /storage/
+    - /backups/
+    - /tests/
+    - /print-client/
+    - /launcher/
+    - /rstation/
+    - /dev/patches/       # scaffolding de patch/teste local, não é código do app
+    - /docker/updater/    # script ops Python: URL vem de config do operador, não de input de usuário
+    - "*.min.js"
+
 rules:
   # ---------- PHP / Laravel ----------
 
@@ -12,13 +27,13 @@ rules:
       com bindings ou valide rigorosamente a interpolação.
     paths:
       include:
-        - app/**
+        - /app/**
     patterns:
       - pattern-either:
           - pattern: DB::raw($sql)
-          - pattern: ->whereRaw($sql)
-          - pattern: ->orderByRaw($sql)
-          - pattern: ->selectRaw($sql)
+          - pattern: $X->whereRaw($sql)
+          - pattern: $X->orderByRaw($sql)
+          - pattern: $X->selectRaw($sql)
 
   - id: laravel-model-unguarded
     languages: [php]
@@ -28,10 +43,15 @@ rules:
       Prefira $fillable explícito.
     paths:
       include:
-        - app/Models/**
+        - /app/Models/**
     patterns:
-      - pattern: |
-          protected $guarded = [];
+      # pattern-inside restringe ao corpo de classe; o pattern-regex faz o match
+      # apontar para a própria linha do $guarded (permite nosemgrep inline).
+      - pattern-inside: |
+          class $C {
+            ...
+          }
+      - pattern-regex: '(?m)^[ \t]*protected\s+\$guarded\s*=\s*\[\s*\]\s*;'
 
   - id: php-dangerous-functions
     languages: [php]
@@ -41,11 +61,17 @@ rules:
       insegura. Remova ou justifique com sanitização rigorosa.
     paths:
       include:
-        - app/**
-    pattern-either:
-      - pattern: unserialize(...)
-      - pattern: eval(...)
-      - pattern: shell_exec(...)
+        - /app/**
+    patterns:
+      - pattern-either:
+          - pattern: unserialize(...)
+          - pattern: eval(...)
+          - pattern: shell_exec(...)
+      # Exceção: lookup de binário por nome fixo (DatabaseTools::find) — nenhum input do usuário.
+      - pattern-not: shell_exec("where " + $X)
+      - pattern-not: shell_exec("command -v " + $X)
+      # Lookup sanitizado com escapeshellarg (ex.: DatabaseTools::find)
+      - pattern-not: shell_exec($PRE . escapeshellarg($ARG))
 
   - id: laravel-path-traversal-backup-restore
     languages: [php]
@@ -55,10 +81,10 @@ rules:
       backup/restore/artefatos. Valide com basename()/allowlist antes de usar.
     paths:
       include:
-        - app/Http/Controllers/**
+        - /app/Http/Controllers/**
     pattern-either:
       - pattern: storage_path($req->input(...))
-      - pattern: storage_path($req->...)
+      - pattern: storage_path($REQ->$FIELD)
       - pattern: Storage::delete($req->input(...))
       - pattern: Storage::get($req->input(...))
       - pattern: Storage::download($req->input(...))
@@ -73,7 +99,16 @@ rules:
       (DOMPurify) antes de renderizar HTML de origem não confiável.
     paths:
       include:
-        - resources/js/**/*.vue
+        - /resources/js/**/*.vue
+      # Exceções auditadas (conteúdo sempre gerado/confiável, nunca input de usuário):
+      # - Help/Guide.vue: HTML renderizado no servidor de Markdown do próprio repo,
+      #   com HTML cru removido (ver comentário no próprio arquivo);
+      # - Setup/DesignVotes.vue e Setup/Training.vue: SVG de QR gerado localmente
+      #   pela lib de QR do backend (poll.qr_svg / signup.qr_svg).
+      exclude:
+        - /resources/js/Pages/Help/Guide.vue
+        - /resources/js/Pages/Setup/DesignVotes.vue
+        - /resources/js/Pages/Setup/Training.vue
     pattern: v-html
 
   # ---------- Blade ----------
@@ -85,8 +120,11 @@ rules:
       {!! !!} ignora escaping (XSS). Use {{ }} ou sanitize explicitamente.
     paths:
       include:
-        - resources/views/**/*.blade.php
-    pattern: "{!!"
+        - /resources/views/**/*.blade.php
+    patterns:
+      - pattern-regex: '\{!!'
+      # Conteúdo seguro (códigos de barras/QR e guias de ajuda gerados pelo servidor)
+      # é marcado inline com {{-- nosemgrep: blade-raw-echo ... --}} nos próprios arquivos.
 
   - id: hardcoded-credentials
     languages: [generic]
@@ -96,7 +134,7 @@ rules:
       literal). Use .env / config().
     paths:
       include:
-        - app/**
-        - resources/js/**
-        - config/**
+        - /app/**
+        - /resources/js/**
+        - /config/**
     pattern-regex: (?i)(password|secret|api_key|apikey|access_token)\s*[:=]\s*['"][^'"\s]{8,}['"]

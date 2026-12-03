@@ -95,7 +95,15 @@
                     <tr class="donor">
                         <td>{{ $d['name'] }}</td>
                         <td>{{ $d['is_system'] ? '' : ucfirst($d['standing']) }}</td>
-                        <td>{!! $d['is_system'] ? '' : ($d['suggested'] ? ucfirst($d['suggested']) : '<span class="muted">{{ __("reports.Donors.text.not_enough_data") }}</span>') !!}</td>
+                        <td>
+                            @if($d['is_system'])
+                                {{-- nothing --}}
+                            @elseif($d['suggested'])
+                                {{ ucfirst($d['suggested']) }}
+                            @else
+                                <span class="muted">{{ __("reports.Donors.text.not_enough_data") }}</span>
+                            @endif
+                        </td>
                         <td class="num">{{ $d['donations'] }}</td>
                         <td class="num">{{ number_format($d['units']) }}</td>
                         <td class="num">{{ number_format($d['usable']) }}</td>

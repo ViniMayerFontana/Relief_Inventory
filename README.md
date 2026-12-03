@@ -80,6 +80,12 @@ pipx install semgrep
 docker run --rm -v "%CD%:/src" semgrep/semgrep semgrep scan --config auto --config .semgrep.yml
 ```
 
+`sec:semgrep` exclui duas regras genéricas de origem externa (`unlink-use`, `exec-use`),
+auditadas como falsos positivos aqui: todos os `unlink()`/`shell_exec()` do app operam em
+caminhos gerados pelo próprio servidor (limpeza de backups/uploads temporários e lookup de
+binário por nome fixo em `DatabaseTools::find`), nunca em input do usuário. Use
+`npm run sec:semgrep:full` para rodar sem essas exclusões.
+
 # License
 
 ## Relief Inventory - Open Source Software

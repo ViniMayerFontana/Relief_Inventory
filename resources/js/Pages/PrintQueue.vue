@@ -538,7 +538,7 @@ onUnmounted(() => {
                                 : $t('Pages.text.this_page_refreshes_every')
                         }}
                         <template v-if="canManage">{{ $t('Pages.text.cancelling_a_job_that', {}) }}</template>
-                        {{ __('Commons.text.finished_jobs_note') }}
+                        {{ t('Commons.text.finished_jobs_note') }}
                     </p>
                 </section>
             </template>

@@ -101,7 +101,7 @@
 <body>
 @foreach($orders as $order)
     <div class="order-page">
-        <h1>{{ $t('reports.PickSheets.text.header', { p0: $order->id }) }}</h1>
+        <h1>{{ __('reports.PickSheets.text.header', ['p0' => $order->id]) }}</h1>
         <div class="subtitle">
             {{ $order->person?->full_name ?? __('reports.PickSheets.text.unknown') }}
             @if($order->order_date) &mdash; {{ \Illuminate\Support\Carbon::parse($order->order_date)->translatedFormat(app()->getLocale() === 'pt_BR' ? 'j \d\e F \d\e Y' : 'F j, Y') }} @endif

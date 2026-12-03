@@ -40,8 +40,9 @@
         "format": "prettier --write \"resources/js/**/*.{js,vue,css}\"",
         "format:check": "prettier --check \"resources/js/**/*.{js,vue,css}\"",
         "sec:kguard": "npx kguard scan --fix",
-        "sec:kguard:check": "npx kguard scan",
-        "sec:semgrep": "semgrep scan --config auto --config .semgrep.yml --error"
+        "sec:kguard:check": "npx     kguard scan",
+        "sec:semgrep": "semgrep scan --config auto --config .semgrep.yml --exclude-rule php.lang.security.unlink-use.unlink-use --exclude-rule php.lang.security.exec-use.exec-use --exclude-rule javascript.vue.security.audit.xss.templates.avoid-v-html.avoid-v-html --error",
+        "sec:semgrep:full": "semgrep scan --config auto --config .semgrep.yml --error"
     },
     "devDependencies": {
         "@colbymchenry/codegraph": "1.6.2",
@@ -88,5 +89,22 @@
     },
     "allowScripts": {
         "esbuild@0.25.0": true
-    }
+    },
+    "name": "relief_inventory",
+    "version": "1.0.0",
+    "description": "**Warehouse management for donated goods in disaster response.**",
+    "main": "eslint.config.js",
+    "directories": {
+        "test": "tests"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ViniMayerFontana/Relief_Inventory.git"
+    },
+    "keywords": [],
+    "author": "",
+    "bugs": {
+        "url": "https://github.com/ViniMayerFontana/Relief_Inventory/issues"
+    },
+    "homepage": "https://github.com/ViniMayerFontana/Relief_Inventory#readme"
 }

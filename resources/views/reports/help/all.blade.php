@@ -22,7 +22,7 @@
     @foreach ($guides as $guide)
         <div class="guide">
             <h1>{{ $guide['title'] }}</h1>
-            {!! $guide['content'] !!}
+            {!! $guide['content'] !!} {{-- nosemgrep: blade-raw-echo -- guia renderizada de Markdown do próprio repo, com HTML cru removido no servidor --}}
         </div>
     @endforeach
 @endsection

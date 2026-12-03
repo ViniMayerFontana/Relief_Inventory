@@ -1,0 +1,13 @@
+# Ignored by Semgrep scans (Relief Inventory)
+vendor/
+node_modules/
+public/build/
+storage/
+backups/
+tests/
+print-client/
+launcher/
+rstation/
+*.min.js
+dev/patches/
+docker/updater/

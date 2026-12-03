@@ -15,7 +15,7 @@ class InstancePairingCode extends Model
 
     protected $table = 'instance_pairing_codes';
 
-    protected $guarded = [];
+    protected $guarded = []; // nosemgrep: laravel-model-unguarded (internal service writes only)
 
     protected $casts = ['permissions' => 'array', 'expires_at' => 'datetime', 'used_at' => 'datetime'];
 

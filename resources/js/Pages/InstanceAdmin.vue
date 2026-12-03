@@ -706,9 +706,9 @@ onUnmounted(() => {
             <div class="flex gap-1 border-b border-gray-300">
                 <button
                     v-for="t in [
-                        ['updates', __('Commons.text.updates_and_mode')],
-                        ['warehouses', __('Commons.heading.warehouses')],
-                        ['backups', __('Commons.text.full_instance_backups')],
+                        ['updates', t('Commons.text.updates_and_mode')],
+                        ['warehouses', t('Commons.heading.warehouses')],
+                        ['backups', t('Commons.text.full_instance_backups')],
                     ]"
                     :key="t[0]"
                     class="-mb-px border-b-2 px-4 py-2 text-sm font-medium"
