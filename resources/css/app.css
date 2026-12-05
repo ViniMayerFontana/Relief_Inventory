@@ -53,6 +53,12 @@
   font-size: 1.5rem;
   margin-bottom: 15px;
   color: #333;
+  /* The floated .ri_titleactions (or page icon) sits to the right; making the
+     heading a block formatting context keeps long pt-BR titles from wrapping
+     underneath/overlapping the float. text-wrap: balance (progressive) avoids
+     a short orphan last line on multi-line pt-BR titles. */
+  overflow: hidden;
+  text-wrap: balance;
 }
 
 .ri_listactions {
