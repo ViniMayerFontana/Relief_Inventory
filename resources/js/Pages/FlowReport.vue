@@ -414,11 +414,18 @@ export default {
     gap: 12px;
     flex-wrap: wrap;
     margin-bottom: 14px;
+    max-width: 100%;
 }
 .flr_toolbar label {
     display: flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
+}
+.flr_toolbar input,
+.flr_toolbar select {
+    min-width: 0;
+    max-width: 100%;
 }
 .flr_cards {
     display: grid;

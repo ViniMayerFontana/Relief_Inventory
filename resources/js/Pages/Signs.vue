@@ -477,6 +477,9 @@ h3 {
     border: 1px solid #bbb;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     background: #fff;
+    /* The preview width is set inline from the sign size; clamp it so a wide
+       sign never pushes the page past a phone viewport. */
+    max-width: 100%;
 }
 .sg_preview iframe {
     position: absolute;
