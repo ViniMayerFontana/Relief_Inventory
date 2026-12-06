@@ -1516,6 +1516,7 @@
       "waiting_on_bol": "Waiting on BOL",
       "waiting_printer_is_p0": "Waiting — printer is {p0}",
       "warehouse_s_database_optionally": "warehouse's database, optionally with every warehouse's files. It is also what the automatic backup before an upgrade is. It is for the person who runs the server, to move or recover the whole installation: to back up or restore a single warehouse, use",
+      "warehouses_share_sign_in": "Warehouses on the same address share one sign-in at a time, so use one warehouse per browser (or a private window for the other one).",
       "was_stored": "was stored.",
       "we_haven_t_seen": "We haven't seen this carton before.",
       "we_ll_only_use": "We'll only use your details to contact you about the training and the project.",
