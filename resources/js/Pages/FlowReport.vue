@@ -464,6 +464,11 @@ export default {
     border-radius: 6px;
     padding: 10px 12px;
     background: #fff;
+    /* Chart boxes size to content; clamp them so a phone viewport never
+       scrolls because of the charts. */
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
 }
 h3 {
     font-weight: bold;
