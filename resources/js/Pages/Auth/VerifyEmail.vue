@@ -45,7 +45,7 @@ const verificationLinkSent = computed(() => props.status === 'verification-link-
         </div>
 
         <form @submit.prevent="submit">
-            <div class="mt-4 flex items-center justify-between">
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     {{ $t('Pages.Auth.button.resend_verification_email', {}) }}
                 </PrimaryButton>

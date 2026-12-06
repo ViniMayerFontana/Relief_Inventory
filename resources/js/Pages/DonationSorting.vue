@@ -1646,6 +1646,10 @@ export default {
     font-weight: bold;
     font-size: 1.15rem;
     flex: 1;
+    /* Texto pt-BR mais longo que o original: permite quebra sem estourar
+       a barra superior flexível. */
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 .sort_savestate {
     font-size: 0.85rem;
@@ -1791,6 +1795,8 @@ export default {
     gap: 0.5em;
     justify-content: flex-end;
     margin-top: 0.5em;
+    /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha. */
+    flex-wrap: wrap;
 }
 .sort_qty {
     width: 6em;
@@ -2018,5 +2024,7 @@ export default {
     display: flex;
     gap: 10px;
     margin-top: 14px;
+    /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha. */
+    flex-wrap: wrap;
 }
 </style>

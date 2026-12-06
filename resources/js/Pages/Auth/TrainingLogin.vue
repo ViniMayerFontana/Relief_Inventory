@@ -201,7 +201,7 @@ async function submit() {
             </button>
         </form>
 
-        <div class="mt-4 space-x-4 border-t pt-4 text-center">
+        <div class="mt-4 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 border-t pt-4 text-center">
             <span class="text-xs text-gray-500">{{ $t('Commons.text.staff', {}) }}</span>
             <Link v-if="staffPinAvailable" :href="route('unlock')" class="text-sm text-gray-500 underline">{{
                 $t('Pages.Auth.link.log_in_with_pin', {})

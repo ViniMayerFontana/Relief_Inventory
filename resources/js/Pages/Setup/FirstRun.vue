@@ -276,7 +276,7 @@ const stepTitle = computed(() =>
 
                     <InputError class="mt-2" :message="form.errors.starting_data" />
 
-                    <div class="mt-6 flex items-center justify-between">
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                         <SecondaryButton type="button" :disabled="form.processing" @click="step = 1">{{
                             $t('Commons.button.back', {})
                         }}</SecondaryButton>

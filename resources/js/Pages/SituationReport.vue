@@ -232,7 +232,8 @@ export default {
 }
 .sr_inv_stats {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 12px 24px;
 }
 .sr_inv_value {
     display: block;

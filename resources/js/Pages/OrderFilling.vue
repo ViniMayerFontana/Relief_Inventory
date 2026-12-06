@@ -833,6 +833,9 @@ export default {
     float: right;
     display: flex;
     gap: 8px;
+    /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha em vez
+       de colidir com o título. */
+    flex-wrap: wrap;
 }
 .of_section {
     margin-top: 1.5em;
@@ -880,6 +883,10 @@ export default {
     font-weight: bold;
     font-size: 1.15rem;
     flex: 1;
+    /* Texto pt-BR mais longo que o original: permite quebra sem estourar
+       a barra superior flexível. */
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 .of_fillentry {
     display: flex;

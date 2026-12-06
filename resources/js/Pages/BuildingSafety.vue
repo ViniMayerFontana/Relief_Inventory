@@ -177,6 +177,9 @@ export default {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    /* Rótulo pt-BR mais longo: permite quebra sem esmagar o valor à direita. */
+    gap: 0.5em;
+    flex-wrap: wrap;
     border: 1px solid #d1d5db;
     border-radius: 8px;
     padding: 0.75em 1em;

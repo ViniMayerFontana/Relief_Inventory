@@ -148,7 +148,7 @@ const sortedSessions = computed(() =>
             <div v-if="error" class="rounded border border-red-400 bg-red-100 px-4 py-3 text-red-800">{{ error }}</div>
 
             <section class="space-y-4 rounded-lg bg-white p-6 shadow">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                     <h2 class="text-lg font-semibold">
                         {{ $t('Pages.heading.active_in_the_last') }} {{ activeWindowMinutes }}
                         {{ $t('Commons.heading.minutes') }}

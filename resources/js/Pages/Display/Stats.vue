@@ -158,6 +158,8 @@ export default {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
     margin-bottom: 14px;
 }
 .ds_topbar h1 {
@@ -187,7 +189,8 @@ export default {
 }
 .ds_inv {
     display: flex;
-    gap: 32px;
+    flex-wrap: wrap;
+    gap: 16px 32px;
 }
 .ds_inv_value {
     display: block;

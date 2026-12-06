@@ -1638,6 +1638,9 @@ export default {
     float: right;
     display: flex;
     gap: 8px;
+    /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha em vez
+       de colidir com o título. */
+    flex-wrap: wrap;
 }
 .oe_section {
     margin-top: 1.5em;
@@ -1659,6 +1662,10 @@ export default {
     font-weight: bold;
     font-size: 1.15rem;
     flex: 1;
+    /* Texto pt-BR mais longo que o original: permite quebra sem estourar
+       a barra superior flexível. */
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 .oe_title_date {
     font-weight: normal;
@@ -1669,6 +1676,8 @@ export default {
     display: flex;
     gap: 20px;
     margin-bottom: 10px;
+    /* Rótulos pt-BR mais longos: permite quebra de linha entre opções. */
+    flex-wrap: wrap;
 }
 .oe_radiogroup label {
     display: flex;
@@ -1757,6 +1766,8 @@ export default {
     display: flex;
     gap: 10px;
     margin-top: 10px;
+    /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha. */
+    flex-wrap: wrap;
 }
 .oe_partnerbar {
     display: flex;
@@ -1882,6 +1893,8 @@ export default {
     align-items: center;
     gap: 10px;
     margin-top: 14px;
+    /* Rótulos pt-BR mais longos: permite quebra de linha. */
+    flex-wrap: wrap;
 }
 .oe_modal_qty label {
     font-weight: bold;

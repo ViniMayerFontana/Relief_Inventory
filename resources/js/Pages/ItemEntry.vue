@@ -382,6 +382,8 @@ const itemSort = computed(() => (a, b) => {
 .item_move_actions {
     display: flex;
     gap: 0.5rem;
+    /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha. */
+    flex-wrap: wrap;
 }
 .item_search {
     max-width: 20rem;

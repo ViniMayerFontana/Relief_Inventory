@@ -268,7 +268,7 @@ onUnmounted(() => clearInterval(timer));
 
             <div v-if="error" class="rounded border border-red-300 bg-red-50 p-2 text-sm text-red-800">{{ error }}</div>
 
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <SecondaryButton type="button" @click="$emit('back')">{{
                     $t('Commons.button.back', {})
                 }}</SecondaryButton>

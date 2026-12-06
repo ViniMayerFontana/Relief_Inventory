@@ -1119,6 +1119,10 @@ export default {
     font-weight: 800;
     color: #111827;
     letter-spacing: -0.01em;
+    /* Títulos traduzidos (pt-BR) são mais longos que o original:
+       equilibra as linhas e evita palavras órfãs sem alterar o tamanho. */
+    text-wrap: balance;
+    overflow-wrap: break-word;
 }
 .vk_header_location {
     color: #374151;
@@ -1312,6 +1316,8 @@ export default {
     display: flex;
     gap: 0.6em;
     margin-bottom: 1.75em;
+    /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha. */
+    flex-wrap: wrap;
 }
 .vk_secondarybtn {
     flex: 1;
@@ -1419,10 +1425,13 @@ export default {
     font-weight: 800;
     color: #111827;
     margin-bottom: 0.6em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
 }
 .vk_category_choice {
     display: flex;
     gap: 0.5em;
+    flex-wrap: wrap;
 }
 .vk_category_choice .ri_formbutton {
     flex: 1;
