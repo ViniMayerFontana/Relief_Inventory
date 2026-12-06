@@ -176,6 +176,11 @@ export default {
     grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
     gap: 18px;
 }
+@media (max-width: 480px) {
+    .ds_grid {
+        grid-template-columns: 1fr;
+    }
+}
 .ds_card {
     background: #fff;
     border: 1px solid #e5e7eb;

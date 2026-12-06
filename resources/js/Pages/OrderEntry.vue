@@ -1635,12 +1635,25 @@ export default {
     max-width: 720px;
 }
 .oe_headeractions {
-    float: right;
+    /* Agora dentro do h2 flexível (ver .oe_container .ri_datatable_head). */
     display: flex;
     gap: 8px;
     /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha em vez
        de colidir com o título. */
     flex-wrap: wrap;
+}
+/* Título + link "Ajuda:" + ações na mesma linha lógica: em telas estreitas o
+   conjunto quebra em linhas inteiras (flex-wrap) em vez do título quebrar em
+   volta do link flutuado. */
+.oe_container .ri_datatable_head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.oe_container .oe_headeractions {
+    float: none;
+    margin-left: auto;
 }
 .oe_section {
     margin-top: 1.5em;

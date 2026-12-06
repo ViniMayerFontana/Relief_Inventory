@@ -401,19 +401,16 @@ h3 {
 }
 .sg_toggle {
     display: flex;
+    /* Rótulos pt-BR mais longos: dá respiro entre Paisagem e Retrato. */
+    gap: 6px;
+    flex-wrap: wrap;
 }
 .sg_toggle button {
     border: 1px solid #c7cbd4;
     padding: 6px 14px;
     background: #fff;
     font-weight: normal;
-}
-.sg_toggle button:first-child {
-    border-radius: 6px 0 0 6px;
-}
-.sg_toggle button:last-child {
-    border-radius: 0 6px 6px 0;
-    border-left: none;
+    border-radius: 6px;
 }
 .sg_toggle button.sg_active {
     background: #1e3a8a;

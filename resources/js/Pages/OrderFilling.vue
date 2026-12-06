@@ -607,6 +607,7 @@ export default {
                                         {{ $t('Commons.button.continue', {}) }}
                                     </button>
                                     <PrintMenu
+                                        class="of_printcell"
                                         document-key="pick-sheets"
                                         media="report"
                                         variant="form"
@@ -842,6 +843,10 @@ export default {
 }
 .of_tablewrap {
     overflow-x: auto;
+}
+/* "Continuar" e o botão Imprimir (PrintMenu) na mesma célula: dá respiro entre eles. */
+.of_printcell {
+    margin-left: 8px;
 }
 .of_error {
     color: #b91c1c;

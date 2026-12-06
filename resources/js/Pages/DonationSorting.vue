@@ -1010,7 +1010,7 @@ export default {
 
         <!-- ======================= SESSION LIST ======================= -->
         <div v-if="view === 'list'" class="sort_container">
-            <h2 class="ri_datatable_head">
+            <h2 class="ri_datatable_head sort_listhead">
                 {{ $t('Commons.heading.donation_sorting', {}) }}
                 <HelpLink guide="sorting">{{ $t('Pages.text.donation_sorting_guide', {}) }}</HelpLink>
                 <button class="ri_defaultbutton" @click="startSession()">
@@ -1928,6 +1928,15 @@ export default {
 .sort_error {
     color: #b91c1c;
     margin: 6px 0;
+}
+/* Título + link "Ajuda:" + botão na mesma linha lógica: em telas estreitas o
+   conjunto quebra em linhas inteiras (flex-wrap) em vez do título quebrar em
+   volta do link. */
+.sort_listhead {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 .sort_error_inline {
     color: #b91c1c;
