@@ -455,7 +455,9 @@ export default {
 }
 .flr_charts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    /* min(380px, 100%): on narrow phones the track shrinks with the column
+       instead of forcing 380px and pushing the page past the viewport. */
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
     gap: 18px;
     margin-bottom: 18px;
 }
