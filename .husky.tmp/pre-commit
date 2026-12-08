@@ -5,6 +5,5 @@ set -e
 # Mutating but limited to staged files (eslint --fix + prettier --write via lint-staged);
 # unstaged changes are never touched. Full checks live in .husky/pre-push.
 npm run lint:fix
-npm run sec:kguard
 npm run format
 
