@@ -799,6 +799,9 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    /* Título pt-BR mais longo: evita colisão com o link à direita. */
+    gap: 0.5em;
+    flex-wrap: wrap;
 }
 .ship_helplink {
     text-align: right;
@@ -894,6 +897,8 @@ export default {
     justify-content: flex-end;
     gap: 10px;
     margin-top: 14px;
+    /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha. */
+    flex-wrap: wrap;
 }
 .ship_rejectbutton {
     background: #b91c1c;

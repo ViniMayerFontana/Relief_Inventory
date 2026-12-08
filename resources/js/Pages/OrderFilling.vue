@@ -607,6 +607,7 @@ export default {
                                         {{ $t('Commons.button.continue', {}) }}
                                     </button>
                                     <PrintMenu
+                                        class="of_printcell"
                                         document-key="pick-sheets"
                                         media="report"
                                         variant="form"
@@ -833,12 +834,19 @@ export default {
     float: right;
     display: flex;
     gap: 8px;
+    /* Rótulos pt-BR mais longos: deixa os botões quebrarem linha em vez
+       de colidir com o título. */
+    flex-wrap: wrap;
 }
 .of_section {
     margin-top: 1.5em;
 }
 .of_tablewrap {
     overflow-x: auto;
+}
+/* "Continuar" e o botão Imprimir (PrintMenu) na mesma célula: dá respiro entre eles. */
+.of_printcell {
+    margin-left: 8px;
 }
 .of_error {
     color: #b91c1c;
@@ -880,6 +888,10 @@ export default {
     font-weight: bold;
     font-size: 1.15rem;
     flex: 1;
+    /* Texto pt-BR mais longo que o original: permite quebra sem estourar
+       a barra superior flexível. */
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 .of_fillentry {
     display: flex;

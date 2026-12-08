@@ -52,7 +52,7 @@ defineProps({
                     <p class="mb-8 text-lg text-planck-text-secondary">
                         {{ $t('Pages.text.manage_and_track_donations', {}) }}
                     </p>
-                    <div class="space-x-4">
+                    <div class="flex flex-wrap gap-x-4 gap-y-3">
                         <a href="/login">
                             <button
                                 class="rounded-lg bg-planck-brand px-6 py-3 text-white shadow hover:bg-planck-brand-hover"

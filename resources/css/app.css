@@ -40,8 +40,11 @@
   background-color: white;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  
+
   max-width: 1200px;
+  /* Wide pt-BR tables (many columns) scroll inside the card instead of
+     pushing the page wider than a phone viewport. */
+  overflow-x: auto;
   margin: 0 auto;
   padding: 1rem;
   box-sizing: border-box;
@@ -53,6 +56,12 @@
   font-size: 1.5rem;
   margin-bottom: 15px;
   color: #333;
+  /* The floated .ri_titleactions (or page icon) sits to the right; making the
+     heading a block formatting context keeps long pt-BR titles from wrapping
+     underneath/overlapping the float. text-wrap: balance (progressive) avoids
+     a short orphan last line on multi-line pt-BR titles. */
+  overflow: hidden;
+  text-wrap: balance;
 }
 
 .ri_listactions {

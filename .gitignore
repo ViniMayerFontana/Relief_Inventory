@@ -107,3 +107,4 @@ rstation/product/image/debs/
 temp/
 
 **/node_modules/
+/env

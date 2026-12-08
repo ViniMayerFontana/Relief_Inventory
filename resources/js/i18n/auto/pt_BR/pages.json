@@ -1518,6 +1518,7 @@
       "waiting_on_bol": "Aguardando BOL",
       "waiting_printer_is_p0": "Aguardando — a impressora está {p0}",
       "warehouse_s_database_optionally": "banco de dados do armazém, opcionalmente com os arquivos de cada armazém. É também o que o backup automático antes de uma atualização faz. É para quem administra o servidor, para mover ou recuperar a instalação inteira: para copiar ou restaurar um único armazém, use",
+      "warehouses_share_sign_in": "Armazéns no mesmo endereço compartilham uma sessão por vez, então use um armazém por navegador (ou uma janela privativa para o outro).",
       "was_stored": "foi guardada.",
       "we_haven_t_seen": "Nunca vimos esta caixa antes.",
       "we_ll_only_use": "Usaremos seus dados apenas para contatar você sobre o treinamento e o projeto.",

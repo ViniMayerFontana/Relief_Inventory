@@ -401,19 +401,16 @@ h3 {
 }
 .sg_toggle {
     display: flex;
+    /* Rótulos pt-BR mais longos: dá respiro entre Paisagem e Retrato. */
+    gap: 6px;
+    flex-wrap: wrap;
 }
 .sg_toggle button {
     border: 1px solid #c7cbd4;
     padding: 6px 14px;
     background: #fff;
     font-weight: normal;
-}
-.sg_toggle button:first-child {
-    border-radius: 6px 0 0 6px;
-}
-.sg_toggle button:last-child {
-    border-radius: 0 6px 6px 0;
-    border-left: none;
+    border-radius: 6px;
 }
 .sg_toggle button.sg_active {
     background: #1e3a8a;
@@ -480,6 +477,9 @@ h3 {
     border: 1px solid #bbb;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     background: #fff;
+    /* The preview width is set inline from the sign size; clamp it so a wide
+       sign never pushes the page past a phone viewport. */
+    max-width: 100%;
 }
 .sg_preview iframe {
     position: absolute;

@@ -158,6 +158,8 @@ export default {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
     margin-bottom: 14px;
 }
 .ds_topbar h1 {
@@ -174,6 +176,11 @@ export default {
     grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
     gap: 18px;
 }
+@media (max-width: 480px) {
+    .ds_grid {
+        grid-template-columns: 1fr;
+    }
+}
 .ds_card {
     background: #fff;
     border: 1px solid #e5e7eb;
@@ -187,7 +194,8 @@ export default {
 }
 .ds_inv {
     display: flex;
-    gap: 32px;
+    flex-wrap: wrap;
+    gap: 16px 32px;
 }
 .ds_inv_value {
     display: block;

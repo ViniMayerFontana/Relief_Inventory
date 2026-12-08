@@ -182,7 +182,11 @@
                         :class="{ ri_confirming: confirmingDelete }"
                         @click="deleteRecord()"
                     >
-                        {{ confirmingDelete ? 'Confirm Delete — cannot be undone' : $t('Commons.button.delete') }}
+                        {{
+                            confirmingDelete
+                                ? $t('Commons.button.confirm_delete_cannot_undo', {})
+                                : $t('Commons.button.delete')
+                        }}
                     </button>
                     <button v-if="editing && confirmingDelete" class="ri_linkbutton" @click="confirmingDelete = false">
                         {{ $t('Commons.button.keep_record', {}) }}

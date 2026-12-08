@@ -4,8 +4,11 @@
     "version": "0.2.0",
     "type": "module",
     "scripts": {
+        "// dev": "Vite dev server for the UI (ui/) with hot reload.",
         "dev": "vite --config ui/vite.config.js",
+        "// build": "Production build of the UI assets only (no Rust/Tauri bundle).",
         "build": "vite build --config ui/vite.config.js",
+        "// tauri": "Passthrough to the Tauri CLI; CI uses `tauri build` to produce the print-server installers.",
         "tauri": "tauri"
     },
     "dependencies": {

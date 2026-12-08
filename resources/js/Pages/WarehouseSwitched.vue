@@ -21,9 +21,8 @@ const warehouse = usePage().props.warehouse;
                 {{ $t('Pages.text.the_page_you_were', {}) }}
             </p>
             <p class="text-gray-700">
-                {{ $t('Pages.text.this_browser_is_now', {}) }} <strong>{{ warehouse?.name }}</strong>. Warehouses on the
-                same address share one sign-in at a time, so use one warehouse per browser (or a private window for the
-                other one).
+                {{ $t('Pages.text.this_browser_is_now', {}) }} <strong>{{ warehouse?.name }}</strong>.
+                {{ $t('Pages.text.warehouses_share_sign_in', {}) }}
             </p>
             <Link href="/dashboard" class="inline-block rounded bg-gray-800 px-4 py-2 text-white">
                 {{ $t('Commons.link.continue_in') }} {{ warehouse?.name }}

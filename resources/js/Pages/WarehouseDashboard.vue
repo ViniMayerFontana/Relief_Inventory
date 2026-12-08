@@ -235,7 +235,8 @@ export default {
 }
 .wd_inv_stats {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 12px 24px;
     margin-bottom: 10px;
 }
 .wd_inv_value {

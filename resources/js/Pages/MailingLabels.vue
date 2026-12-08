@@ -427,6 +427,11 @@ export default {
     gap: 20px;
     align-items: start;
 }
+.ml_list {
+    /* Keep long list content from pushing the page past a phone viewport. */
+    overflow-x: auto;
+    min-width: 0;
+}
 @media (max-width: 800px) {
     .ml_layout {
         grid-template-columns: 1fr;

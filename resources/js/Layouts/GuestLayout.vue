@@ -8,7 +8,7 @@ import { Link } from '@inertiajs/vue3';
 <template>
     <div class="guest-splash relative flex min-h-screen flex-col items-center px-4 sm:px-0">
         <Link href="/" class="absolute left-4 top-4 text-sm font-semibold text-indigo-600 hover:underline">
-            &larr; Home
+            &larr; {{ $t('Commons.link.home', {}) }}
         </Link>
 
         <!-- The splash image carries the logo and name; the box starts below them. -->

@@ -72,7 +72,7 @@ const submit = () => {
                 <InputError class="mt-2" :message="form.errors.password_confirmation" />
             </div>
 
-            <div class="mt-4 flex items-center justify-between">
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <Link
                     :href="route('logout')"
                     method="post"

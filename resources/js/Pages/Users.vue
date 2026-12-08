@@ -1070,6 +1070,11 @@ function setPasswordChangeRequired(required) {
 </template>
 
 <style scoped>
+/* E-mails e strings longas nas células: permitem quebra sem estourar a tabela. */
+table :is(td, th) {
+    overflow-wrap: break-word;
+}
+
 .role-chip {
     padding: 0.35rem 0.75rem;
     border: 1px solid #d1d5db;

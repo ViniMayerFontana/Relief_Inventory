@@ -139,7 +139,7 @@ const removePin = () => {
 
         <div v-if="hasPin" class="mt-6 border-t pt-6">
             <InputLabel for="pin_remove_password" :value="$t('Commons.label.remove_pin_note')" />
-            <div class="mt-1 flex items-end gap-3">
+            <div class="mt-1 flex flex-wrap items-end gap-3">
                 <TextInput
                     id="pin_remove_password"
                     v-model="removeForm.current_password"

@@ -414,11 +414,18 @@ export default {
     gap: 12px;
     flex-wrap: wrap;
     margin-bottom: 14px;
+    max-width: 100%;
 }
 .flr_toolbar label {
     display: flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
+}
+.flr_toolbar input,
+.flr_toolbar select {
+    min-width: 0;
+    max-width: 100%;
 }
 .flr_cards {
     display: grid;
@@ -448,7 +455,9 @@ export default {
 }
 .flr_charts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    /* min(380px, 100%): on narrow phones the track shrinks with the column
+       instead of forcing 380px and pushing the page past the viewport. */
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
     gap: 18px;
     margin-bottom: 18px;
 }
@@ -457,6 +466,11 @@ export default {
     border-radius: 6px;
     padding: 10px 12px;
     background: #fff;
+    /* Chart boxes size to content; clamp them so a phone viewport never
+       scrolls because of the charts. */
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
 }
 h3 {
     font-weight: bold;

@@ -73,7 +73,9 @@ export default {
 }
 .stat_card_periods {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    /* minmax(0, 1fr): lets long pt-BR labels ("Últimos 30 dias") shrink the
+       track and wrap instead of overflowing the 4-column grid. */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
 }
 .stat_period {
@@ -81,6 +83,7 @@ export default {
     flex-direction: column;
     align-items: center;
     text-align: center;
+    min-width: 0;
 }
 .stat_value {
     font-size: 1.6rem;
@@ -90,6 +93,9 @@ export default {
 .stat_label {
     font-size: 0.75rem;
     color: #888;
+    /* Soft wrap for long pt-BR labels; break-word only as last resort. */
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 @media (max-width: 560px) {
     .stat_card_periods {

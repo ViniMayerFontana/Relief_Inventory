@@ -136,6 +136,7 @@ onMounted(load);
 .sa_title {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 1em;
 }
 .sa_toolbar {
