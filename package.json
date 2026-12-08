@@ -15,37 +15,95 @@
         "layout": "grouped"
     },
     "scripts": {
+
+        "// dev": "Servidor de dev do Vite (assets Vue/Inertia com hot-reload). Junto do `composer run dev`, é o que se usa enquanto programa.",
         "dev": "vite",
+
+        "// build": "Assets de produção em public/build. Rodado pelo Dockerfile e pela CI; obrigatório antes de qualquer deploy.",
         "build": "vite build",
 
+
+        
+
+        "// build:docker": "Constrói a imagem Docker local reliefinventory:dev, injetando o hash do commit e a data do build como build-args (aparecem na UI em Updates).",
         "build:docker": "docker build -t reliefinventory:dev --build-arg RI_GIT_COMMIT=$(git rev-parse --short HEAD) --build-arg RI_BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) .",
-        "start:docker": "docker compose -f docker/compose.yaml -f docker/compose.dev.yaml up -d",
+        
+        "// up:docker": "Sobe o stack (docker compose up -d) com o override compose.dev.yaml, que usa a imagem local do build:docker em vez de puxar ghcr.io/...:latest.",
+        "up:docker": "docker compose -f docker/compose.yaml -f docker/compose.dev.yaml up -d",
+        
+        "// stop:docker": "Derruba o stack (docker compose down) com os mesmos dois arquivos do up:docker.",
         "stop:docker": "docker compose -f docker/compose.yaml -f docker/compose.dev.yaml down",
 
+
+
+
+        "// test:integration": "Testes integrados, usa o banco descartável",
         "test:integration": "php artisan test --testsuite=Feature",
 
+
+
+
+        "// lint": "ESLint em resources/js, só reporta problemas.",
         "lint": "eslint resources/js",
+
+        "// lint:fix": "ESLint corrigindo automaticamente o que dá.",
         "lint:fix": "eslint resources/js --fix",
+        
+        "// format": "Prettier reescreve os .js/.vue/.css de resources/js.",
         "format": "prettier --write \"resources/js/**/*.{js,vue,css}\"",
+        
+        "// format:check": "Verifica a formatação sem alterar nada.",
         "format:check": "prettier --check \"resources/js/**/*.{js,vue,css}\"",
 
+
+        "// sec:semgrep": "Testes de segurança excluindo 3 falsos-positivos",
         "sec:semgrep": "semgrep scan --config auto --config .semgrep.yml --exclude-rule php.lang.security.unlink-use.unlink-use --exclude-rule php.lang.security.exec-use.exec-use --exclude-rule javascript.vue.security.audit.xss.templates.avoid-v-html.avoid-v-html --error",
+        
+        "// sec:semgrep:full": "varredura completa",
         "sec:semgrep:full": "semgrep scan --config auto --config .semgrep.yml --error",
 
+
+
+        "// dev:launcher": "Instala as dependências de launcher/ e abre o RI Launcher em modo dev do Tauri (janela nativa com hot-reload).",
         "dev:launcher": "npm --prefix launcher install && npm --prefix launcher run tauri dev",
+        
+        "// build:launcher": "Build completo do RI Launcher (app desktop que gerencia a instalação Docker e faz o backup da instância). Usado pelos workflows de release.",
         "build:launcher": "npm --prefix launcher install && npm --prefix launcher run build:app",
+        
+        "// build:print-client": "Build completo do RI Print (servidor de impressão que consome a print queue e manda para a impressora local).",
         "build:print-client": "npm --prefix print-client install && npm --prefix print-client run tauri build",
 
+
+        "// test:rstation": "Testes do backend da imagem R Station e do update-script.",
         "test:rstation": "PRODUCT_ROOT=$PWD/rstation/product PRODUCT=rstation rstation/platform/local-app/run-tests.sh -q",
+        
+        "// package:rstation": "Empacota arquivos que vão na imagem do dispositivo",
         "package:rstation": "PRODUCT_ROOT=$PWD/rstation/product PRODUCT=rstation rstation/platform/local-app/package.sh",
+        
+        "// build:rstation": "Constrói a imagem do dispositivo R Station inteira",
         "build:rstation": "rstation/build-image.sh",
+        
+        "// build:offline-bundle": "Gera o bundle offline (imagem + instaladores) para subir um site completo sem internet.",
         "build:offline-bundle": "rstation/build-offline-bundle.sh",
+        
+        "// publish:rstation-image": "Publica a imagem .img.xz no canal de updates",
         "publish:rstation-image": "node scripts/publish-rstation-image.mjs",
 
+
+
+        
+        "// codegraph:init": "Inicializa o índice do projeto (uma vez só).",
         "codegraph:init": "codegraph init",
+        
+        "// codegraph:index": "Re-indexa após alterações",
         "codegraph:index": "codegraph index",
+        
+        "// codegraph:status": "Mostra o estado/do índice.",
         "codegraph:status": "codegraph status",
+        
+        "// codegraph:query": "Consulta o índice",
         "codegraph:query": "codegraph query"
+    
     },
     "devDependencies": {
         "@colbymchenry/codegraph": "1.6.2",
