@@ -7,6 +7,10 @@
 /storage/*.key
 /storage/pail
 /storage/backups
+/storage/framework
+/storage/logs
+/storage/testtmp
+/tools
 /vendor
 /chatgpt
 /docs
@@ -14,6 +18,15 @@
 .env
 .env.backup
 .env.production
+
+# secrets and credentials (required by keyguard; already-tracked files like .npmrc stay tracked —
+# gitignore only affects untracked files)
+.env.*
+*.pem
+*.key
+*.p12
+.npmrc
+.pypirc
 .phpactor.json
 .phpunit.result.cache
 Homestead.json
@@ -59,6 +72,11 @@ __pycache__/
 # Docker stack: daily DB dumps written by the scheduler container
 /docker/backups
 
+# Backup dumps and locks (config/backup.php, BackupService) — never committed.
+# Listing/pruning only globs relief-backup-*.zip and opens lock dotfiles by
+# path, so the .gitkeep sentinel is safe. See dev/notes/MULTI_WAREHOUSE_NOTES.md.
+/backups/
+
 # Local-only working files, never committed
 /.claude/hours-log.txt
 /DiscussionPoints/
@@ -84,3 +102,9 @@ rstation/product/image/debs/
 .i18n-queue/
 # cleanup "unused keys" report (regenerated on every cleanup; unsafe to apply — see Agents/UPSTREAM_ISSUES.md issue 7)
 /scripts/.i18n-unused-report.json
+.codegraph/
+
+temp/
+
+**/node_modules/
+/env

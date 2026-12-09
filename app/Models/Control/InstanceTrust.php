@@ -19,7 +19,7 @@ class InstanceTrust extends Model
     protected $table = 'instance_trusts';
 
     // Written only by InstanceTrustService, never from request input.
-    protected $guarded = [];
+    protected $guarded = []; // nosemgrep: laravel-model-unguarded (internal service writes only)
 
     protected $casts = [
         'permissions' => 'array', 'approved_at' => 'datetime', 'revoked_at' => 'datetime', 'last_seen_at' => 'datetime',

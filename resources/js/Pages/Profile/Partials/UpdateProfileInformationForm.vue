@@ -17,15 +17,15 @@ defineProps({
 const user = usePage().props.auth.user;
 
 const form = useForm({
-	first_name: user.first_name,
-	last_name: user.last_name,
-	organization: user.organization,
-	address: user.address,
-	city: user.city,
-	state: user.state,
-	zip: user.zip,
-	county_id: user.county_id,
-	phone: user.phone,
+    first_name: user.first_name,
+    last_name: user.last_name,
+    organization: user.organization,
+    address: user.address,
+    city: user.city,
+    state: user.state,
+    zip: user.zip,
+    county_id: user.county_id,
+    phone: user.phone,
     email: user.email,
 });
 </script>
@@ -42,48 +42,45 @@ const form = useForm({
             </p>
         </header>
 
-        <form
-            @submit.prevent="form.patch(route('profile.update'))"
-            class="mt-6 space-y-6"
-        >
-		<div>
-		    <InputLabel for="first_name" value="First Name" />
+        <form class="mt-6 space-y-6" @submit.prevent="form.patch(route('profile.update'))">
+            <div>
+                <InputLabel for="first_name" :value="$t('Commons.text.first_name_2')" />
 
-		    <TextInput
-		        id="first_name"
-		        type="text"
-		        class="mt-1 block w-full"
-		        v-model="form.first_name"
-		        required
-		        autofocus
-		        autocomplete="first_name"
-		    />
+                <TextInput
+                    id="first_name"
+                    v-model="form.first_name"
+                    type="text"
+                    class="mt-1 block w-full"
+                    required
+                    autofocus
+                    autocomplete="first_name"
+                />
 
-		    <InputError class="mt-2" :message="form.errors.first_name" />
-		</div>
-		<div>
-		    <InputLabel for="last_name" value="Last Name" />
+                <InputError class="mt-2" :message="form.errors.first_name" />
+            </div>
+            <div>
+                <InputLabel for="last_name" :value="$t('Commons.text.last_name_2')" />
 
-		    <TextInput
-		        id="last_name"
-		        type="text"
-		        class="mt-1 block w-full"
-		        v-model="form.last_name"
-		        required
-		        autocomplete="last_name"
-		    />
+                <TextInput
+                    id="last_name"
+                    v-model="form.last_name"
+                    type="text"
+                    class="mt-1 block w-full"
+                    required
+                    autocomplete="last_name"
+                />
 
-		    <InputError class="mt-2" :message="form.errors.last_name" />
-		</div>
+                <InputError class="mt-2" :message="form.errors.last_name" />
+            </div>
 
             <div>
-                <InputLabel for="email" value="Email" />
+                <InputLabel for="email" :value="$t('Commons.button.email')" />
 
                 <TextInput
                     id="email"
+                    v-model="form.email"
                     type="email"
                     class="mt-1 block w-full"
-                    v-model="form.email"
                     required
                     autocomplete="username"
                 />
@@ -104,112 +101,109 @@ const form = useForm({
                     </Link>
                 </p>
 
-                <div
-                    v-show="status === 'verification-link-sent'"
-                    class="mt-2 text-sm font-medium text-green-600"
-                >
+                <div v-show="status === 'verification-link-sent'" class="mt-2 text-sm font-medium text-green-600">
                     {{ $t('Pages.Profile.Partials.text.a_new_verification_link', {}) }}
                 </div>
             </div>
 
-			<!-- Organization -->
-			<div>
-			    <InputLabel for="organization" value="Organization" />
-			    <TextInput
-			        id="organization"
-			        type="text"
-			        class="mt-1 block w-full"
-			        v-model="form.organization"
-			        required
-			        autocomplete="organization"
-			    />
-			    <InputError class="mt-2" :message="form.errors.organization" />
-			</div>
-			
-			    <!-- Address -->
-			    <div>
-			        <InputLabel for="address" value="Address" />
-			        <TextInput
-			            id="address"
-			            type="text"
-			            class="mt-1 block w-full"
-			            v-model="form.address"
-			            required
-			            autocomplete="address"
-			        />
-			        <InputError class="mt-2" :message="form.errors.address" />
-			    </div>
+            <!-- Organization -->
+            <div>
+                <InputLabel for="organization" :value="$t('Commons.label.organization')" />
+                <TextInput
+                    id="organization"
+                    v-model="form.organization"
+                    type="text"
+                    class="mt-1 block w-full"
+                    required
+                    autocomplete="organization"
+                />
+                <InputError class="mt-2" :message="form.errors.organization" />
+            </div>
 
-			    <!-- City -->
-			    <div>
-			        <InputLabel for="city" value="City" />
-			        <TextInput
-			            id="city"
-			            type="text"
-			            class="mt-1 block w-full"
-			            v-model="form.city"
-			            required
-			            autocomplete="address-level2"
-			        />
-			        <InputError class="mt-2" :message="form.errors.city" />
-			    </div>
+            <!-- Address -->
+            <div>
+                <InputLabel for="address" :value="$t('Commons.text.address_3')" />
+                <TextInput
+                    id="address"
+                    v-model="form.address"
+                    type="text"
+                    class="mt-1 block w-full"
+                    required
+                    autocomplete="address"
+                />
+                <InputError class="mt-2" :message="form.errors.address" />
+            </div>
 
-			    <!-- State -->
-			    <div>
-			        <InputLabel for="state" value="State" />
-			        <TextInput
-			            id="state"
-			            type="text"
-			            class="mt-1 block w-full"
-			            v-model="form.state"
-			            required
-			            autocomplete="address-level1"
-			        />
-			        <InputError class="mt-2" :message="form.errors.state" />
-			    </div>
+            <!-- City -->
+            <div>
+                <InputLabel for="city" :value="$t('Commons.placeholder.city')" />
+                <TextInput
+                    id="city"
+                    v-model="form.city"
+                    type="text"
+                    class="mt-1 block w-full"
+                    required
+                    autocomplete="address-level2"
+                />
+                <InputError class="mt-2" :message="form.errors.city" />
+            </div>
 
-			    <!-- Zip Code -->
-			    <div>
-			        <InputLabel for="zip" value="Zip Code" />
-			        <TextInput
-			            id="zip"
-			            type="text"
-			            class="mt-1 block w-full"
-			            v-model="form.zip"
-			            required
-			            autocomplete="postal-code"
-			        />
-			        <InputError class="mt-2" :message="form.errors.zip" />
-			    </div>
+            <!-- State -->
+            <div>
+                <InputLabel for="state" :value="$t('Commons.placeholder.state')" />
+                <TextInput
+                    id="state"
+                    v-model="form.state"
+                    type="text"
+                    class="mt-1 block w-full"
+                    required
+                    autocomplete="address-level1"
+                />
+                <InputError class="mt-2" :message="form.errors.state" />
+            </div>
 
-			    <!-- County -->
-			    <div>
-			        <InputLabel for="county_id" value="County" />
-			        <!-- <TextInput
+            <!-- Zip Code -->
+            <div>
+                <InputLabel for="zip" :value="$t('Commons.label.zip_code')" />
+                <TextInput
+                    id="zip"
+                    v-model="form.zip"
+                    type="text"
+                    class="mt-1 block w-full"
+                    required
+                    autocomplete="postal-code"
+                />
+                <InputError class="mt-2" :message="form.errors.zip" />
+            </div>
+
+            <!-- County -->
+            <div>
+                <InputLabel for="county_id" :value="$t('Commons.label.county_2')" />
+                <!-- <TextInput
 			            id="county_id"
 			            type="text"
 			            class="mt-1 block w-full"
 			            v-model="form.county_id"
 			            required
-			        />--> <i>{{ $t('Pages.Profile.Partials.text.coming_soon', {}) }}</i>
-			        <InputError class="mt-2" :message="form.errors.county_id" />
-			    </div> 
+			        />-->
+                <i>{{ $t('Pages.Profile.Partials.text.coming_soon', {}) }}</i>
+                <InputError class="mt-2" :message="form.errors.county_id" />
+            </div>
 
-			    <!-- Phone -->
-			    <div>
-			        <InputLabel for="phone" value="Phone" />
-			        <TextInput
-			            id="phone"
-			            type="tel"
-			            class="mt-1 block w-full"
-			            v-model="form.phone"
-			            required
-			            autocomplete="tel"
-			        />
-			        <InputError class="mt-2" :message="form.errors.phone" />
-			    </div>
-			
-			
+            <!-- Phone -->
+            <div>
+                <InputLabel for="phone" :value="$t('Commons.placeholder.phone')" />
+                <TextInput
+                    id="phone"
+                    v-model="form.phone"
+                    type="tel"
+                    class="mt-1 block w-full"
+                    required
+                    autocomplete="tel"
+                />
+                <InputError class="mt-2" :message="form.errors.phone" />
+            </div>
+
             <div class="flex items-center gap-4">
                 <PrimaryButton :disabled="form.processing">{{ $t('Commons.button.save', {}) }}</PrimaryButton>
 
@@ -219,10 +213,7 @@ const form = useForm({
                     leave-active-class="transition ease-in-out"
                     leave-to-class="opacity-0"
                 >
-                    <p
-                        v-if="form.recentlySuccessful"
-                        class="text-sm text-gray-600"
-                    >
+                    <p v-if="form.recentlySuccessful" class="text-sm text-gray-600">
                         {{ $t('Pages.Profile.Partials.text.saved', {}) }}
                     </p>
                 </Transition>

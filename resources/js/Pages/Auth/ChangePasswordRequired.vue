@@ -42,13 +42,13 @@ const submit = () => {
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="password" value="New Password" />
+                <InputLabel for="password" :value="$t('Commons.text.new_password')" />
 
                 <TextInput
                     id="password"
+                    v-model="form.password"
                     type="password"
                     class="mt-1 block w-full"
-                    v-model="form.password"
                     required
                     autofocus
                     autocomplete="new-password"
@@ -58,38 +58,30 @@ const submit = () => {
             </div>
 
             <div class="mt-4">
-                <InputLabel
-                    for="password_confirmation"
-                    value="Confirm New Password"
-                />
+                <InputLabel for="password_confirmation" :value="$t('Commons.label.confirm_new_password')" />
 
                 <TextInput
                     id="password_confirmation"
+                    v-model="form.password_confirmation"
                     type="password"
                     class="mt-1 block w-full"
-                    v-model="form.password_confirmation"
                     required
                     autocomplete="new-password"
                 />
 
-                <InputError
-                    class="mt-2"
-                    :message="form.errors.password_confirmation"
-                />
+                <InputError class="mt-2" :message="form.errors.password_confirmation" />
             </div>
 
-            <div class="mt-4 flex items-center justify-between">
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <Link
                     :href="route('logout')"
                     method="post"
                     as="button"
                     class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                >{{ $t('Commons.link.log_out', {}) }}</Link>
-
-                <PrimaryButton
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
+                    >{{ $t('Commons.link.log_out', {}) }}</Link
                 >
+
+                <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     {{ $t('Commons.button.save_password', {}) }}
                 </PrimaryButton>
             </div>

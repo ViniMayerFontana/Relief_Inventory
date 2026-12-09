@@ -40,29 +40,42 @@ const submit = () => {
 </script>
 
 <template>
-    <GuestLayout>
+    <GuestLayout class="planck-theme">
         <Head :title="$t('Commons.title.log_in')" />
 
-        <div v-if="$page.props.warehouse.multiple" class="mb-4 rounded border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
+        <div
+            v-if="$page.props.warehouse.multiple"
+            class="mb-4 rounded border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700"
+        >
             {{ $t('Pages.Auth.text.signing_in_to', {}) }} <strong>{{ $page.props.warehouse.name }}</strong>
             <template v-if="chooser">
                 &middot;
-                <button type="button" class="underline text-blue-700" @click="choosing = !choosing">{{ $t('Pages.Auth.button.not_the_right_warehouse', {}) }}</button>
+                <button type="button" class="text-blue-700 underline" @click="choosing = !choosing">
+                    {{ $t('Pages.Auth.button.not_the_right_warehouse', {}) }}
+                </button>
             </template>
         </div>
 
         <div v-if="chooser && choosing" class="mb-4 rounded border border-gray-200 px-3 py-3 text-sm">
             <ul v-if="chooser.options.length" class="space-y-1">
                 <li v-for="option in chooser.options" :key="option.id">
-                    <a :href="`/login?w=${option.id}`" class="underline text-blue-700">{{ option.name }}</a>
+                    <a :href="`/login?w=${option.id}`" class="text-blue-700 underline">{{ option.name }}</a>
                 </li>
             </ul>
             <form class="mt-2 flex items-start gap-2" @submit.prevent="chooseByCode">
                 <div class="flex-1">
-                    <TextInput type="text" class="block w-full font-mono uppercase" v-model="codeForm.code" :placeholder="$t('Pages.Auth.placeholder.or_enter_a_warehouse')" autocomplete="off" />
+                    <TextInput
+                        v-model="codeForm.code"
+                        type="text"
+                        class="block w-full font-mono uppercase"
+                        :placeholder="$t('Pages.Auth.placeholder.or_enter_a_warehouse')"
+                        autocomplete="off"
+                    />
                     <InputError class="mt-1" :message="codeForm.errors.code" />
                 </div>
-                <PrimaryButton type="submit" :disabled="codeForm.processing || !codeForm.code">{{ $t('Commons.button.go', {}) }}</PrimaryButton>
+                <PrimaryButton type="submit" :disabled="codeForm.processing || !codeForm.code">{{
+                    $t('Commons.button.go', {})
+                }}</PrimaryButton>
             </form>
         </div>
 
@@ -72,13 +85,13 @@ const submit = () => {
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="email" value="Email" />
+                <InputLabel for="email" :value="$t('Commons.button.email')" />
 
                 <TextInput
                     id="email"
+                    v-model="form.email"
                     type="email"
                     class="mt-1 block w-full"
-                    v-model="form.email"
                     required
                     autofocus
                     autocomplete="username"
@@ -88,13 +101,13 @@ const submit = () => {
             </div>
 
             <div class="mt-4">
-                <InputLabel for="password" value="Password" />
+                <InputLabel for="password" :value="$t('Commons.placeholder.password')" />
 
                 <TextInput
                     id="password"
+                    v-model="form.password"
                     type="password"
                     class="mt-1 block w-full"
-                    v-model="form.password"
                     required
                     autocomplete="current-password"
                 />
@@ -104,10 +117,8 @@ const submit = () => {
 
             <div class="mt-4 block">
                 <label class="flex items-center">
-                    <Checkbox name="remember" v-model:checked="form.remember" />
-                    <span class="ms-2 text-sm text-gray-600"
-                        >{{ $t('Commons.text.remember_me', {}) }}</span
-                    >
+                    <Checkbox v-model:checked="form.remember" name="remember" />
+                    <span class="ms-2 text-sm text-gray-600">{{ $t('Commons.text.remember_me', {}) }}</span>
                 </label>
             </div>
 
@@ -120,11 +131,7 @@ const submit = () => {
                     {{ $t('Pages.Auth.link.forgot_your_password', {}) }}
                 </Link>
 
-                <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
+                <PrimaryButton class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     {{ $t('Commons.button.log_in', {}) }}
                 </PrimaryButton>
             </div>

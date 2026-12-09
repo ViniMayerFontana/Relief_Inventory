@@ -44,6 +44,14 @@
         }
     },
     "scripts": {
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "./node_modules/.bin/squeeze \"php artisan test 2>&1\""
+        ],
+        "test:plain": [
+            "Composer\\Config::disableProcessTimeout",
+            "php artisan test"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"

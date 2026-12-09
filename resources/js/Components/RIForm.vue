@@ -30,7 +30,7 @@
 
       <RIForm ... :filter="(r) => !onlyFlagged || r.flagged">
         <template #listactions>
-          <label><input type="checkbox" v-model="onlyFlagged" /> Flagged only</label>
+          <label><input type="checkbox" v-model="onlyFlagged" /> {{ $t('Commons.label.flagged_only') }}</label>
         </template>
         ...
       </RIForm>
@@ -122,225 +122,247 @@
 
 -->
 <template>
-  <div class="ri_form_container">
-    <div v-if="!record" class="ri_datatable_container">
-      <h2 class="ri_datatable_head">{{ title }}
-        <span class="ri_titleactions">
-          <slot name="titleactions"></slot>
-          <button @click="newRecord()" class="ri_defaultbutton">{{ newrecordcaption }}</button>
-        </span>
-      </h2>
-      <div v-if="$slots.listactions" class="ri_listactions">
-        <slot name="listactions"></slot>
-      </div>
-      <p v-if="successMessage" class="ri_success">{{ successMessage }}</p>
-      <table border="1" class="ri_datatable">
-        <thead>
-          <tr>
-            <slot name="thead"></slot>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(record, index) in filteredRecords" :key="record.id" @click="selectRecord(record)">
-            <slot name="tbody" :record="record" :index="index"></slot>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div v-else class="ri_dataform_container">
-      <h2 class="ri_dataform_head">
-        <img :src="editing ? '/img/edit-icon.webp' : '/img/edit-padlock-icon.webp'" style="width: 1.5em; float: right; cursor:pointer;" @click="toggleEdit()" />
-        {{ title }} - Details
-      </h2>
-      <slot :editing="editing" :record="record" :templates="templates"></slot>
-      <p v-if="saveError" class="ri_error">{{ saveError }}</p>
-      <slot
-        name="actions"
-        :editing="editing"
-        :record="record"
-        :confirmingDelete="confirmingDelete"
-        :save="saveRecord"
-        :cancel="cancelRecord"
-        :delete="deleteRecord"
-        :keepRecord="() => (confirmingDelete = false)"
-      >
-        <div class="ri_formactions">
-          <button v-if="editing" @click="saveRecord()" class="ri_defaultbutton">Save</button>
-          <button v-if="editing" @click="cancelRecord()" class="ri_formbutton">Cancel Changes</button>
-          <button v-if="editing" @click="deleteRecord()" class="ri_deletebutton" :class="{ ri_confirming: confirmingDelete }">
-            {{ confirmingDelete ? 'Confirm Delete — cannot be undone' : 'Delete' }}
-          </button>
-          <button v-if="editing && confirmingDelete" @click="confirmingDelete = false" class="ri_linkbutton">Keep Record</button>
-          <button v-if="!editing" @click="cancelRecord()" class="ri_defaultbutton">Back to List</button>
+    <div class="ri_form_container">
+        <div v-if="!record" class="ri_datatable_container">
+            <h2 class="ri_datatable_head">
+                {{ title }}
+                <span class="ri_titleactions">
+                    <slot name="titleactions"></slot>
+                    <button class="ri_defaultbutton" @click="newRecord()">{{ newrecordcaption }}</button>
+                </span>
+            </h2>
+            <div v-if="$slots.listactions" class="ri_listactions">
+                <slot name="listactions"></slot>
+            </div>
+            <p v-if="successMessage" class="ri_success">{{ successMessage }}</p>
+            <table border="1" class="ri_datatable">
+                <thead>
+                    <tr>
+                        <slot name="thead"></slot>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="(record, index) in filteredRecords" :key="record.id" @click="selectRecord(record)">
+                        <slot name="tbody" :record="record" :index="index"></slot>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-      </slot>
+        <div v-else class="ri_dataform_container">
+            <h2 class="ri_dataform_head">
+                <img
+                    :src="editing ? '/img/edit-icon.webp' : '/img/edit-padlock-icon.webp'"
+                    style="width: 1.5em; float: right; cursor: pointer"
+                    @click="toggleEdit()"
+                />
+                {{ title }} - {{ $t('Commons.text.details') }}
+            </h2>
+            <slot :editing="editing" :record="record" :templates="templates"></slot>
+            <p v-if="saveError" class="ri_error">{{ saveError }}</p>
+            <slot
+                name="actions"
+                :editing="editing"
+                :record="record"
+                :confirming-delete="confirmingDelete"
+                :save="saveRecord"
+                :cancel="cancelRecord"
+                :delete="deleteRecord"
+                :keep-record="() => (confirmingDelete = false)"
+            >
+                <div class="ri_formactions">
+                    <button v-if="editing" class="ri_defaultbutton" @click="saveRecord()">
+                        {{ $t('Commons.button.save', {}) }}
+                    </button>
+                    <button v-if="editing" class="ri_formbutton" @click="cancelRecord()">
+                        {{ $t('Commons.button.cancel_changes', {}) }}
+                    </button>
+                    <button
+                        v-if="editing"
+                        class="ri_deletebutton"
+                        :class="{ ri_confirming: confirmingDelete }"
+                        @click="deleteRecord()"
+                    >
+                        {{
+                            confirmingDelete
+                                ? $t('Commons.button.confirm_delete_cannot_undo', {})
+                                : $t('Commons.button.delete')
+                        }}
+                    </button>
+                    <button v-if="editing && confirmingDelete" class="ri_linkbutton" @click="confirmingDelete = false">
+                        {{ $t('Commons.button.keep_record', {}) }}
+                    </button>
+                    <button v-if="!editing" class="ri_defaultbutton" @click="cancelRecord()">
+                        {{ $t('Components.button.back_to_list', {}) }}
+                    </button>
+                </div>
+            </slot>
+        </div>
     </div>
-  </div>
 </template>
 
 <script>
-import axios from "axios";
+import axios from 'axios';
 import { t } from '@/i18n';
 
 export default {
-  props: {
-    title: {
-      type: String,
-      required: true,
+    props: {
+        title: {
+            type: String,
+            required: true,
+        },
+        datasource: {
+            type: String,
+            required: true,
+        },
+        precreate: {
+            type: Boolean,
+            default: false,
+        },
+        newrecordcaption: {
+            type: String,
+            default: () => t('Commons.text.new_record'),
+        },
+        // Optional (record) => boolean predicate narrowing the list view. Pair
+        // with the #listactions slot for the filter UI itself — see the doc
+        // comment at the top of this file.
+        filter: {
+            type: Function,
+            default: null,
+        },
+        // Optional (a, b) => number comparator (Array.prototype.sort contract)
+        // applied to the list view after `filter` — see the doc comment above.
+        sort: {
+            type: Function,
+            default: null,
+        },
     },
-    datasource: {
-      type: String,
-      required: true,
+    emits: ['select', 'new', 'saved'],
+    data() {
+        return {
+            records: [],
+            templates: [],
+            record: null,
+            editing: false,
+            saveError: null,
+            successMessage: null,
+            confirmingDelete: false,
+        };
     },
-    precreate: {
-      type: Boolean,
-      default: false,
+    computed: {
+        filteredRecords() {
+            const records = this.filter ? this.records.filter(this.filter) : this.records;
+            return this.sort ? [...records].sort(this.sort) : records;
+        },
     },
-    newrecordcaption: {
-      type: String,
-      default: t('Commons.text.new_record'),
+    created() {
+        this.fetchRecords();
     },
-    // Optional (record) => boolean predicate narrowing the list view. Pair
-    // with the #listactions slot for the filter UI itself — see the doc
-    // comment at the top of this file.
-    filter: {
-      type: Function,
-      default: null,
+    methods: {
+        describeSaveError(error) {
+            const errors = error.response?.data?.errors;
+            if (errors) {
+                return Object.values(errors).flat().join(' ');
+            }
+            return error.response?.data?.message || 'Could not save. Please try again.';
+        },
+        fetchRecords() {
+            axios
+                .get(this.datasource)
+                .then((response) => {
+                    this.records = response.data.records;
+                    this.templates = response.data.templates;
+                })
+                .catch((error) => {
+                    console.error('Error fetching records:', error);
+                });
+        },
+        selectRecord(record) {
+            this.successMessage = null;
+            this.record = JSON.parse(JSON.stringify(record));
+            this.$emit('select', this.record);
+        },
+        // keepOpen leaves the form open on the saved record (refreshed from the
+        // server response) instead of returning to the list — for a page
+        // implementing its own multi-step flow via the #actions slot.
+        saveRecord(keepOpen = false) {
+            this.saveError = null;
+            this.successMessage = null;
+            this.confirmingDelete = false;
+            const isUpdate = !!(this.record && this.record.id);
+            const request = isUpdate
+                ? axios.put(this.datasource + '/' + this.record.id, this.record)
+                : axios.post(this.datasource, this.record);
+            // Resolves true/false rather than rejecting, so a plain
+            // `@click="saveRecord()"` (the default action bar) doesn't produce an
+            // unhandled rejection — callers that care about success (e.g. a
+            // wizard's #actions slot deciding whether to advance) can await it.
+            return request
+                .then((response) => {
+                    this.$emit('saved', response.data.record);
+                    if (keepOpen) {
+                        this.record = response.data.record;
+                    } else {
+                        this.records = [];
+                        this.cancelRecord();
+                        this.fetchRecords();
+                        this.successMessage = isUpdate ? 'Record saved successfully.' : 'Record created successfully.';
+                    }
+                    return true;
+                })
+                .catch((error) => {
+                    console.log(error);
+                    this.saveError = this.describeSaveError(error);
+                    return false;
+                });
+        },
+        deleteRecord() {
+            // Two-step inline confirm: first click arms the button, second deletes.
+            if (!this.confirmingDelete) {
+                this.confirmingDelete = true;
+                return;
+            }
+            this.confirmingDelete = false;
+            this.saveError = null;
+            this.successMessage = null;
+            axios
+                .delete(this.datasource + '/' + this.record.id)
+                .then((response) => {
+                    this.records = [];
+                    this.cancelRecord();
+                    this.fetchRecords();
+                    this.successMessage = 'Record deleted successfully.';
+                })
+                .catch((error) => {
+                    console.log(error);
+                    this.saveError = this.describeSaveError(error);
+                });
+        },
+        cancelRecord() {
+            this.editing = false;
+            this.record = null; // Reset the model in the parent
+            this.saveError = null;
+            this.confirmingDelete = false;
+        },
+        toggleEdit() {
+            this.editing = !this.editing;
+            this.confirmingDelete = false;
+        },
+        newRecord() {
+            this.successMessage = null;
+            if (this.precreate) {
+                axios.post(this.datasource, []).then((response) => {
+                    this.record = response.data.record;
+                    this.editing = true;
+                    this.records = [];
+                    this.fetchRecords();
+                    this.$emit('new', this.record);
+                });
+            } else {
+                this.record = JSON.parse(JSON.stringify(this.templates['_default']));
+                this.editing = true;
+                this.$emit('new', this.record);
+            }
+        },
     },
-    // Optional (a, b) => number comparator (Array.prototype.sort contract)
-    // applied to the list view after `filter` — see the doc comment above.
-    sort: {
-      type: Function,
-      default: null,
-    },
-  },
-  emits: ['select', 'new', 'saved'],
-  data() {
-    return {
-      records: [],
-      templates: [],
-      record: null,
-      editing: false,
-      saveError: null,
-      successMessage: null,
-      confirmingDelete: false,
-    };
-  },
-  computed: {
-    filteredRecords() {
-      const records = this.filter ? this.records.filter(this.filter) : this.records;
-      return this.sort ? [...records].sort(this.sort) : records;
-    },
-  },
-  methods: {
-    describeSaveError(error) {
-      const errors = error.response?.data?.errors;
-      if (errors) {
-        return Object.values(errors).flat().join(' ');
-      }
-      return error.response?.data?.message || 'Could not save. Please try again.';
-    },
-    fetchRecords() {
-      axios
-        .get(this.datasource)
-        .then((response) => {
-          this.records = response.data.records;
-          this.templates = response.data.templates;
-        })
-        .catch((error) => {
-          console.error("Error fetching records:", error);
-        });
-    },
-    selectRecord(record) {
-      this.successMessage = null;
-      this.record = JSON.parse(JSON.stringify(record));
-      this.$emit('select', this.record);
-    },
-    // keepOpen leaves the form open on the saved record (refreshed from the
-    // server response) instead of returning to the list — for a page
-    // implementing its own multi-step flow via the #actions slot.
-    saveRecord(keepOpen = false) {
-      this.saveError = null;
-      this.successMessage = null;
-      this.confirmingDelete = false;
-      const isUpdate = !!(this.record && this.record.id);
-      const request = isUpdate
-        ? axios.put(this.datasource + "/" + this.record.id, this.record)
-        : axios.post(this.datasource, this.record);
-      // Resolves true/false rather than rejecting, so a plain
-      // `@click="saveRecord()"` (the default action bar) doesn't produce an
-      // unhandled rejection — callers that care about success (e.g. a
-      // wizard's #actions slot deciding whether to advance) can await it.
-      return request
-        .then((response) => {
-          this.$emit('saved', response.data.record);
-          if (keepOpen) {
-            this.record = response.data.record;
-          } else {
-            this.records = [];
-            this.cancelRecord();
-            this.fetchRecords();
-            this.successMessage = isUpdate ? 'Record saved successfully.' : 'Record created successfully.';
-          }
-          return true;
-        })
-        .catch((error) => {
-          console.log(error);
-          this.saveError = this.describeSaveError(error);
-          return false;
-        });
-    },
-    deleteRecord() {
-      // Two-step inline confirm: first click arms the button, second deletes.
-      if (!this.confirmingDelete) {
-        this.confirmingDelete = true;
-        return;
-      }
-      this.confirmingDelete = false;
-      this.saveError = null;
-      this.successMessage = null;
-      axios.delete(this.datasource + "/" + this.record.id)
-        .then((response) => {
-          this.records = [];
-          this.cancelRecord();
-          this.fetchRecords();
-          this.successMessage = 'Record deleted successfully.';
-        })
-        .catch((error) => {
-          console.log(error);
-          this.saveError = this.describeSaveError(error);
-        });
-    },
-    cancelRecord() {
-      this.editing = false;
-      this.record = null; // Reset the model in the parent
-      this.saveError = null;
-      this.confirmingDelete = false;
-    },
-    toggleEdit() {
-      this.editing = !this.editing;
-      this.confirmingDelete = false;
-    },
-    newRecord() {
-      this.successMessage = null;
-      if (this.precreate) {
-        axios.post(this.datasource, [])
-          .then((response) => {
-            this.record = response.data.record;
-            this.editing = true;
-            this.records = [];
-            this.fetchRecords();
-            this.$emit('new', this.record);
-          });
-      } else {
-        this.record = JSON.parse(JSON.stringify(this.templates['_default']));
-        this.editing = true;
-        this.$emit('new', this.record);
-      }
-    },
-  },
-  created() {
-    this.fetchRecords();
-  },
 };
 </script>

@@ -19,7 +19,7 @@
 <body>
     <h1>{{ __("reports.Training.SignupPoster.text.sign_up_for_training_2") }}</h1>
     <div class="lead">{{ __("reports.Training.SignupPoster.text.scan_with_your_phone") }}</div>
-    <div class="qr">{!! $qr !!}</div>
+    <div class="qr">{!! $qr !!}</div> {{-- nosemgrep: blade-raw-echo -- QR SVG gerado localmente pela lib de QR, não é input de usuário --}}
     <div class="url">{{ $url }}</div>
     <div class="foot">{{ config('app.name') }}</div>
 </body>

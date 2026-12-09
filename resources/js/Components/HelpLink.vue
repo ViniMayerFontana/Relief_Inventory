@@ -14,21 +14,21 @@
 
 <script setup>
 defineProps({
-	guide: { type: String, required: true },
+    guide: { type: String, required: true },
 });
 </script>
 
 <template>
-	<a :href="'/help/' + guide" target="_blank" class="ri_helplink">{{ $t('Commons.link.help', {}) }} <slot /></a>
+    <a :href="'/help/' + guide" target="_blank" class="ri_helplink">{{ $t('Commons.link.help', {}) }} <slot /></a>
 </template>
 
 <style scoped>
 .ri_helplink {
-	color: #007bff;
-	text-decoration: underline;
-	font-size: 0.9rem;
-	font-weight: normal;
-	align-self: center;
-	white-space: nowrap;
+    color: #007bff;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    font-weight: normal;
+    align-self: center;
+    white-space: nowrap;
 }
 </style>

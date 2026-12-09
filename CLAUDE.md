@@ -50,6 +50,12 @@ from the migrations (use it instead of grepping 240 migrations). It is generated
 `dev/scripts/schema-doc.sh` and commit the result with the migration. Never edit it by hand. A test (`SchemaDocFreshTest`) fails if it is stale.
 The script needs a local MariaDB and the test-database grant from `dev/TESTING.md`.
 
+## Terminal Output Compression (`ai-squeeze`)
+- Verbose npm/composer scripts (`build`, `lint`, `format:check`, `test:integration`, `sec:*`, `composer test`) run their output through `ai-squeeze` (deterministic log compressor; short output under 20 lines passes through intact, exit codes are propagated).
+- For ad-hoc verbose commands (`php artisan test`, `npx vitest`, `git log`), source `scripts/shell-squeeze.sh` or pipe through `./node_modules/.bin/squeeze`. `git diff` is deliberately NOT wrapped: compression can hide diff lines needed for review.
+- For agent shells, export `BASH_ENV=/abs/path/scripts/shell-squeeze.sh` in the process environment (Dockerfile ENV / entrypoint); non-interactive `bash -c` never reads `~/.bashrc`.
+- Never disable or bypass `squeeze` unless debugging raw ANSI/formatting output.
+
 ## Commands
 
 ```bash
@@ -88,3 +94,11 @@ management commands: `instance:status` is the overview; the table is in `dev/not
   cookies, emailed links or anything assuming one database, read the rules in the `WarehouseContext` class comment and
   `dev/notes/MULTI_WAREHOUSE_NOTES.md`.**
 - **Training warehouse:** a warehouse of its own, not a mode. → `dev/notes/TRAINING_WAREHOUSE.md`
+
+## Code Navigation & Context Economy (MANDATORY)
+This repository uses **CodeGraph** (`@colbymchenry/codegraph`) for semantic indexing and dependency mapping. To minimize token usage and avoid blind context loading, you MUST follow these rules on every task:
+
+1. **No Blind Scanning:** Never run broad `find`, `ls -R`, recursive `grep`, or read entire files just to discover where symbols, routes, components, or functions live.
+2. **Query CodeGraph First:** Before opening or editing any file, query CodeGraph first (via MCP tool if connected, or via `npm run codegraph:query -- "<symbol_or_term>"` in CLI) to locate exact file paths, definitions, callers, and impacted dependencies.
+3. **Surgical File Reads:** Open and read only the specific files and line ranges identified by CodeGraph.
+4. **Keep the Graph Updated:** Whenever you create new files, rename components, or modify function signatures/imports, run `npm run codegraph:index` at the end of your task to keep the local graph synchronized.

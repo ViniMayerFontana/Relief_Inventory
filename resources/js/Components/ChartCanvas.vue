@@ -11,59 +11,81 @@
 	accessible name.
 -->
 
-<script>import { t } from '@/i18n';
-
+<script>
+import { t } from '@/i18n';
 
 import {
-	Chart, BarController, LineController, BarElement, LineElement, PointElement,
-	CategoryScale, LinearScale, Tooltip, Legend,
+    Chart,
+    BarController,
+    LineController,
+    BarElement,
+    LineElement,
+    PointElement,
+    CategoryScale,
+    LinearScale,
+    Tooltip,
+    Legend,
 } from 'chart.js';
 
-Chart.register(BarController, LineController, BarElement, LineElement, PointElement,
-	CategoryScale, LinearScale, Tooltip, Legend);
+Chart.register(
+    BarController,
+    LineController,
+    BarElement,
+    LineElement,
+    PointElement,
+    CategoryScale,
+    LinearScale,
+    Tooltip,
+    Legend,
+);
 
 // Same face as the page (tailwind.config.js `sans`), so an emoji in a label comes from the shared emoji font.
 Chart.defaults.font.family = "Figtree, 'RI Emoji', ui-sans-serif, system-ui, sans-serif";
 
 export default {
-	props: {
-		config: { type: Object, required: true },
-		label: { type: String, default: t('Commons.text.chart') },
-		height: { type: Number, default: 260 },
-	},
-	data() {
-		return { chart: null };
-	},
-	watch: {
-		config: { handler() { this.draw(); }, deep: true },
-	},
-	mounted() {
-		this.draw();
-	},
-	beforeUnmount() {
-		this.chart?.destroy();
-	},
-	methods: {
-		draw() {
-			this.chart?.destroy();
-			this.chart = new Chart(this.$refs.canvas, {
-				...this.config,
-				options: { responsive: true, maintainAspectRatio: false, animation: false, ...this.config.options },
-			});
-		},
-	},
+    props: {
+        config: { type: Object, required: true },
+        label: { type: String, default: () => t('Commons.text.chart') },
+        height: { type: Number, default: 260 },
+    },
+    data() {
+        return { chart: null };
+    },
+    watch: {
+        config: {
+            handler() {
+                this.draw();
+            },
+            deep: true,
+        },
+    },
+    mounted() {
+        this.draw();
+    },
+    beforeUnmount() {
+        this.chart?.destroy();
+    },
+    methods: {
+        draw() {
+            this.chart?.destroy();
+            this.chart = new Chart(this.$refs.canvas, {
+                ...this.config,
+                options: { responsive: true, maintainAspectRatio: false, animation: false, ...this.config.options },
+            });
+        },
+    },
 };
 </script>
 
 <template>
-	<div class="chartcanvas" :style="{ height: height + 'px' }">
-		<canvas ref="canvas" role="img" :aria-label="label"></canvas>
-	</div>
+    <div class="chartcanvas" :style="{ height: height + 'px' }">
+        <canvas ref="canvas" role="img" :aria-label="label"></canvas>
+    </div>
 </template>
 
 <style scoped>
 .chartcanvas {
-	position: relative;
-	width: 100%;
+    position: relative;
+    width: 100%;
 }
 </style>

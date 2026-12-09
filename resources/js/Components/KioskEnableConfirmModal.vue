@@ -20,10 +20,10 @@ import axios from 'axios';
 import Modal from '@/Components/Modal.vue';
 
 const props = defineProps({
-	show: {
-		type: Boolean,
-		default: false,
-	},
+    show: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const emit = defineEmits(['close', 'enabled']);
@@ -36,90 +36,102 @@ const error = ref(null);
 const locations = ref([]);
 const locationId = ref(null);
 
-watch(() => props.show, async (show) => {
-	if (!show) return;
-	try {
-		const response = await axios.get('/json/kiosk-locations/active');
-		locations.value = response.data.records;
-		locationId.value = locations.value.length === 1 ? locations.value[0].id : null;
-	} catch (e) {
-		locations.value = [];
-	}
-});
+watch(
+    () => props.show,
+    async (show) => {
+        if (!show) return;
+        try {
+            const response = await axios.get('/json/kiosk-locations/active');
+            locations.value = response.data.records;
+            locationId.value = locations.value.length === 1 ? locations.value[0].id : null;
+        } catch (e) {
+            locations.value = [];
+        }
+    },
+);
 
 function cancel() {
-	if (enabling.value) return;
-	error.value = null;
-	emit('close');
+    if (enabling.value) return;
+    error.value = null;
+    emit('close');
 }
 
 async function confirm() {
-	// No Fullscreen API attempt here (or anywhere in the kiosk flow) —
-	// tried and dropped. It was requested at this click (the only place
-	// with a real user gesture to spend) but Safari broke visibly: entering
-	// fullscreen starts a native transition animation, and the navigation
-	// below (once the enable-lock POST resolves) fired while that was still
-	// mid-flight, interrupting it and leaving the browser stuck on a black
-	// frame. iPad kiosks are the realistic deployment target and Safari
-	// won't reliably honor this regardless, so it's not worth chasing
-	// further — real lockdown, if ever needed, is an OS-level `--kiosk`
-	// launch on the device, not something this page can arrange.
-	enabling.value = true;
-	error.value = null;
-	try {
-		await axios.post('/json/volunteer-kiosk/enable-lock', { location_id: locationId.value });
-		emit('enabled');
-	} catch (e) {
-		error.value = e.response?.data?.message || 'Could not enable kiosk mode.';
-		enabling.value = false;
-	}
+    // No Fullscreen API attempt here (or anywhere in the kiosk flow) —
+    // tried and dropped. It was requested at this click (the only place
+    // with a real user gesture to spend) but Safari broke visibly: entering
+    // fullscreen starts a native transition animation, and the navigation
+    // below (once the enable-lock POST resolves) fired while that was still
+    // mid-flight, interrupting it and leaving the browser stuck on a black
+    // frame. iPad kiosks are the realistic deployment target and Safari
+    // won't reliably honor this regardless, so it's not worth chasing
+    // further — real lockdown, if ever needed, is an OS-level `--kiosk`
+    // launch on the device, not something this page can arrange.
+    enabling.value = true;
+    error.value = null;
+    try {
+        await axios.post('/json/volunteer-kiosk/enable-lock', { location_id: locationId.value });
+        emit('enabled');
+    } catch (e) {
+        error.value = e.response?.data?.message || 'Could not enable kiosk mode.';
+        enabling.value = false;
+    }
 }
 </script>
 
 <template>
-	<Modal :show="show" @close="cancel">
-		<div class="kecm_body">
-			<h2 class="kecm_title">{{ $t('Components.heading.enable_kiosk_mode', {}) }}</h2>
-			<p class="kecm_text">
-				{{ $t('Components.text.this_will_log_you', {}) }}
-			</p>
-			<label v-if="locations.length > 1" class="ri_formcontrol">
-				<span class="text-gray-700">{{ $t('Components.text.which_location_is_this', {}) }}</span>
-				<select v-model.number="locationId" class="ri_forminput">
-					<option :value="null">— Choose —</option>
-					<option v-for="location in locations" :key="location.id" :value="location.id">{{ location.name }}</option>
-				</select>
-			</label>
-			<p v-if="error" class="kecm_error">{{ error }}</p>
-			<div class="ri_formactions">
-				<button type="button" class="ri_defaultbutton" :disabled="enabling || (locations.length > 1 && !locationId)" @click="confirm">
-					{{ enabling ? $t('Commons.button.enabling') : $t('Components.button.enable_kiosk_mode') }}
-				</button>
-				<button type="button" class="ri_formbutton" :disabled="enabling" @click="cancel">{{ $t('Commons.button.cancel', {}) }}</button>
-			</div>
-		</div>
-	</Modal>
+    <Modal :show="show" @close="cancel">
+        <div class="kecm_body">
+            <h2 class="kecm_title">{{ $t('Components.heading.enable_kiosk_mode', {}) }}</h2>
+            <p class="kecm_text">
+                {{ $t('Components.text.this_will_log_you', {}) }}
+            </p>
+            <label v-if="locations.length > 1" class="ri_formcontrol">
+                <span class="text-gray-700">{{ $t('Components.text.which_location_is_this', {}) }}</span>
+                <select v-model.number="locationId" class="ri_forminput">
+                    <option :value="null">— Choose —</option>
+                    <option v-for="location in locations" :key="location.id" :value="location.id">
+                        {{ location.name }}
+                    </option>
+                </select>
+            </label>
+            <p v-if="error" class="kecm_error">{{ error }}</p>
+            <div class="ri_formactions">
+                <button
+                    type="button"
+                    class="ri_defaultbutton"
+                    :disabled="enabling || (locations.length > 1 && !locationId)"
+                    @click="confirm"
+                >
+                    {{ enabling ? $t('Commons.button.enabling') : $t('Components.button.enable_kiosk_mode') }}
+                </button>
+                <button type="button" class="ri_formbutton" :disabled="enabling" @click="cancel">
+                    {{ $t('Commons.button.cancel', {}) }}
+                </button>
+            </div>
+        </div>
+    </Modal>
 </template>
 
 <style scoped>
 .kecm_body {
-	padding: 1.5em;
+    padding: 1.5em;
 }
 .kecm_title {
-	font-size: 1.25rem;
-	font-weight: 700;
-	color: #111827;
-	margin: 0 0 0.6em;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.6em;
 }
 .kecm_text {
-	color: #4b5563;
-	font-size: 0.95rem;
-	line-height: 1.5;
-	margin: 0 0 1em;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0 0 1em;
 }
 .kecm_error {
-	color: #b91c1c;
-	font-size: 0.85rem;
-	margin: 0 0 1em;
+    color: #b91c1c;
+    font-size: 0.85rem;
+    margin: 0 0 1em;
 }
 </style>

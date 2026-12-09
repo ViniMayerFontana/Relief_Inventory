@@ -32,7 +32,7 @@
 <body>
 <div class="label-box">
     <div class="order-number">{{ $orderNumber }}</div>
-    <div class="barcode">{!! DNS1D::getBarcodeHTML($orderNumber, 'C128', 2, 60) !!}</div>
+    <div class="barcode">{!! DNS1D::getBarcodeHTML($orderNumber, 'C128', 2, 60) !!}</div> {{-- nosemgrep: blade-raw-echo -- HTML de código de barras gerado pela lib DNS1D, não é input de usuário --}}
 
     <div class="field shipto">
         <div class="k">{{ __("reports.ShippingLabel.text.ship_to_delivery_address") }}</div>

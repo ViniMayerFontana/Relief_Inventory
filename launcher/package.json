@@ -4,9 +4,13 @@
     "version": "0.2.0",
     "type": "module",
     "scripts": {
+        "// dev": "Vite dev server for the UI (ui/) with hot reload; run `npm run tauri dev` alongside it for the native window.",
         "dev": "vite --config ui/vite.config.js",
+        "// build": "Production build of the UI assets only (no Rust/Tauri bundle).",
         "build": "vite build --config ui/vite.config.js",
+        "// tauri": "Passthrough to the Tauri CLI; CI uses `tauri build` to produce the desktop installers.",
         "tauri": "tauri",
+        "// build:app": "Full app build (UI + Rust/Tauri bundle) via scripts/build.mjs; used by the release workflows and the root `npm run build:launcher`.",
         "build:app": "node scripts/build.mjs"
     },
     "dependencies": {

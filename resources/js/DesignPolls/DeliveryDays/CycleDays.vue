@@ -12,23 +12,24 @@ const days = blankDays();
 </script>
 
 <template>
-	<DemoFrame :summary="summarize(days)" @reset="resetDays(days)">
-		<div class="dd_chips">
-			<button
-				v-for="day in WEEK_DAYS" :key="day"
-				type="button"
-				class="dd_chip"
-				:class="{ dd_ok: days[day] === 'ok', dd_pref: days[day] === 'pref' }"
-				@click="days[day] = NEXT[days[day]]"
-			>
-				<span v-if="days[day] === 'pref'">★ </span>{{ day }}
-			</button>
-		</div>
-		<div class="dd_legend">
-			<span><span class="dd_swatch"></span>Cannot</span>
-			<span><span class="dd_swatch dd_ok"></span>Can accept</span>
-			<span><span class="dd_swatch dd_pref"></span>★ Preferred</span>
-			<span>Tap again to change</span>
-		</div>
-	</DemoFrame>
+    <DemoFrame :summary="summarize(days)" @reset="resetDays(days)">
+        <div class="dd_chips">
+            <button
+                v-for="day in WEEK_DAYS"
+                :key="day"
+                type="button"
+                class="dd_chip"
+                :class="{ dd_ok: days[day] === 'ok', dd_pref: days[day] === 'pref' }"
+                @click="days[day] = NEXT[days[day]]"
+            >
+                <span v-if="days[day] === 'pref'">★ </span>{{ day }}
+            </button>
+        </div>
+        <div class="dd_legend">
+            <span><span class="dd_swatch"></span>Cannot</span>
+            <span><span class="dd_swatch dd_ok"></span>{{ $t('Commons.text.can_accept') }}</span>
+            <span><span class="dd_swatch dd_pref"></span>★ Preferred</span>
+            <span>{{ $t('DesignPolls.DeliveryDays.text.tap_again_to_change') }}</span>
+        </div>
+    </DemoFrame>
 </template>

@@ -43,6 +43,17 @@ class ItemFamilySeeder extends Seeder
         '06' => 'Cal King',
     ];
 
+    // Family rows use EN package-type names; the packagetypes table is seeded
+    // in pt-BR (PackageTypesSeeder), so translate before lookup.
+    private const PACKAGE_TYPE_PT = [
+        'Bag' => 'Saco',
+        'Case' => 'Caixa',
+        'Each' => 'Unidade',
+        'Roll' => 'Rolo',
+        'Pallet' => 'Pallet',
+        'Gaylord' => 'Gaylord',
+    ];
+
     public function run(): void
     {
         foreach (self::families() as $row) {
@@ -538,7 +549,7 @@ class ItemFamilySeeder extends Seeder
 
         $category = $this->categoryForFamily($family);
         $unit = Unit::where('abbreviation', 'each')->first();
-        $packageType = PackageType::where('singular', $packageTypeName)->first();
+        $packageType = PackageType::where('singular', self::PACKAGE_TYPE_PT[$packageTypeName] ?? $packageTypeName)->first();
 
         $itemType = ItemType::create([
             'family' => $family,

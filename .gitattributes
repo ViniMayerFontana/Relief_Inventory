@@ -9,3 +9,7 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Shell scripts and Git hooks must always be LF (Husky hooks are sh scripts)
+.husky/* text eol=lf
+*.sh text eol=lf

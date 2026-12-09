@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+# pre-commit — fast gate, staged files only (lint-staged).
+# Mutating but limited to staged files (eslint --fix + prettier --write via lint-staged);
+# unstaged changes are never touched. Full checks live in .husky/pre-push.
+npm run lint:fix
+npm run format
+

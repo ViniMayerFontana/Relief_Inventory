@@ -9,29 +9,29 @@
 </script>
 
 <template>
-	<div class="display_layout">
-		<slot />
-		<a href="/login" class="display_login">Log in</a>
-	</div>
+    <div class="display_layout">
+        <slot />
+        <a href="/login" class="display_login">{{ $t('Commons.button.log_in') }}</a>
+    </div>
 </template>
 
 <style scoped>
 .display_layout {
-	min-height: 100vh;
-	background: #f3f4f6;
-	cursor: default;
+    min-height: 100vh;
+    background: #f3f4f6;
+    cursor: default;
 }
 .display_login {
-	position: fixed;
-	left: 8px;
-	bottom: 6px;
-	font-size: 0.7rem;
-	color: #9ca3af;
-	opacity: 0.7;
-	text-decoration: none;
+    position: fixed;
+    left: 8px;
+    bottom: 6px;
+    font-size: 0.7rem;
+    color: #9ca3af;
+    opacity: 0.7;
+    text-decoration: none;
 }
 .display_login:hover {
-	opacity: 1;
-	text-decoration: underline;
+    opacity: 1;
+    text-decoration: underline;
 }
 </style>

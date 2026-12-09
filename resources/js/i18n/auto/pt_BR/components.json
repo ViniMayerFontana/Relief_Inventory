@@ -15,6 +15,7 @@
     },
     "button": {
       "add_note": "+ Adicionar nota",
+      "back_to_list": "Voltar à lista",
       "enable_kiosk_mode": "Ativar modo quiosque",
       "keep_as_typed": "Manter como digitado",
       "pick_existing_instead": "Escolher um existente em vez disso",
@@ -99,7 +100,8 @@
       "too_many_online_lookups": "Muitas consultas online neste minuto - informe os detalhes manualmente.",
       "when_there_s_an": "quando houver uma atualização.",
       "which_location_is_this": "Em qual localização está este quiosque?",
-      "will_queue": "— entrará na fila"
+      "will_queue": "— entrará na fila",
+      "scan_with_camera": "Escanear com a câmera"
     }
   }
 }

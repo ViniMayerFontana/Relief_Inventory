@@ -14,7 +14,7 @@ class Backup extends Model
     public const ACTIVE = ['queued', 'running'];
 
     // Written only by BackupService / BackupController, never from request input.
-    protected $guarded = [];
+    protected $guarded = []; // nosemgrep: laravel-model-unguarded (internal service writes only)
 
     protected $casts = [
         'started_at' => 'datetime',

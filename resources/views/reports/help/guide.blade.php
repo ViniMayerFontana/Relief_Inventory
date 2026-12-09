@@ -6,12 +6,12 @@
 
 @section('content')
     @if ($guide->intro !== '')
-        <p class="intro">{!! $guide->intro !!}</p>
+        <p class="intro">{!! $guide->intro !!}</p> {{-- nosemgrep: blade-raw-echo -- intro renderizada de Markdown do próprio repo --}}
     @endif
 
     @foreach ($guide->sections as $html)
         <div class="section">
-            {!! $html !!}
+            {!! $html !!} {{-- nosemgrep: blade-raw-echo -- seções renderizadas de Markdown do próprio repo --}}
         </div>
     @endforeach
 @endsection

@@ -11,19 +11,19 @@ const props = defineProps({
     status: {
         type: String,
     },
-	turnstile_enabled: {
-	    type: Boolean,
-	    default: true,
-	},
-	turnstile_site_key: {
-	    type: String,
-	    default: null,
-	},
+    turnstile_enabled: {
+        type: Boolean,
+        default: true,
+    },
+    turnstile_site_key: {
+        type: String,
+        default: null,
+    },
 });
 
 const form = useForm({
     email: '',
-	'cf-turnstile-response': '', // Add Turnstile response field
+    'cf-turnstile-response': '', // Add Turnstile response field
 });
 
 // Function to submit the form
@@ -33,7 +33,7 @@ const submit = async () => {
         const turnstileResponse = document.querySelector("[name='cf-turnstile-response']")?.value;
 
         if (!turnstileResponse) {
-            alert("Please complete the CAPTCHA verification.");
+            alert('Please complete the CAPTCHA verification.');
             return;
         }
 
@@ -49,8 +49,8 @@ const submit = async () => {
 // disabled, e.g. a closed-network deployment with no internet access)
 onMounted(() => {
     if (!props.turnstile_enabled) return;
-    const script = document.createElement("script");
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
     script.async = true;
     script.defer = true;
     document.head.appendChild(script);
@@ -65,22 +65,19 @@ onMounted(() => {
             {{ $t('Pages.Auth.text.forgot_your_password_no', {}) }}
         </div>
 
-        <div
-            v-if="status"
-            class="mb-4 text-sm font-medium text-green-600"
-        >
+        <div v-if="status" class="mb-4 text-sm font-medium text-green-600">
             {{ status }}
         </div>
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="email" value="Email" />
+                <InputLabel for="email" :value="$t('Commons.button.email')" />
 
                 <TextInput
                     id="email"
+                    v-model="form.email"
                     type="email"
                     class="mt-1 block w-full"
-                    v-model="form.email"
                     required
                     autofocus
                     autocomplete="username"
@@ -89,21 +86,16 @@ onMounted(() => {
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
-			<!-- Cloudflare Turnstile (hidden on closed-network deployments) -->
-			<div v-if="turnstile_enabled" style="margin-top: 1em;">
-				<div class="cf-turnstile" :data-sitekey="turnstile_site_key"></div>
-			</div>
-			
+            <!-- Cloudflare Turnstile (hidden on closed-network deployments) -->
+            <div v-if="turnstile_enabled" style="margin-top: 1em">
+                <div class="cf-turnstile" :data-sitekey="turnstile_site_key"></div>
+            </div>
+
             <div class="mt-4 flex items-center justify-end">
-                <PrimaryButton
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
+                <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     {{ $t('Pages.Auth.button.email_password_reset_link', {}) }}
                 </PrimaryButton>
             </div>
-
-					
         </form>
     </GuestLayout>
 </template>
