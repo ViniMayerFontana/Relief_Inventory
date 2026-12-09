@@ -50,6 +50,12 @@ from the migrations (use it instead of grepping 240 migrations). It is generated
 `dev/scripts/schema-doc.sh` and commit the result with the migration. Never edit it by hand. A test (`SchemaDocFreshTest`) fails if it is stale.
 The script needs a local MariaDB and the test-database grant from `dev/TESTING.md`.
 
+## Terminal Output Compression (`ai-squeeze`)
+- Verbose npm/composer scripts (`build`, `lint`, `format:check`, `test:integration`, `sec:*`, `composer test`) run their output through `ai-squeeze` (deterministic log compressor; short output under 20 lines passes through intact, exit codes are propagated).
+- For ad-hoc verbose commands (`php artisan test`, `npx vitest`, `git log`), source `scripts/shell-squeeze.sh` or pipe through `./node_modules/.bin/squeeze`. `git diff` is deliberately NOT wrapped: compression can hide diff lines needed for review.
+- For agent shells, export `BASH_ENV=/abs/path/scripts/shell-squeeze.sh` in the process environment (Dockerfile ENV / entrypoint); non-interactive `bash -c` never reads `~/.bashrc`.
+- Never disable or bypass `squeeze` unless debugging raw ANSI/formatting output.
+
 ## Commands
 
 ```bash

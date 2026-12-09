@@ -19,8 +19,8 @@
         "// dev": "Servidor de dev do Vite (assets Vue/Inertia com hot-reload). Junto do `composer run dev`, é o que se usa enquanto programa.",
         "dev": "vite",
 
-        "// build": "Assets de produção em public/build. Rodado pelo Dockerfile e pela CI; obrigatório antes de qualquer deploy.",
-        "build": "vite build",
+        "// build": "Assets de produção em public/build. Rodado pelo Dockerfile e pela CI; obrigatório antes de qualquer deploy. A saída verbosa passa pelo ai-squeeze (compressor determinístico de logs; ver scripts/shell-squeeze.sh).",
+        "build": "squeeze \"vite build 2>&1\"",
 
 
         
@@ -37,14 +37,14 @@
 
 
 
-        "// test:integration": "Testes integrados, usa o banco descartável",
-        "test:integration": "php artisan test --testsuite=Feature",
+        "// test:integration": "Testes integrados, usa o banco descartável. Saída comprimida pelo ai-squeeze: em sucesso mostra só o placar; em falha mostra os blocos de falha completos.",
+        "test:integration": "squeeze \"php artisan test --testsuite=Feature 2>&1\"",
 
 
 
 
-        "// lint": "ESLint em resources/js, só reporta problemas.",
-        "lint": "eslint resources/js",
+        "// lint": "ESLint em resources/js, só reporta problemas. Saída comprimida pelo ai-squeeze quando houver muitos problemas.",
+        "lint": "squeeze \"eslint resources/js 2>&1\"",
 
         "// lint:fix": "ESLint corrigindo automaticamente o que dá.",
         "lint:fix": "eslint resources/js --fix",
@@ -52,15 +52,15 @@
         "// format": "Prettier reescreve os .js/.vue/.css de resources/js.",
         "format": "prettier --write \"resources/js/**/*.{js,vue,css}\"",
         
-        "// format:check": "Verifica a formatação sem alterar nada.",
-        "format:check": "prettier --check \"resources/js/**/*.{js,vue,css}\"",
+        "// format:check": "Verifica a formatação sem alterar nada. Saída comprimida pelo ai-squeeze quando houver muitos arquivos fora do padrão.",
+        "format:check": "squeeze 'prettier --check \"resources/js/**/*.{js,vue,css}\" 2>&1'",
 
 
-        "// sec:semgrep": "Testes de segurança excluindo 3 falsos-positivos",
-        "sec:semgrep": "semgrep scan --config auto --config .semgrep.yml --exclude-rule php.lang.security.unlink-use.unlink-use --exclude-rule php.lang.security.exec-use.exec-use --exclude-rule javascript.vue.security.audit.xss.templates.avoid-v-html.avoid-v-html --error",
+        "// sec:semgrep": "Testes de segurança excluindo 3 falsos-positivos. Saída comprimida pelo ai-squeeze quando houver muitos achados.",
+        "sec:semgrep": "squeeze \"semgrep scan --config auto --config .semgrep.yml --exclude-rule php.lang.security.unlink-use.unlink-use --exclude-rule php.lang.security.exec-use.exec-use --exclude-rule javascript.vue.security.audit.xss.templates.avoid-v-html.avoid-v-html --error 2>&1\"",
         
-        "// sec:semgrep:full": "varredura completa",
-        "sec:semgrep:full": "semgrep scan --config auto --config .semgrep.yml --error",
+        "// sec:semgrep:full": "varredura completa. Saída comprimida pelo ai-squeeze.",
+        "sec:semgrep:full": "squeeze \"semgrep scan --config auto --config .semgrep.yml --error 2>&1\"",
 
 
 
