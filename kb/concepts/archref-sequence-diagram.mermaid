@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant Main
+    participant Stack
+    participant Constructor
+
+    Main->>Main: Import env files
+    Main->>Stack: Create stacks
+    Stack->>Constructor: load constructor
+    Constructor->>Constructor: Validate properties (call validator)
+    Constructor->>Constructor: create components
+    Constructor->>Constructor: print output
