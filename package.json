@@ -47,7 +47,10 @@
         "codegraph:init": "codegraph init",
         "codegraph:index": "codegraph index",
         "codegraph:status": "codegraph status",
-        "codegraph:query": "codegraph query"
+        "codegraph:query": "codegraph query",
+
+        "wiki:add": "git subtree add --prefix=wiki git@github.com:planck-climate/wiki-ai.git main --squash",
+        "wiki:pull": "git subtree pull --prefix=wiki git@github.com:planck-climate/wiki-ai.git main --squash"
     },
 
     "scriptComments": {
