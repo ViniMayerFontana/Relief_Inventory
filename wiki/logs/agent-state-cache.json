@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "purpose": "Compact last-interaction summary per agent role. Feed THIS file to agents instead of logs/agent-activity.md.",
+    "updated": "2026-07-18",
+    "rule": "Never put raw agent-activity.md into context. Read this file. Regenerate with: bash scripts/compress-context.sh"
+  },
+  "agents": [
+    {
+      "agent": "prompt-engineer",
+      "last_date": "2026-07-02",
+      "last_action": "cleaned",
+      "summary": "Wiki-wide reference integrity pass: fixed broken links in agents index/skills/templates/epics, normalized local deploy command guidance, removed dead skill catalog entries, reduced oversized examples in tests-e2e-ministack.skill.md",
+      "blocker": null
+    }
+  ]
+}

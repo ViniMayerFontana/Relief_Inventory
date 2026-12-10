@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "purpose": "Lean 3-field index. Feed THIS to agents for navigation. Open full index.md or individual files only when an ID is directly referenced in the task.",
+    "updated": "2026-07-18",
+    "rule": "Regenerate with: bash scripts/compress-context.sh",
+    "active_ids": ["EP-004", "EP-005", "FT-016", "FT-017", "FT-018", "FT-019", "FT-020", "FT-021"]
+  },
+  "epics": [
+    { "id": "EP-001", "title": "Improve Project Infrastructure", "status": "done" },
+    { "id": "EP-002", "title": "CDK Skills Refactoring — planck-cdk Isolation", "status": "done" },
+    { "id": "EP-003", "title": "Skill Extraction — CDK and NodeJS Knowledge from Profiles", "status": "done" },
+    { "id": "EP-004", "title": "Requirements Folder Separation", "status": "backlog" },
+    { "id": "EP-005", "title": "ArchRef Knowledge Base Cleanup and Standard Enforcement", "status": "backlog" }
+  ],
+  "features": [
+    { "id": "FT-001", "title": "Enforce project/wiki structural separation", "status": "done" },
+    { "id": "FT-002", "title": "Create Linux environment skill", "status": "done" },
+    { "id": "FT-003", "title": "Embed implementation plans as sessions in features", "status": "done" },
+    { "id": "FT-004", "title": "CTO as project domain specialist", "status": "done" },
+    { "id": "FT-005", "title": "Create project reset script", "status": "done" },
+    { "id": "FT-006", "title": "Remove obsolete files and directories", "status": "done" },
+    { "id": "FT-007", "title": "Create planck-cdk-package reference skill", "status": "done" },
+    { "id": "FT-008", "title": "Update CDK skills to use native package code", "status": "done" },
+    { "id": "FT-009", "title": "Standardize component naming convention across CDK skills", "status": "done" },
+    { "id": "FT-010", "title": "Create CDK skill with project naming conventions", "status": "done" },
+    { "id": "FT-011", "title": "Create NodeJS skill with Node 25 and ES Modules", "status": "done" },
+    { "id": "FT-012", "title": "Migrate existing epics/features to wiki-requirements/", "status": "done" },
+    { "id": "FT-013", "title": "Update wiki-usage.skill.md for project-aware path detection", "status": "done" },
+    { "id": "FT-014", "title": "Update write-features and write-epics skills for project-aware paths", "status": "done" },
+    { "id": "FT-015", "title": "Update remaining skills and index.md for new folder structure", "status": "done" },
+    { "id": "FT-016", "title": "Remove PAPERCLIP_NODE_MAX_OLD_SPACE_SIZE from archref-2_0.skill.md", "status": "backlog" },
+    { "id": "FT-017", "title": "Replace axios with native fetch and add axios prohibition", "status": "backlog" },
+    { "id": "FT-018", "title": "Standardize Node.js version to Node.js 25 across all profiles and skills", "status": "backlog" },
+    { "id": "FT-019", "title": "Remove env var default initialization pattern from all skills and profiles", "status": "backlog" },
+    { "id": "FT-020", "title": "Extract Docker Compose documentation from archref-2_0.skill.md", "status": "backlog" },
+    { "id": "FT-021", "title": "Add curl example mandate to prompt-engineer profile", "status": "backlog" }
+  ]
+}
