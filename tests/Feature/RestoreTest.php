@@ -36,7 +36,7 @@ beforeEach(function () {
 
 afterEach(function () {
     if (! empty($GLOBALS['restore_test_dirtied_db'])) {
-        Artisan::call('migrate:fresh', SchemaSnapshot::freshOptions());
+        SchemaSnapshot::fresh();
         $GLOBALS['restore_test_dirtied_db'] = false;
     }
     exec('rm -rf '.escapeshellarg($this->tmp));
@@ -219,10 +219,12 @@ test('the chunked upload resumes, refuses gaps, and an incomplete upload cannot 
     Process::assertNothingRan();
 
     $put(5, 'fghij')->assertOk();
-    $this->postJson("/install/restore/{$id}/complete")->assertOk(); // "all here" — starts nothing by itself
+    $this->postJson("/install/restore/{$id}/complete")->assertOk(); // "all here" â€” starts nothing by itself
     Process::assertNothingRan();
     launchRestore($id)->assertStatus(202);
-    Process::assertRan(fn ($p) => str_contains($p->command, "restore:run '{$id}'") && str_contains($p->command, 'setsid'));
+    // escapeshellarg quotes with single quotes on POSIX and double quotes on Windows; setsid is POSIX-only.
+    Process::assertRan(fn ($p) => str_contains($p->command, 'restore:run '.escapeshellarg($id))
+        && (PHP_OS_FAMILY === 'Windows' || str_contains($p->command, 'setsid')));
     expect($this->getJson('/install/restore/status')->assertOk()->headers->get('Cache-Control'))->toContain('no-store');
 });
 
@@ -241,7 +243,8 @@ test('a second, files-only upload can be launched together with the main one', f
     launchRestore($main, $main)->assertStatus(422);                                  // must be two different uploads
     launchRestore($main, str_repeat('b', 40))->assertNotFound();                      // and a real one
     launchRestore($main, $files)->assertStatus(202);
-    Process::assertRan(fn ($p) => str_contains($p->command, "restore:run '{$main}' '{$files}'"));
+    // escapeshellarg quotes with single quotes on POSIX and double quotes on Windows.
+    Process::assertRan(fn ($p) => str_contains($p->command, 'restore:run '.escapeshellarg($main).' '.escapeshellarg($files)));
 });
 
 test('a hostile upload id cannot escape the restore directory', function () {
@@ -303,9 +306,9 @@ test('a not-a-backup file fails cleanly', function () {
 
 test('a full backup restores onto a fresh instance, blanking what the new key cannot read', function () {
     // Restoring wipes and reloads the whole database (the disposable test one), which also commits the
-    // RefreshDatabase transaction, so rebuild a clean schema when done — see afterEach.
+    // RefreshDatabase transaction, so rebuild a clean schema when done â€” see afterEach.
     $GLOBALS['restore_test_dirtied_db'] = true;
-    Artisan::call('migrate:fresh', SchemaSnapshot::freshOptions());
+    SchemaSnapshot::fresh();
 
     // The "old instance": an administrator, a photo, a federation key encrypted under some other key.
     $admin = User::factory()->create(['email' => 'old-admin@example.com']);
@@ -325,7 +328,7 @@ test('a full backup restores onto a fresh instance, blanking what the new key ca
     expect($backup->status)->toBe('complete')->and($backup->error)->toBeNull();
 
     // The "new instance": empty schema, no logins, never set up, no photo.
-    Artisan::call('migrate:fresh', SchemaSnapshot::freshOptions());
+    SchemaSnapshot::fresh();
     Membership::query()->delete();
     Account::query()->delete();
     unlink($this->tmp.'/private/receiving-photos/p.jpg');
@@ -365,7 +368,7 @@ test('a full backup restores onto a fresh instance, blanking what the new key ca
 
 test('the old warehouse key given at the restore step keeps the encrypted settings readable, and only on a warehouse nothing has been set up in', function () {
     $GLOBALS['restore_test_dirtied_db'] = true;
-    Artisan::call('migrate:fresh', SchemaSnapshot::freshOptions());
+    SchemaSnapshot::fresh();
     $warehouse = Warehouse::current();
     $ownKey = $warehouse->key();
     $oldKey = 'base64:'.base64_encode(Encrypter::generateKey(config('app.cipher')));
@@ -381,7 +384,7 @@ test('the old warehouse key given at the restore step keeps the encrypted settin
     $zip = $backup->fresh()->path();
 
     try {
-        Artisan::call('migrate:fresh', SchemaSnapshot::freshOptions());
+        SchemaSnapshot::fresh();
         Membership::query()->delete();
         Account::query()->delete();
         freshInstance();
@@ -458,7 +461,7 @@ test('a files-only restore lays the files down and leaves the database alone', f
 test('a damaged database is repaired from a database zip plus the best copy of the files', function () {
     // Restoring wipes and reloads the whole (disposable) test database; rebuild a clean schema afterwards.
     $GLOBALS['restore_test_dirtied_db'] = true;
-    Artisan::call('migrate:fresh', SchemaSnapshot::freshOptions());
+    SchemaSnapshot::fresh();
     $service = app(BackupService::class);
 
     // Monday: the database backup. The photo is still the first version.
@@ -550,6 +553,9 @@ test('setup:reset does nothing unless the exact phrase is typed', function () {
 });
 
 test('setup:reset with the phrase typed returns the instance to brand new', function () {
+    // The full reset rebuilds the schema twice (migrate:fresh of main + instance schemas) over the
+    // Docker bridge, slower than the suite's 120s guard; raise the ceiling just for this test.
+    set_time_limit(300);
     $GLOBALS['restore_test_dirtied_db'] = true;
     resetWithTerminal();
     User::factory()->create(['email' => 'doomed@example.com']);

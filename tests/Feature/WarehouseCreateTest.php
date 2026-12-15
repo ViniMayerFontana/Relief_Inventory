@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 
-// MULTI_WAREHOUSE.md §7: making a new, empty warehouse end to end against a real schema and database user. Uses the provisioning
+// MULTI_WAREHOUSE.md Â§7: making a new, empty warehouse end to end against a real schema and database user. Uses the provisioning
 // test user from dev/TESTING.md (skips without it); everything created is dropped again.
 
 use App\Models\Control\Warehouse;
@@ -22,7 +22,7 @@ beforeEach(function () {
     }
     config(['warehouses.provisioning' => [
         'admin_user' => 'ri_test_provisioner', 'admin_password' => 'ri_test_provisioner', 'admin_password_file' => '/nonexistent',
-        'schema_prefix' => 'test_reliefinventory_create'.bin2hex(random_bytes(2)), 'user_host' => 'localhost', 'max_user_connections' => 7,
+        'schema_prefix' => 'test_reliefinventory_create'.bin2hex(random_bytes(2)), 'user_host' => '%', 'max_user_connections' => 7,
     ] + config('warehouses.provisioning')]);
 });
 

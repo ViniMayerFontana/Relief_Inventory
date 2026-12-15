@@ -1,0 +1,74 @@
+﻿
+  [44;1m INFO [49;22m ﻿.
+
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\ProvisionerTest[39m
+  [31;1m⨯[39;22m[90m [39m[90ma new warehouse gets its schema, a user of its own and a password file[39m[90m                                     [39m [90m17.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90ma warehouse's user can't reach another schema, create views, triggers or databases, or be used for FILE acc[39m[90m…[39m [90m0.50s[39m  
+  [32;1m✓[39;22m[90m [39m[90mthe user is limited in connections[39m[90m                                                                          [39m [90m0.42s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mprovisioning twice keeps the password, and repairs a user whose password has drifted[39m[90m                        [39m [90m0.60s[39m  
+  [32;1m✓[39;22m[90m [39m[90ma crash after the user was made but before the file was written is repaired[39m[90m                                 [39m [90m0.67s[39m  
+  [32;1m✓[39;22m[90m [39m[90monly a warehouse still being provisioned can be created, and only under its standard name[39m[90m                   [39m [90m0.58s[39m  
+  [32;1m✓[39;22m[90m [39m[90mdrop removes the schema, the user and the password, and only for an archived or unfinished warehouse[39m[90m        [39m [90m0.58s[39m  
+  [32;1m✓[39;22m[90m [39m[90mthe default warehouse is never dropped, nor a schema outside the standard naming[39m[90m                            [39m [90m0.74s[39m  
+  [32;1m✓[39;22m[90m [39m[90madopting the default warehouse renames the instance's schema, keeping every table, row and foreign key[39m[90m      [39m [90m0.64s[39m  
+  [32;1m✓[39;22m[90m [39m[90madopt finishes a rename that stopped before the control row was updated[39m[90m                                     [39m [90m0.62s[39m  
+  [32;1m✓[39;22m[90m [39m[90madopt refuses to rename a schema that is not the instance's own, or to guess between two with data[39m[90m          [39m [90m0.81s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mthe provisioner answers commands from the control schema, and re-checks them against the warehouse row[39m[90m      [39m [90m1.77s[39m  
+  [32;1m✓[39;22m[90m [39m[90ma command left running by a provisioner that stopped is run again[39m[90m                                           [39m [90m0.91s[39m  
+  [32;1m✓[39;22m[90m [39m[90minstance:migrate asks nothing of the provisioner outside Docker[39m[90m                                             [39m [90m0.50s[39m  
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ProvisionerTest[22m [90m>[39m a new warehouse gets its schema, a user of its own and a password file       
+[39;1m  Failed asserting that false is true.[39;22m
+
+  at [32mtests\Feature\ProvisionerTest.php[39m:[32m83[39m
+     79▕ 
+     80▕     $done = $this->provisioner->create($warehouse);
+     81▕ 
+     82▕     expect($this->provisioner->schemaExists($warehouse->schema_name))->toBeTrue()
+  ➜  83▕         ->and(($this->userExists)($warehouse))->toBeTrue()
+     84▕         ->and(is_readable($warehouse->secretsPath('db_password')))->toBeTrue()
+     85▕         ->and(implode(' ', $done))->toContain('created schema');
+     86▕ 
+     87▕     $pdo = ($this->connectAs)($warehouse);
+
+  [33m1   [39m[39;1mtests\Feature\ProvisionerTest.php[39;22m:[39;1m83[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ProvisionerTest[22m [90m>[39m provisioning twice keeps the password, and repairs a user w… [41;1m PDOException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1396 Operation ALTER USER failed for 'ri_9st6587z'@'localhost'[39;22m
+
+  at [32mtests\Feature\ProvisionerTest.php[39m:[32m131[39m
+    127▕     $warehouse = ($this->newWarehouse)();
+    128▕     $this->provisioner->create($warehouse);
+    129▕     $password = file_get_contents($warehouse->secretsPath('db_password'));
+    130▕ 
+  ➜ 131▕     $this->admin->exec("ALTER USER 'ri_".strtolower($warehouse->id)."'@'localhost' IDENTIFIED BY 'something else'");
+    132▕     $again = $this->provisioner->create($warehouse);
+    133▕ 
+    134▕     expect(file_get_contents($warehouse->secretsPath('db_password')))->toBe($password)
+    135▕         ->and($again)->not->toContain('wrote its database password file');
+
+  [33m1   [39m[39;1mtests\Feature\ProvisionerTest.php[39;22m:[39;1m131[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ProvisionerTest[22m [90m>[39m the provisioner answers commands from the control schema, and re-checks t…   
+[39;1m  Failed asserting that false is true.[39;22m
+
+  at [32mtests\Feature\ProvisionerTest.php[39m:[32m252[39m
+    248▕     expect($goodCommand->refresh()->status)->toBe('done')
+    249▕         ->and($badCommand->refresh()->status)->toBe('failed')
+    250▕         ->and($badCommand->message)->toContain('not waiting to be provisioned')
+    251▕         ->and($unknown->refresh()->status)->toBe('failed')
+  ➜ 252▕         ->and(($this->userExists)($good))->toBeTrue()
+    253▕         ->and(($this->userExists)($bad))->toBeFalse();
+    254▕ });
+    255▕ 
+    256▕ test('a command left running by a provisioner that stopped is run again', function () {
+
+  [33m1   [39m[39;1mtests\Feature\ProvisionerTest.php[39;22m:[39;1m252[39;22m
+
+
+  [90mTests:[39m    [31;1m3 failed[39;22m[90m,[39m[39m [39m[32;1m11 passed[39;22m[90m (48 assertions)[39m
+  [90mDuration:[39m [39m26.77s[39m
+

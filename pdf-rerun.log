@@ -1,0 +1,45 @@
+﻿// This file is part of the Relief Inventory Project (https://reliefinventory.app)
+// Licensed under the GNU GPL v. 3. See LICENSE.md for details
+
+// Verbatim copy of the Laravel 13 framework default (vendor/laravel/framework/src/Illuminate/Translation/lang/en).
+// Present so trans() never returns raw keys when the app-level lang/ tree takes precedence.
+
+// This file is part of the Relief Inventory Project (https://reliefinventory.app)
+// Licensed under the GNU GPL v. 3. See LICENSE.md for details
+
+// Verbatim copy of the Laravel 13 framework default (vendor/laravel/framework/src/Illuminate/Translation/lang/en).
+// Present so trans() never returns raw keys when the app-level lang/ tree takes precedence.
+
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\PrintDocumentTest[39m
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('inventory-report', 'view-r[39m[90m…[39m [90m25.84s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('outstanding-orders', 'view-[39m[90m…[39m [90m4.00s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('unfulfilled-requests', 'vie[39m[90m…[39m [90m4.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('sitrep', 'view-sitrep')[39m[90m     [39m [90m4.28s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('order-form', 'manage-orders[39m[90m…[39m [90m2.60s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-receiving', 'general-a[39m[90m…[39m [90m2.67s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-donation-offers', 'gen[39m[90m…[39m [90m2.78s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-sorting', 'general-acc[39m[90m…[39m [90m2.45s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-inventory-movement', '[39m[90m…[39m [90m2.53s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-order-entry', 'general[39m[90m…[39m [90m2.49s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-order-filling', 'gener[39m[90m…[39m [90m2.90s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-shipping', 'general-ac[39m[90m…[39m [90m2.48s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-items', 'general-acces[39m[90m…[39m [90m2.85s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-people', 'general-acce[39m[90m…[39m [90m2.70s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery parameterless report renders through the registry and queues a job with ('help-all', 'general-access'[39m[90m…[39m [90m3.80s[39m  
+  [32;1m✓[39;22m[90m [39m[90ma pallet label is queued on a large-label printer[39m[90m                                                           [39m [90m2.99s[39m  
+  [32;1m✓[39;22m[90m [39m[90mpreprint labels only include unassigned R pallets[39m[90m                                                           [39m [90m4.83s[39m  
+  [32;1m✓[39;22m[90m [39m[90ma document only goes to a printer with matching media[39m[90m                                                       [39m [90m4.42s[39m  
+  [32;1m✓[39;22m[90m [39m[90minactive, untyped, and unsited printers are refused[39m[90m                                                         [39m [90m5.78s[39m  
+  [32;1m✓[39;22m[90m [39m[90mprinting needs print-documents and the document's own permission[39m[90m                                            [39m [90m3.98s[39m  
+  [32;1m✓[39;22m[90m [39m[90mprinting requires a signed-in user[39m[90m                                                                          [39m [90m0.50s[39m  
+  [32;1m✓[39;22m[90m [39m[90munknown documents and bad params are validation errors[39m[90m                                                      [39m [90m5.87s[39m  
+  [32;1m✓[39;22m[90m [39m[90ma builder abort surfaces its status and leaves no job or file behind[39m[90m                                        [39m [90m2.40s[39m  
+  [32;1m✓[39;22m[90m [39m[90mcopies are stored and an offline server still accepts the job with a warning[39m[90m                                [39m [90m2.91s[39m  
+  [32;1m✓[39;22m[90m [39m[90mrequested_by is the signed-in user, never request input[39m[90m                                                     [39m [90m3.19s[39m  
+  [32;1m✓[39;22m[90m [39m[90mevery registry document declares a known media and a title[39m[90m                                                  [39m [90m0.70s[39m  
+  [31;1m⨯[39;22m[90m [39m[90ma BOL for a filled order is queued on a report printer[39m[90m                                                      [39m [90m2.90s[39m  
+  [32;1m✓[39;22m[90m [39m[90ma BOL for an order that is not yet filled is refused with 409 and queues nothing[39m[90m                            [39m [90m2.76s[39m  
+  [32;1m✓[39;22m[90m [39m[90mpick sheets for several orders are queued as one job[39m[90m                                                        [39m [90m3.29s[39m  
+  [32;1m✓[39;22m[90m [39m[90mthe printer list offers only usable printers, filtered by media, with status[39m[90m                                [39m [90m3.86s[39m  
+  [32;1m✓[39;22m[90m [39m[90mthe printer list rejects unknown media and requires print-documents[39m[90m                                         [39m [90m3.04s[39m  

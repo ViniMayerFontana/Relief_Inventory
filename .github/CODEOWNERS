@@ -1,0 +1,5 @@
+# Exige sua revisão antes de qualquer merge nesses caminhos
+Dockerfile @ViniMayerFontana
+docker-compose*.yml @ViniMayerFontana
+.github/ @ViniMayerFontana
+database/migrations/ @ViniMayerFontana

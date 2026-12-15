@@ -2,7 +2,10 @@
 
 namespace Tests;
 
+use App\Models\Control\Warehouse;
 use App\Services\DatabaseTools;
+use App\Services\Warehouses\WarehouseContext;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 
 /**
@@ -21,6 +24,21 @@ class SchemaSnapshot
         $path = self::path();
 
         return ['--force' => true] + (is_file($path) ? ['--schema-path' => $path] : []);
+    }
+
+    /** Roll the test's transactions back, put the warehouse context back (a restore may
+        have forgotten or re-pointed it), then wipe and rebuild the main schema. Safe
+        mid-test or in an afterEach, on any environment. */
+    public static function fresh(): void
+    {
+        if (method_exists($case = test(), 'rollBackTransactedConnections')) {
+            $case->rollBackTransactedConnections();
+        }
+        $context = app(WarehouseContext::class);
+        $context->switchTo($context->has()
+            ? ($context->current()->fresh() ?? $context->current())
+            : Warehouse::default());
+        Artisan::call('migrate:fresh', self::freshOptions());
     }
 
     public static function saveIfMissing(): void

@@ -1,6 +1,6 @@
 <?php
 
-// MULTI_WAREHOUSE.md §7: a warehouse's own database user, the provisioner that makes it, and the guarantee that the user
+// MULTI_WAREHOUSE.md Â§7: a warehouse's own database user, the provisioner that makes it, and the guarantee that the user
 // reaches only its own schema. Uses the provisioning test user from dev/TESTING.md (it can create users and
 // manages only schemas named test_reliefinventory*); everything the tests create is dropped again.
 
@@ -22,7 +22,7 @@ beforeEach(function () {
     $this->prefix = 'test_reliefinventory_prov'.bin2hex(random_bytes(2));
     config(['warehouses.provisioning' => [
         'admin_user' => 'ri_test_provisioner', 'admin_password' => 'ri_test_provisioner', 'admin_password_file' => '/nonexistent',
-        'schema_prefix' => $this->prefix, 'user_host' => 'localhost', 'max_user_connections' => 7,
+        'schema_prefix' => $this->prefix, 'user_host' => '%', 'max_user_connections' => 7,
     ] + config('warehouses.provisioning')]);
     $this->provisioner = new Provisioner($this->admin);
     $this->made = [];
@@ -39,7 +39,8 @@ beforeEach(function () {
     // Whether the warehouse's database user exists. The test provisioner can't read mysql.user, so ask it to make the user:
     // that fails only when it is already there (and the test then removes what it made).
     $this->userExists = function (Warehouse $warehouse) {
-        $account = "'".Provisioner::userName($warehouse)."'@'localhost'";
+        $host = config('warehouses.provisioning.user_host');
+        $account = "'".Provisioner::userName($warehouse)."'@'{$host}'";
         try {
             $this->admin->exec("CREATE USER {$account}");
             $this->admin->exec("DROP USER {$account}");
@@ -66,7 +67,7 @@ afterEach(function () {
     foreach ($this->made ?? [] as $warehouse) {
         $this->admin->exec('DROP DATABASE IF EXISTS `'.$warehouse->schema_name.'`');
         $this->admin->exec('DROP DATABASE IF EXISTS `'.Provisioner::standardSchemaName($warehouse->id).'`');
-        $this->admin->exec("DROP USER IF EXISTS 'ri_".strtolower($warehouse->id)."'@'localhost'");
+        $this->admin->exec("DROP USER IF EXISTS 'ri_".strtolower($warehouse->id)."'@'".config('warehouses.provisioning.user_host')."'");
         File::deleteDirectory($warehouse->secretsPath());
     }
     if (isset($this->admin)) {
@@ -128,7 +129,7 @@ test('provisioning twice keeps the password, and repairs a user whose password h
     $this->provisioner->create($warehouse);
     $password = file_get_contents($warehouse->secretsPath('db_password'));
 
-    $this->admin->exec("ALTER USER 'ri_".strtolower($warehouse->id)."'@'localhost' IDENTIFIED BY 'something else'");
+    $this->admin->exec("ALTER USER 'ri_".strtolower($warehouse->id)."'@'".config('warehouses.provisioning.user_host')."' IDENTIFIED BY 'something else'");
     $again = $this->provisioner->create($warehouse);
 
     expect(file_get_contents($warehouse->secretsPath('db_password')))->toBe($password)

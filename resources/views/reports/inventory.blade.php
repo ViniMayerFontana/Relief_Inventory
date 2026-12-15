@@ -98,7 +98,7 @@
 <body>
     <h1>{{ __("commons.text.inventory_report") }}</h1>
     <div class="subtitle">
-        {{ config('app.name') }} &mdash; {{ __('reports.Inventory.text.subtitle', ['date' => __('reports.generated_at', ['date' => $generatedAt->translatedFormat(app()->getLocale() === 'pt_BR' ? 'j \d\e F \d\e Y \à\s H:i T' : 'F j, Y \a\t g:i A T')]) }}
+        {{ config('app.name') }} &mdash; {{ __('reports.Inventory.text.subtitle', ['date' => __('reports.generated_at', ['date' => $generatedAt->translatedFormat(app()->getLocale() === 'pt_BR' ? 'j \d\e F \d\e Y \à\s H:i T' : 'F j, Y \a\t g:i A T')])]) }}
     </div>
 
     @foreach($records->groupBy('category') as $category => $rows)

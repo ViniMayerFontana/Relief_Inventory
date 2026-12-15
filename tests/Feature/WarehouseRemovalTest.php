@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 
-// MULTI_WAREHOUSE.md §6: archiving and removing a warehouse. The account rules and the guards run against plain rows; the removal
+// MULTI_WAREHOUSE.md Â§6: archiving and removing a warehouse. The account rules and the guards run against plain rows; the removal
 // itself runs against a real provisioned warehouse (needs the provisioning test user of dev/TESTING.md; skips without it).
 
 use App\Models\Accounts\Account;
@@ -126,7 +126,7 @@ test('a real warehouse is removed completely: final backup, schema, user, files,
     }
     config(['warehouses.provisioning' => [
         'admin_user' => 'ri_test_provisioner', 'admin_password' => 'ri_test_provisioner', 'admin_password_file' => '/nonexistent',
-        'schema_prefix' => 'test_reliefinventory_rm'.bin2hex(random_bytes(2)), 'user_host' => 'localhost', 'max_user_connections' => 7,
+        'schema_prefix' => 'test_reliefinventory_rm'.bin2hex(random_bytes(2)), 'user_host' => '%', 'max_user_connections' => 7,
     ] + config('warehouses.provisioning')]);
 
     $creator = app(WarehouseCreator::class);

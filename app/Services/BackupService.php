@@ -314,14 +314,16 @@ class BackupService
                     if ($file->isLink()) {
                         return false;
                     }
-                    $relative = substr($file->getPathname(), strlen($root) + 1);
+                    $relative = str_replace('\\', '/', substr($file->getPathname(), strlen($root) + 1));
 
                     return ! in_array($relative, $excluded, true) && ! in_array($file->getFilename(), self::NEVER_INCLUDE, true);
                 }
             ));
             foreach ($iterator as $file) {
                 if ($file->isFile()) {
-                    yield ['path' => "{$label}/".substr($file->getPathname(), strlen($root) + 1), 'source' => $file->getPathname()];
+                    // Zip entry paths are always forward-slashed, whatever the host OS uses.
+                    $relative = str_replace('\\', '/', substr($file->getPathname(), strlen($root) + 1));
+                    yield ['path' => "{$label}/".$relative, 'source' => $file->getPathname()];
                 }
             }
         }

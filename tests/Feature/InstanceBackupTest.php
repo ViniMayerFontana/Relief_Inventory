@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 
-// MULTI_WAREHOUSE.md §11: the whole-instance backup and restore, against real schemas and the provisioning test user of
+// MULTI_WAREHOUSE.md Â§11: the whole-instance backup and restore, against real schemas and the provisioning test user of
 // dev/TESTING.md (skips without it). The restore test points the control and accounts connections at schemas of its own
 // first, because a restore drops what it finds.
 
@@ -35,7 +35,7 @@ beforeEach(function () {
     config([
         'warehouses.provisioning' => [
             'admin_user' => 'ri_test_provisioner', 'admin_password' => 'ri_test_provisioner', 'admin_password_file' => '/nonexistent',
-            'schema_prefix' => 'test_reliefinventory_ib'.bin2hex(random_bytes(2)), 'user_host' => 'localhost', 'max_user_connections' => 7,
+            'schema_prefix' => 'test_reliefinventory_ib'.bin2hex(random_bytes(2)), 'user_host' => '%', 'max_user_connections' => 7,
         ] + config('warehouses.provisioning'),
         'backup.dir' => $this->tmp.'/out',
     ]);
@@ -244,7 +244,7 @@ test('a disaster restore from an automatic zip needs only the printed recovery k
     $pair = app(InstanceRecoveryKeys::class)->generate('admin@example.org');
     $zip = app(InstanceBackupService::class)->create($this->tmp.'/zips', 'scheduled-daily', true, null)['path'];
     $file = $this->tmp.'/recovery-key.txt';
-    file_put_contents($file, "RELIEF INVENTORY — RECOVERY KEY\n\nRecovery key:\n  {$pair['private']}\n\nKeep it safe.\n");   // the downloaded file, as it is
+    file_put_contents($file, "RELIEF INVENTORY â€” RECOVERY KEY\n\nRecovery key:\n  {$pair['private']}\n\nKeep it safe.\n");   // the downloaded file, as it is
 
     wipeInstance($this, [$one, $two]);
     $result = app(InstanceBackupService::class)->restore($zip, null, false, null, null, file_get_contents($file));

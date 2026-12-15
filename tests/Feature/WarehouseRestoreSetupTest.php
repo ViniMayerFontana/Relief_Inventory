@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 
-// MULTI_WAREHOUSE.md §7/§11: a backup restored into a warehouse awaiting its setup code, against a real schema and database user
+// MULTI_WAREHOUSE.md Â§7/Â§11: a backup restored into a warehouse awaiting its setup code, against a real schema and database user
 // (needs the provisioning test user of dev/TESTING.md; skips without it). Restoring really wipes and reloads that warehouse's
 // schema, which is why it can't use the shared wrapped test warehouse.
 
@@ -34,7 +34,7 @@ beforeEach(function () {
     config([
         'warehouses.provisioning' => [
             'admin_user' => 'ri_test_provisioner', 'admin_password' => 'ri_test_provisioner', 'admin_password_file' => '/nonexistent',
-            'schema_prefix' => 'test_reliefinventory_rs'.bin2hex(random_bytes(2)), 'user_host' => 'localhost', 'max_user_connections' => 7,
+            'schema_prefix' => 'test_reliefinventory_rs'.bin2hex(random_bytes(2)), 'user_host' => '%', 'max_user_connections' => 7,
         ] + config('warehouses.provisioning'),
         'backup.dir' => $this->tmp.'/out',
         'backup.upload_chunk_bytes' => 50_000,

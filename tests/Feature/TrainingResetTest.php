@@ -1,9 +1,9 @@
-<?php
+﻿<?php
 
 // This file is part of the Relief Inventory Project (https://reliefinventory.app)
 // Licensed under the GNU GPL v. 3. See LICENSE.md for details
 
-// Resetting a training warehouse (MULTI_WAREHOUSE.md §12): save a class archive, then rebuild that one warehouse from its seed. The
+// Resetting a training warehouse (MULTI_WAREHOUSE.md Â§12): save a class archive, then rebuild that one warehouse from its seed. The
 // gates run against the shared test warehouse; the rebuild itself runs against a real provisioned training warehouse (it
 // needs the provisioning test user of dev/TESTING.md and skips without it).
 
@@ -106,7 +106,7 @@ test('a reset rebuilds that one warehouse from its seed and keeps its people, ce
     }
     config(['warehouses.provisioning' => [
         'admin_user' => 'ri_test_provisioner', 'admin_password' => 'ri_test_provisioner', 'admin_password_file' => '/nonexistent',
-        'schema_prefix' => 'test_reliefinventory_tr'.bin2hex(random_bytes(2)), 'user_host' => 'localhost', 'max_user_connections' => 7,
+        'schema_prefix' => 'test_reliefinventory_tr'.bin2hex(random_bytes(2)), 'user_host' => '%', 'max_user_connections' => 7,
     ] + config('warehouses.provisioning')]);
 
     $creator = app(WarehouseCreator::class);

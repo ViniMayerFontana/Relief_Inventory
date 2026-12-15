@@ -217,5 +217,8 @@ test('the detached run is started with the configured php binary, not the web se
 
     expect(app(SimulationRun::class)->start(30, 50, 1, 0))->toBeTrue();
 
-    Process::assertRan(fn ($p) => str_contains($p->command, "'/usr/local/bin/php-cli-test' artisan simulate:warehouse") && ! str_contains($p->command, PHP_BINARY.' artisan'));
+    // escapeshellarg quotes with single quotes on POSIX and double quotes on Windows.
+    Process::assertRan(fn ($p) => str_contains($p->command, 'php-cli-test')
+        && str_contains($p->command, 'artisan simulate:warehouse')
+        && ! str_contains($p->command, PHP_BINARY.' artisan'));
 });

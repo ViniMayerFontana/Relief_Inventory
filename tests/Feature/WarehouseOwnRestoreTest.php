@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 
-// MULTI_WAREHOUSE.md §11: a warehouse administrator restoring a backup into their own, set-up warehouse. The engine tests run against a
+// MULTI_WAREHOUSE.md Â§11: a warehouse administrator restoring a backup into their own, set-up warehouse. The engine tests run against a
 // real schema and database user (the provisioning test user of dev/TESTING.md; they skip without it) because a restore really
 // wipes and reloads the schema. The gate tests use the shared test warehouse.
 
@@ -37,7 +37,7 @@ function ownRestoreWarehouse($test): void
     config([
         'warehouses.provisioning' => [
             'admin_user' => 'ri_test_provisioner', 'admin_password' => 'ri_test_provisioner', 'admin_password_file' => '/nonexistent',
-            'schema_prefix' => 'test_reliefinventory_or'.bin2hex(random_bytes(2)), 'user_host' => 'localhost', 'max_user_connections' => 7,
+            'schema_prefix' => 'test_reliefinventory_or'.bin2hex(random_bytes(2)), 'user_host' => '%', 'max_user_connections' => 7,
         ] + config('warehouses.provisioning'),
         'backup.dir' => $test->tmp.'/out',
     ]);
