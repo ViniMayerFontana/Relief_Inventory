@@ -9,6 +9,7 @@ conventions an agent must always have loaded and points back here.
 | Find the code for a feature | [CODE_MAP.md](CODE_MAP.md) |
 | Build and run from source; update a bare-metal install by hand | [BUILDING.md](BUILDING.md) |
 | Run tests; the disposable test database | [TESTING.md](TESTING.md) |
+| Understand the integration-test suites (smoke/quick/heavy), the Windows Docker-bridge setup and past incident causes | [notes/INTEGRATION_TESTS.md](notes/INTEGRATION_TESTS.md) |
 | Cut a release (version, tag, Docker image, desktop apps, R Station image) | [RELEASE.md](RELEASE.md) |
 | Look up a table or column | [SCHEMA.md](SCHEMA.md) (generated) |
 | Change the schema | Add a migration, then run `dev/scripts/schema-doc.sh` and commit `SCHEMA.md` with it |
@@ -34,6 +35,7 @@ systemd units; documentation lives here.
 ## Implementation notes (`notes/`)
 Read the one for the area you're changing.
 - [MULTI_WAREHOUSE_NOTES.md](notes/MULTI_WAREHOUSE_NOTES.md): context, accounts, backups/restore, self-update (rationale: [MULTI_WAREHOUSE.md](notes/MULTI_WAREHOUSE.md))
+- [INTEGRATION_TESTS.md](notes/INTEGRATION_TESTS.md): the suite pyramid, the Docker DB bridge, and every root cause that has broken the Feature suite
 - [ORDERS_AND_FILLING.md](notes/ORDERS_AND_FILLING.md): status lifecycles, filling, allocation, pick plan
 - [STOCK_AND_LOCATIONS.md](notes/STOCK_AND_LOCATIONS.md): pallet stock, Fill Pallet, adjustments, inventory labels
 - [RECEIVING.md](notes/RECEIVING.md): pallets/containers, Receiving wizard, donation offers
