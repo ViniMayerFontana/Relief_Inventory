@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Encryption\Encrypter;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Symfony\Component\Console\Exception\InvalidOptionException;
 use Tests\SchemaSnapshot;
@@ -39,7 +40,7 @@ afterEach(function () {
         SchemaSnapshot::fresh();
         $GLOBALS['restore_test_dirtied_db'] = false;
     }
-    exec('rm -rf '.escapeshellarg($this->tmp));
+    File::deleteDirectory($this->tmp);   // portable, unlike `rm -rf`
 });
 
 /** Hand-build a backup zip so malformed/hostile ones can be tested without a real database. */
@@ -554,8 +555,8 @@ test('setup:reset does nothing unless the exact phrase is typed', function () {
 
 test('setup:reset with the phrase typed returns the instance to brand new', function () {
     // The full reset rebuilds the schema twice (migrate:fresh of main + instance schemas) over the
-    // Docker bridge, slower than the suite's 120s guard; raise the ceiling just for this test.
-    set_time_limit(300);
+    // Docker bridge, slower than the suite's guard; raise the ceiling just for this test.
+    set_time_limit(600);
     $GLOBALS['restore_test_dirtied_db'] = true;
     resetWithTerminal();
     User::factory()->create(['email' => 'doomed@example.com']);

@@ -36,7 +36,7 @@ test('only short lines on finished orders count, split by why they came up short
     expect($items->keys()->all())->toBe(['Bottled Water', 'Diapers'])
         ->and($items['Bottled Water'])->toMatchArray([
             'requests' => 1, 'requested' => 50, 'filled' => 30, 'not_filled' => 20,
-            'cut_at_allocation' => 10, 'short_at_picking' => 10, 'unit' => $water->unit->abbreviation, 'category' => 'Beverages',
+            'cut_at_allocation' => 10, 'short_at_picking' => 10, 'unit' => $water->unit->name, 'category' => 'Beverages',
         ])
         ->and($items['Diapers'])->toMatchArray([
             'requests' => 1, 'requested' => 8, 'filled' => 0, 'not_filled' => 8,

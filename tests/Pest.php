@@ -46,7 +46,14 @@ pest()->extend(TestCase::class)
     // A fresh test database has no administrator, which would send every request
     // to the first-run wizard (RedirectToSetup). Treat setup as done unless a test
     // is specifically about the wizard (tests/Feature/SetupWizardTest.php).
-    ->beforeEach(fn () => SetupState::current()->update(['completed_at' => now()]))
+    // This also resets PHP's (Windows: wall-clock) execution timer, so phpunit.xml's
+    // max_execution_time guard is per test, not cumulative since process start. 600s: through
+    // the Docker DB bridge the slowest legitimate tests (simulator population, worker setup
+    // contention) run in the 150-300s range; an infinite hang still dies in 10 minutes.
+    ->beforeEach(function () {
+        set_time_limit(600);
+        SetupState::current()->update(['completed_at' => now()]);
+    })
     ->in('Feature');
 
 /*

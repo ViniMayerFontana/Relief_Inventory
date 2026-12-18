@@ -14,8 +14,11 @@ use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
 
 // The simulator needs what a finished first-run wizard leaves behind: the seeded catalog and an administrator.
+// The population below runs thousands of inserts through the (Docker-bridged) database: minutes
+// under parallel-worker contention, so this file lifts the suite's per-test time guard.
 function setUpEmptyInstance(): void
 {
+    set_time_limit(1500);
     Storage::fake('local');
     app(FirstRunService::class)->ensureEssentialData();
     app(FirstRunService::class)->createAdministrator('sim-admin@example.com', 'a-good-password-123', 'Sim', 'Admin');

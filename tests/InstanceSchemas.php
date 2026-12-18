@@ -60,6 +60,11 @@ class InstanceSchemas
         // instance key where it should use the warehouse's (or the other way round) fails a test.
         $warehouse->writeKey('base64:'.base64_encode(Encrypter::generateKey(config('app.cipher'))));
         File::ensureDirectoryExists($warehouse->storagePath());
+        // Mark the folder fresh: control schemas persist between runs, so this worker's warehouse
+        // folder can predate today's run with nothing new inside yet — and a sibling worker's
+        // pruneOldTestWarehouses() would then delete it mid-test (lastModifiedUnder sees only old
+        // files). Touching the directory itself keeps every active worker's folder out of the prune.
+        touch($warehouse->storagePath());
         self::pruneOldTestWarehouses();
 
         self::$migrated = true;
@@ -70,10 +75,27 @@ class InstanceSchemas
     {
         foreach ([config('warehouses.storage_dir'), config('warehouses.secrets_dir')] as $dir) {
             foreach (File::directories($dir) as $old) {
-                if (filemtime($old) < time() - 86400) {
-                    File::deleteDirectory($old);
+                try {
+                    if (self::lastModifiedUnder($old) < time() - 86400) {
+                        File::deleteDirectory($old);
+                    }
+                } catch (\Throwable) {
+                    // A sibling worker's prune (or the touch above) removed it between listing
+                    // and acting: already gone, which is all this wanted.
                 }
             }
         }
+    }
+
+    /** The newest mtime anywhere in the tree (or the folder's own, when it is empty). */
+    private static function lastModifiedUnder(string $dir): int
+    {
+        $newest = (int) @filemtime($dir);
+
+        foreach (File::allFiles($dir) as $file) {
+            $newest = max($newest, (int) $file->getMTime());
+        }
+
+        return $newest;
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-         bootstrap="vendor/autoload.php"
+         bootstrap="tests/bootstrap.php"
          colors="true"
 >
     <testsuites>
@@ -10,6 +10,30 @@
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
+        </testsuite>
+        <!-- Quick: everything except the backup/restore/provisioning monsters, for the dev loop
+             (npm run test:quick). Heavy: those monsters, which dump and restore real schemas and
+             run minutes each (npm run test:heavy). Feature still runs both, in one go. -->
+        <testsuite name="Quick">
+            <directory>tests/Feature</directory>
+            <exclude>tests/Feature/InstanceBackupTest.php</exclude>
+            <exclude>tests/Feature/RestoreTest.php</exclude>
+            <exclude>tests/Feature/TrainingResetTest.php</exclude>
+            <exclude>tests/Feature/WarehouseSimulatorTest.php</exclude>
+            <exclude>tests/Feature/WarehouseCreateTest.php</exclude>
+            <exclude>tests/Feature/WarehouseOwnRestoreTest.php</exclude>
+            <exclude>tests/Feature/WarehouseRemovalTest.php</exclude>
+            <exclude>tests/Feature/WarehouseRestoreSetupTest.php</exclude>
+        </testsuite>
+        <testsuite name="Heavy">
+            <file>tests/Feature/InstanceBackupTest.php</file>
+            <file>tests/Feature/RestoreTest.php</file>
+            <file>tests/Feature/TrainingResetTest.php</file>
+            <file>tests/Feature/WarehouseSimulatorTest.php</file>
+            <file>tests/Feature/WarehouseCreateTest.php</file>
+            <file>tests/Feature/WarehouseOwnRestoreTest.php</file>
+            <file>tests/Feature/WarehouseRemovalTest.php</file>
+            <file>tests/Feature/WarehouseRestoreSetupTest.php</file>
         </testsuite>
     </testsuites>
     <source>

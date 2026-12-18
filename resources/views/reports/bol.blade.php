@@ -140,7 +140,7 @@
 </head>
 <body>
     <h1>{{ __("reports.Bol.text.bill_of_lading") }}</h1>
-    <div class="subtitle">{{ $order->bol_number }} &mdash; {{ __('reports.Bol.text.order_number', { p0: $order->id }) }}</div>
+    <div class="subtitle">{{ $order->bol_number }} &mdash; {{ __('reports.Bol.text.order_number', ['p0' => $order->id]) }}</div>
 
     <div class="section">
         <h2>{{ __("commons.text.shipment") }}</h2>

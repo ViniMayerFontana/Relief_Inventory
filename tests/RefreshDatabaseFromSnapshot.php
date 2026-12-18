@@ -3,7 +3,6 @@
 namespace Tests;
 
 use App\Console\Commands\InstanceMigrate;
-use Illuminate\Database\DatabaseTransactionsManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
 
@@ -50,7 +49,7 @@ trait RefreshDatabaseFromSnapshot
 
         $connections = $this->connectionsToTransact();
 
-        $this->app->instance('db.transactions', $transactionsManager = new DatabaseTransactionsManager($connections));
+        $this->app->instance('db.transactions', $transactionsManager = new InlineAfterCommitTransactionsManager);
 
         foreach ($connections as $name) {
             $connection = $database->connection($name);

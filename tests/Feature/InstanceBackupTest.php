@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 // MULTI_WAREHOUSE.md Â§11: the whole-instance backup and restore, against real schemas and the provisioning test user of
 // dev/TESTING.md (skips without it). The restore test points the control and accounts connections at schemas of its own
@@ -23,6 +23,9 @@ use Illuminate\Support\Facades\Hash;
 use Tests\SchemaSnapshot;
 
 beforeEach(function () {
+    // Each test backs up and restores every schema through the (Docker-bridged) client binaries:
+    // minutes, not seconds. The suite's 300s guard would otherwise fail them mid-flight.
+    set_time_limit(900);
     $base = config('database.connections.'.config('warehouses.provisioning.base_connection'));
     try {
         $this->admin = new PDO("mysql:host={$base['host']};port={$base['port']}", 'ri_test_provisioner', 'ri_test_provisioner', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
@@ -51,14 +54,14 @@ afterEach(function () {
     app(WarehouseContext::class)->switchTo(Warehouse::default());
     foreach ($this->created as $warehouse) {
         $this->admin->exec('DROP DATABASE IF EXISTS `'.$warehouse['schema'].'`');
-        $this->admin->exec("DROP USER IF EXISTS 'ri_".strtolower($warehouse['id'])."'@'localhost'");
+        $this->admin->exec('DROP USER IF EXISTS \'ri_'.strtolower($warehouse['id'])."'@'".config('warehouses.provisioning.user_host')."'");
         File::deleteDirectory(config('warehouses.secrets_dir').'/'.$warehouse['id']);
         File::deleteDirectory(config('warehouses.storage_dir').'/'.$warehouse['id']);
     }
     foreach ($this->extraSchemas ?? [] as $schema) {
         $this->admin->exec("DROP DATABASE IF EXISTS `{$schema}`");
     }
-    exec('rm -rf '.escapeshellarg($this->tmp));
+    File::deleteDirectory($this->tmp);   // portable, unlike `rm -rf`
 });
 
 test('an instance backup is one zip of every schema, with the keys encrypted and no keys without a passphrase', function () {
@@ -108,7 +111,7 @@ function wipeInstance($test, array $warehouses): void
 {
     foreach ($warehouses as $w) {
         $test->admin->exec('DROP DATABASE `'.$w->schema_name.'`');
-        $test->admin->exec("DROP USER 'ri_".strtolower($w->id)."'@'localhost'");
+        $test->admin->exec("DROP USER 'ri_".strtolower($w->id)."'@'".config('warehouses.provisioning.user_host')."'");
         File::deleteDirectory($w->secretsPath());
         File::deleteDirectory(dirname($w->storagePath()));
     }

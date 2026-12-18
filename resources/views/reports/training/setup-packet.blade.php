@@ -49,7 +49,7 @@
     @endphp
 
     <h1>{{ __("reports.Training.SetupPacket.text.training_setup_packet") }}</h1>
-    <div class="subtitle">{{ config('app.name') }} — {{ __('reports.Training.SetupPacket.text.prepared_date', ['date' => CarbonCarbon::parse($summary['prepared_at'])->translatedFormat(app()->getLocale() === 'pt_BR' ? 'j \d\e F \d\e Y \à\s H:i' : 'F j, Y g:i A')]) }}
+    <div class="subtitle">{{ config('app.name') }} — {{ __('reports.Training.SetupPacket.text.prepared_date', ['date' => \Carbon\Carbon::parse($summary['prepared_at'])->translatedFormat(app()->getLocale() === 'pt_BR' ? 'j \d\e F \d\e Y \à\s H:i' : 'F j, Y g:i A')]) }}
 — {{ __('reports.Training.SetupPacket.text.scanned_summary', ['p0' => $summary['products']['units'], 'p1' => $summary['products']['distinct']]) }}
 
     @foreach ($summary['warnings'] ?? [] as $warning)

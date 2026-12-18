@@ -30,7 +30,7 @@
 @foreach ($sheets as $sheet)
     <div class="sheet">
         <h1>{{ __('reports.Training.TeamSheet.text.team_activity_sheet', ['p0' => $sheet['team']]) }}</h1>
-        <div class="subtitle">{{ __('reports.Training.TeamSheet.text.subtitle', ['p0' => AppSupportTrainingGuide::SEGMENT_MINUTES]) }}</div>
+        <div class="subtitle">{{ __('reports.Training.TeamSheet.text.subtitle', ['p0' => \App\Support\TrainingGuide::SEGMENT_MINUTES]) }}</div>
 
         <div class="box">
             <strong>{{ __("commons.text.logging_in") }}</strong> on a station's tablet, tap your name, choose Team {{ $sheet['team'] }}, and tap Start.

@@ -97,7 +97,7 @@
 <body>
     <h1>{{ __("reports.Orders.text.header_name") }}</h1>
     <div class="subtitle">
-        {{ config('app.name') }} &mdash; {{ __('reports.Orders.text.subtitle', ['date' => __('reports.generated_at', ['date' => $generatedAt->translatedFormat(app()->getLocale() === 'pt_BR' ? 'j \d\e F \d\e Y \à\s H:i T' : 'F j, Y \a\t g:i A T')]) }}
+        {{ config('app.name') }} &mdash; {{ __('reports.Orders.text.subtitle', ['date' => __('reports.generated_at', ['date' => $generatedAt->translatedFormat(app()->getLocale() === 'pt_BR' ? 'j \d\e F \d\e Y \à\s H:i T' : 'F j, Y \a\t g:i A T')])]) }}
     </div>
 
     <table>
