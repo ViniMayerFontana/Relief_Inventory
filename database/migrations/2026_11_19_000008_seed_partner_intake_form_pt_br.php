@@ -16,14 +16,20 @@ use Illuminate\Database\Migrations\Migration;
  * `slug` é técnico (casa o down) e preserva o valor EN — sem referência em
  * código fora da própria migration (verificado por grep em app/, tests/ e
  * resources/js).
+ *
+ * Idempotente: instâncias que já aplicaram o seed EN legado
+ * (2026_08_30_120007, hoje stub — ver o cabeçalho dele) têm o formulário
+ * localizado por `slug` (unique) e atualizado in place, com as perguntas
+ * sincronizadas por `preset_key`, em vez de um erro de chave duplicada.
  */
 return new class extends Migration
 {
     public function up(): void
     {
-        $form = Form::create([
-            'name' => 'Cadastro de organização parceira',
+        $form = Form::updateOrCreate([
             'slug' => 'partner-agency-intake',
+        ], [
+            'name' => 'Cadastro de organização parceira',
             'intro_text' => 'Obrigado pelo interesse em se tornar parceiro do nosso armazém. Este formulário '
                 .'coleta as informações necessárias para avaliar a solicitação de uma nova organização parceira. '
                 .'Preencha da forma mais completa possível — onde indicado, uma estimativa é suficiente.',
@@ -35,15 +41,18 @@ return new class extends Migration
 
         $order = 0;
         foreach (FormQuestionPreset::orderBy('order')->get() as $preset) {
-            FormQuestion::create([
+            // Sincroniza por (form_id, preset_key): atualiza a pergunta EN existente
+            // (ids estáveis, sem duplicar) e cria as que faltam.
+            FormQuestion::updateOrCreate([
                 'form_id' => $form->id,
+                'preset_key' => $preset->key,
+            ], [
                 'order' => $order++,
                 'label' => $preset->label,
                 'help_text' => $preset->help_text,
                 'type' => $preset->type,
                 'options' => $preset->options,
                 'required' => in_array($preset->key, ['org_name', 'address', 'phone', 'email'], true),
-                'preset_key' => $preset->key,
                 'target_field' => $preset->target_field,
             ]);
         }

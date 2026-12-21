@@ -12,6 +12,11 @@ use Illuminate\Support\Facades\DB;
  * `target_field`/`order` são técnicos e preservam o legado EN
  * (disabled_en/backup_en_form_question_presets.php). Roda DEPOIS da DDL de
  * 2026_08_30_120002_create_form_question_presets_table.php (mesma chain).
+ *
+ * Idempotente via upsert por `key` (unique): instâncias que já aplicaram o
+ * seed EN legado (2026_08_30_120007 e afins, hoje stubs — ver o cabeçalho
+ * deles) ganham os rótulos atualizados para pt-BR em vez de um erro de
+ * chave duplicada; instalações fresh inserem do zero.
  */
 return new class extends Migration
 {
@@ -37,16 +42,29 @@ return new class extends Migration
 
     public function up(): void
     {
+        $rows = [];
         foreach (self::PRESETS as $preset) {
             // DB::table bypasses the model's JSON cast on `options`, so encode here.
             if (array_key_exists('options', $preset)) {
                 $preset['options'] = json_encode($preset['options']);
             }
-            DB::table('form_question_presets')->insert(array_merge($preset, [
+            // Upsert exige uma única lista de colunas para todas as linhas: as
+            // opcionais (help_text/options/target_field) precisam existir em todas.
+            $rows[] = array_merge([
+                'help_text' => null,
+                'options' => null,
+                'target_field' => null,
+            ], $preset, [
                 'created_at' => now(),
                 'updated_at' => now(),
-            ]));
+            ]);
         }
+
+        // Upsert por `key` (unique): atualiza rótulos em bases que já têm o seed EN
+        // legado; insere nas fresh. `key` é a identidade técnica do preset.
+        DB::table('form_question_presets')->upsert($rows, 'key', [
+            'label', 'help_text', 'options', 'category', 'type', 'target_field', 'order', 'updated_at',
+        ]);
     }
 
     public function down(): void

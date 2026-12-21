@@ -24,8 +24,10 @@ return new class extends Migration
 
     public function up(): void
     {
-        // Mesmas colunas do legado EN (a tabela units não tem timestamps).
-        DB::table('units')->insertOrIgnore(self::UNITS);
+        // Upsert por `abbreviation` (unique): nas instâncias que já aplicaram o seed
+        // EN legado (2026_09_09_000000, hoje stub) atualiza o `name` para pt-BR;
+        // nas fresh insere. `type` permanece 'other' nos dois casos.
+        DB::table('units')->upsert(self::UNITS, 'abbreviation', ['name']);
     }
 
     public function down(): void
