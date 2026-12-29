@@ -71,6 +71,10 @@ On top of the template, when writing the issue body:
   `skills/prompt-engineering/SKILL.md`) —
   exactly one section per finding, type + horizon classified, agent assigned, sealed
   with paths, binary criteria, and validation commands.
+- **Agent Changes findings are extracted into a SEPARATE lessons-learned issue**
+  (label `lesson-learned`, sub-issue of the same epic). The separate issue's
+  Executive Summary lists only the agent rules; its Findings section contains only
+  `## Agent Changes` entries. The two issues are cross-referenced in `# Related Issues`.
 - `Actions` = concrete changes with owner and target date; the document never closes
   with open Actions — all dispatched or explicitly deferred.
 - `Do NOT`: vague lessons, individual blame, unconverted findings at epic closure.

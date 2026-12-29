@@ -46,8 +46,8 @@ sealed prompts are handed to @lead, who owns agent routing and orchestration.
   and logs/ (no requirements directory). The `wiki-ai-v2` repository itself never
   uses `.context/` — its logs live in `logs/`.
 - **Mandatory skills**:
-  - `skills/wiki-usage/SKILL.md` — Navigation, read/write rules,
-    session workflow.
+  - `skills/session-context/SKILL.md` — Session workflow and
+    `.context/session_context.md` bootstrap.
   - `skills/context-usage/SKILL.md` — `.context/` directory layout and
     maintenance rules (downstream projects only).
   - `skills/prompt-engineering/SKILL.md` — Prompt-sealing standards.

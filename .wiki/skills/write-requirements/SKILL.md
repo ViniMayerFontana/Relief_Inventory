@@ -177,6 +177,30 @@ Layers: `[API]`, `[DB]`, `[IAM]`, `[UI]`. Every table named
 `${stage}-<name>-table`, every Lambda `${stage}-<name>`, every env var named +
 Joi rule, every IAM grant explicit (no wildcards).
 
+### 5a. `[DB]` Upsert/Refresh — Idempotency Triple (mandatory)
+
+Every `[DB]` requirement with upsert or refresh semantics carries, on the same
+requirement line, all three of:
+
+- **Idempotency key** — the exact column set the write matches on
+  (e.g. `key: (source, external_id)`). A re-run with the same input MUST produce the
+  same single row — no duplicates.
+- **Never-overwritten attributes** — fields a re-write must NOT clobber when the row
+  already exists (e.g. `never-overwrite: createdAt, firstSeenAt, manualFlags`). Omit
+  only when the upsert overwrites every column, and say so explicitly
+  (`never-overwrite: none`).
+- **Staleness guard** — the condition under which an existing row may be refreshed
+  (e.g. `refresh only when fetchedAt < now() - 24h`, or `refresh only when
+  source.updatedAt > row.updatedAt`). Omit only when every write refreshes
+  unconditionally (`staleness guard: none — always refresh`).
+
+| ❌ Business/implicit | ✅ Contract-level with the triple |
+|---|---|
+| "Keep the rates table up to date" | "[DB] upsert exchange rates: key `(base, quote)`; never-overwrite `firstFetchedAt`; staleness guard: refresh only when `fetchedAt < now() - 15min`" |
+
+A `[DB]` upsert/refresh requirement missing any of the three is not handoff-ready —
+@lead rejects it before dispatch (§issue_ownership).
+
 | ❌ Business-level | ✅ Contract-level |
 |---|---|
 | "Create a user" | "POST /users — Cognito JWT — body `{email, role}` — 201 `{id, email, role, createdAt}` — 409 if exists" |
