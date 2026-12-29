@@ -108,3 +108,4 @@ temp/
 
 **/node_modules/
 /env
+.agents/

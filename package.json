@@ -21,7 +21,7 @@
         "build:offline-bundle": "rstation/build-offline-bundle.sh",
         "build:print-client": "npm --prefix print-client install && npm --prefix print-client run tauri build",
         "build:rstation": "rstation/build-image.sh",
-        "codegraph:index": "codegraph index",
+        "codegraph:sync": "codegraph sync",
         "codegraph:init": "codegraph init",
         "codegraph:query": "codegraph query",
         "codegraph:status": "codegraph status",
