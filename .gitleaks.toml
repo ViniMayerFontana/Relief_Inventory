@@ -1,0 +1,29 @@
+# Gitleaks config for Relief Inventory (`npm run sec:gitleaks`).
+#
+# Extends the built-in default rules; the allowlists below silence the repo's known
+# false positives so the scan exits 0. Revisit when the touched files change.
+#
+# Audit trail (full-history scan, 680 commits, 2026-12-29): 27 findings, all false
+# positives — see the allowlist comments for the per-file justification.
+#   - tests/Feature/UserAdminControllerTest.php (18) + tests/Feature/SetupWizardTest.php (3):
+#     throwaway fixture passwords ('TempPass-1234', 'x-secret-12345') used by RefreshDatabase
+#     tests against the disposable test database — never real credentials.
+#   - agents|wiki openapi-spec docs (6): documentation examples using the canonical
+#     truncated placeholder JWT and the RFC 4122 example UUID; the file was removed in a
+#     later wiki restructure but stays in history, so the allowlist keeps history scans clean.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known false positives (see header comment)"
+paths = [
+    '''(^|/)tests/Feature/UserAdminControllerTest\.php$''',
+    '''(^|/)tests/Feature/SetupWizardTest\.php$''',
+    '''openapi-spec\.skill\.md$''',
+]
+regexes = [
+    # documentation placeholder JWT (header only, truncated) and RFC 4122 example UUID
+    '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9''',
+    '''550e8400-e29b-41d4-a716-446655440000''',
+]
