@@ -1,0 +1,26 @@
+{
+  "name": "wiki-ai-v2",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/planck-climate/wiki-ai-v2#readme",
+  "bugs": {
+    "url": "https://github.com/planck-climate/wiki-ai-v2/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/planck-climate/wiki-ai-v2.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "validate:md": "node .agents/skills/mermaid/scripts/mermaid-tool.mjs validate",
+  "validate:agents": "node scripts/validate-agents.mjs",
+    "wiki:add": "git subtree add --prefix=wiki git@github.com:planck-climate/wiki-ai.git main --squash",
+    "wiki:pull": "git subtree pull --prefix=wiki git@github.com:planck-climate/wiki-ai.git main --squash"
+  },
+  "devDependencies": {
+    "@probelabs/maid": "0.0.29"
+  }
+}
