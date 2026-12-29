@@ -49,9 +49,15 @@ Findings are separated into two sections by the artifact the fix lands in:
 
 - `## Code Changes` — the fix lands in code, scripts, manifests, configs, or docs
   (repo artifacts; no agent behavior changes). Usually mechanical or a dev-agent task.
+  These findings stay in THIS lessons-learned issue.
 - `## Agent Changes` — the fix lands in agent profiles, skills, or orchestration
   rules (changes what an agent must do). A finding needing both goes here, listing
   the code artifact in its `<files>`.
+
+  **Agent Changes findings are extracted into a SEPARATE lessons-learned issue**
+  (label `lesson-learned`, sub-issue of the same epic). The separate issue's
+  Executive Summary lists only the agent rules; its Findings section contains only
+  `## Agent Changes` entries. Link the two issues in `# Related Issues` below.
 
 Every finding follows the lessons-learned output contract (§4a of
 `skills/prompt-engineering/SKILL.md`) so each one converts 1:1 into a feature
@@ -85,6 +91,16 @@ whole finding sealed with paths, binary criteria, and validation commands (rule 
 ### F-X<anchor> — <title> (fix|improvement, this-feature|next-features)
 <contract per the block above>
 ```
+
+# Related Issues
+
+| Issue | Kind | Link |
+|---|---|---|
+| <this issue number> | Lessons Learned — code / project improvements | #NNN |
+| <separate issue number> | Lessons Learned — agent updates | #NNN |
+
+The agent-updates issue is created as a separate sub-issue of the same epic and
+cross-referenced here. Do not merge agent findings into the code-improvements issue.
 
 # Actions
 

@@ -207,7 +207,7 @@ flowchart TD
 ```
 
 Mapa nó → seção:
-- **B** — §implementation_plan 1 (CONTEXT); wiki-usage skill é mandatório
+- **B** — §implementation_plan 1 (CONTEXT); skills mandatórios
 - **C** — §project_context (CodeScope Integration)
 - **D** — §constraints 1 (Dev Plan gate: primeiro passo, antes do código); sem aprovação
   do líder — o plano é documento de auditoria auditado no fim da task (§dev_plan_mandate
@@ -272,6 +272,14 @@ Mapa nó → seção:
   gate fails — load `.agents/skills/golang-lint/SKILL.md` first (§skills)
 - Do NOT skip `golang-how-to` (§skills) on any Go task — it is the orchestrator that
   selects the domain skills this profile depends on
+- Do NOT change a Go struct that carries a `goJsonTags` round-trip test or is backed
+  by a fixture under `src/tests/fixtures/` without doing ONE of the following —
+  silent struct drift breaks the round-trip and stales the fixture:
+  (a) list that test + fixture explicitly in the task manifest
+  (implementation plan, Files to Create/Edit), or
+  (b) hand the fixture/test sync to @tester in the final report (§final_report_format,
+  "Risks or follow-up tasks": name the test file + fixture path to sync and why).
+  A struct change with neither is an incomplete handoff — @lead rejects it.
 </do_not>
 
 <validation_commands>
@@ -288,6 +296,9 @@ Mapa nó → seção:
 - [ ] Toolchain preflight passed before the first validation run
 - [ ] Cheap formatter (`go fmt ./...`) ran on every created/edited file before reporting done
 - [ ] Incremental TODO/DONE trail maintained on the implementation plan (§session_trail)
+- [ ] Struct changes touching a `goJsonTags` round-trip test or `src/tests/fixtures/`
+      fixture are listed in the task manifest, or the sync is handed to @tester in the
+      report (§do_not)
 - [ ] QA gate exits 0 within 3 attempts; README updated
 </acceptance_criteria>
 

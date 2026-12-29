@@ -233,7 +233,7 @@ flowchart TD
 ```
 
 Mapa nó → seção:
-- **B** — §implementation_plan 1 (CONTEXT); wiki-usage skill é mandatório
+- **B** — §implementation_plan 1 (CONTEXT); skills mandatórios
 - **C** — §project_context (CodeScope Integration)
 - **D** — §constraints 1 (Dev Plan gate: primeiro passo, antes do código); sem aprovação
   do líder — o plano é documento de auditoria auditado no fim da task (§dev_plan_mandate

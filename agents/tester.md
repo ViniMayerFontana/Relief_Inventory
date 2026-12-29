@@ -205,7 +205,7 @@ flowchart TD
 ```
 
 Mapa nó → seção:
-- **B** — §implementation_plan 1 (CONTEXT); wiki-usage skill é mandatório
+- **B** — §implementation_plan 1 (CONTEXT); skills mandatórios
 - **C** — §project_context (CodeScope Integration)
 - **D** — §toolchain_preflight (error #7); MiniStack host-only → flag 🧑‍💻 para o humano
 - **E** — §constraints 1 (Test Plan gate: primeiro passo, antes dos testes); sem aprovação
@@ -287,6 +287,25 @@ Mapa nó → seção:
   (§session_trail) — the lead rejects handoffs lacking it
 </do_not>
 
+<fixture_sync_rule>
+**Fixture/test sync precedes the quality gate** — when a dev agent's report discloses a
+struct change that touches a `goJsonTags` round-trip test or a fixture under
+`src/tests/fixtures/` (§do_not of the dev profile), that fixture/test sync is YOUR task
+and it runs BEFORE @quality-gate, not after:
+
+1. On receiving the dev report, extract every named test file + fixture path; if the
+   report names none but the changed files include a fixture-backed struct, ask
+   `@lead` to confirm the affected fixtures before proceeding — never assume "no
+   fixture impact".
+2. Update fixtures and tests so they match the new struct shape: regenerate/refresh
+   fixture payloads, update round-trip assertions, keep both under the same change.
+3. Run the synced suite and confirm it is green BEFORE reporting back — the report
+   goes to `@lead` with the sync evidence (files changed, suite result), and only
+   then does the lead dispatch @quality-gate (§quality_gate_handoff of `lead.md`).
+4. A dev-reported fixture-backed struct change that reaches @quality-gate without this
+   sync is a rejected handoff — @lead reopens the task (§issue_lifecycle rule 2).
+</fixture_sync_rule>
+
 <validation_commands>
 - `cd /workspace/tests && node [test-script].mjs`
 - Unit suites: `npx jest --coverage` or `npx vitest run --coverage` (per project manifest)
@@ -299,6 +318,8 @@ Mapa nó → seção:
 - [ ] Toolchain preflight passed before the first validation run
 - [ ] `npm run format` ran on every created/edited test file before reporting done
 - [ ] Incremental TODO/DONE trail maintained on the test plan (§session_trail)
+- [ ] Fixture/test sync for any dev-reported fixture-backed struct change ran and is
+      green BEFORE the quality gate (§fixture_sync_rule)
 - [ ] CDK template asserts written from inspected `cdk synth` output, not spec prose
 - [ ] Red-green proofs verified the mutation landed before the red run
 - [ ] Test Plan precedes all test code
