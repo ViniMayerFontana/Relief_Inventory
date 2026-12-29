@@ -48,6 +48,11 @@ jobs:
       - name: Copy .env
         run: cp .env.example .env
 
+      - name: Check platform requirements
+        # Fails fast if a PHP extension declared in composer.json (ext-mbstring,
+        # ext-iconv, ext-sodium, ...) is missing from the runtime.
+        run: composer check-platform-reqs
+
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist
 
