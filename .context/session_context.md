@@ -1,6 +1,6 @@
 ---
 purpose: Session bootstrap file. A maintenance agent updates this after every 5-10 interactions. Use THIS when briefing new agents instead of the full conversation history.
-updated: [YYYY-MM-DD]
+updated: 2026-12-29
 rule: Max 250 tokens. Keep only the 3-5 most recent decisions. Regenerate periodically to stay current.
 ---
 
@@ -10,25 +10,25 @@ rule: Max 250 tokens. Keep only the 3-5 most recent decisions. Regenerate period
 
 | Field           | Value                                                   |
 | --------------- | ------------------------------------------------------- |
-| Current Epic    | [issue #NNN] — [Epic title/description]                 |
-| Current Feature | [issue #NNN] — [Feature description]                    |
-| Active Agent(s) | [List assigned agent roles or none]                     |
+| Current Epic    | "Dev environment baseline: Docker, package.json cleanup, full test run, Husky" — body staged, **NOT yet on GitHub** (403) |
+| Current Feature | 4 feature bodies staged (Docker stack · package.json trim · full Pest run · Husky) — not yet on GitHub |
+| Active Agent(s) | lead only — team registered in `.context/team.json`, nothing dispatched |
 
 ## Decisions Made This Session
 
-1. [First major decision and rationale]
-2. [Second major decision and rationale]
-3. [Third major decision and rationale]
+1. Team = lead + prompt-engineer + dev-php + dev-vuejs + tester + code-reviewer; all `instructions` → `.agents/agents/*.md` (old `wiki/agents/` paths did not resolve).
+2. Ownership: Docker stack → dev-php; full Pest run → tester (failures routed to dev-php); package.json trim → dev-vuejs; Husky → dev-vuejs, after the trim (shares `package.json`).
+3. Issues are created by `/tmp/ri-issues/create.sh` (idempotent: labels → epic → 4 sub-issues + links) once the token can write.
+4. Not switching off branch `11-integration-tests` (14 ahead of `main`) until the epic issue number exists — the epic branch is named from it.
 
 ## Last Action
 
-[Date] — [Brief summary of recent work, completed tasks, or progress. Include relevant issue/PR links if applicable.]
+2026-12-29 — `team.json` written + validated (6 agents); epic + 4 feature bodies and `create.sh` staged in `/tmp/ri-issues/`; `gh` issue/label creation returned 403.
 
 ## Carry-Forward Blockers
 
-- [Blocker 1: description]
-- [Blocker 2: description]
-- _(none if unblocked)_
+- **gh PAT is read-only for issues** on `ViniMayerFontana/Relief_Inventory` (needs `Issues: write` + `Pull requests: write`). Owner: user — rescope the fine-grained PAT or `gh auth login`; then run `bash /tmp/ri-issues/create.sh` (or ask @lead to).
+- **Docker Compose v2 plugin missing** on the host (`docker: unknown command: docker compose`) — blocks the Docker-stack feature; host operation.
 
 ---
 

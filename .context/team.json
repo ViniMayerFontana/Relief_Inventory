@@ -9,7 +9,7 @@
       "model": "glm-5.3",
       "permissionMode": "acceptEdits",
       "allowDelegation": false,
-      "instructions": "wiki/agents/lead.md"
+      "instructions": ".agents/agents/lead.md"
     },
     {
       "id": "prompt-engineer",
@@ -18,7 +18,43 @@
       "model": "glm-5.3-flash",
       "permissionMode": "acceptEdits",
       "allowDelegation": true,
-      "instructions": "wiki/agents/prompt-engineer.md"
+      "instructions": ".agents/agents/prompt-engineer.md"
+    },
+    {
+      "id": "dev-php",
+      "description": "Senior PHP/Laravel developer for the Laravel 13 backend: models, migrations, indexes, /json endpoints, queued jobs and Pest tests — TDD, dev plan first, EXPLAIN-verified queries; owns the Docker/artisan environment.",
+      "provider": "zai",
+      "model": "glm-5.3-flash",
+      "permissionMode": "acceptEdits",
+      "allowDelegation": false,
+      "instructions": ".agents/agents/dev-php.md"
+    },
+    {
+      "id": "dev-vuejs",
+      "description": "Senior Vue.js developer for the Inertia/Vue 3 frontend in resources/js and the Node toolchain (package.json, Vite, ESLint/Prettier, Husky/lint-staged) — dev plan first, four UI states, contract-first.",
+      "provider": "zai",
+      "model": "glm-5.3-flash",
+      "permissionMode": "acceptEdits",
+      "allowDelegation": false,
+      "instructions": ".agents/agents/dev-vuejs.md"
+    },
+    {
+      "id": "tester",
+      "description": "Senior QA: runs the full Pest suite and integration validation against the Docker stack, classifies failures (environment vs regression) and files bug candidates — never fixes code.",
+      "provider": "zai",
+      "model": "glm-5.3-flash",
+      "permissionMode": "acceptEdits",
+      "allowDelegation": false,
+      "instructions": ".agents/agents/tester.md"
+    },
+    {
+      "id": "code-reviewer",
+      "description": "Skill-driven change auditor: each instance loads a lead-assigned review skill and reviews the diff since a pinned fixed point; three instances form the review arena on the epic's final quality-gate PASS. Read-only.",
+      "provider": "zai",
+      "model": "glm-5.3-flash",
+      "permissionMode": "default",
+      "allowDelegation": false,
+      "instructions": ".agents/agents/code-reviewer.md"
     }
   ]
 }
