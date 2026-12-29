@@ -1,0 +1,24 @@
+{
+  "_comment": "DSH Harness Agents Registry. If team.json exists in a downstream project (.context/team.json), that configuration takes precedence over the default registry.",
+  "_instructions": "1. Load agents from the default registry by default. 2. If .context/team.json exists, load and merge it (or override with .context/team.json settings). 3. Each agent entry must have: id, description, provider, model, permissionMode, allowDelegation, instructions (path to profile file).",
+  "agents": [
+    {
+      "id": "lead",
+      "description": "Orquestra o harness: roteia epics, features e tarefas para os agentes corretos, mantém dependências, ordem de entrega e handoffs.",
+      "provider": "zai",
+      "model": "glm-5.3",
+      "permissionMode": "acceptEdits",
+      "allowDelegation": false,
+      "instructions": "wiki/profiles/dsh/agents/lead.md"
+    },
+    {
+      "id": "prompt-engineer",
+      "description": "Engenheiro sênior de prompts e especialista em containers/Docker: arquiteta soluções de containers, decompõe features em tarefas para agentes, cria prompts zero-placeholder.",
+      "provider": "zai",
+      "model": "glm-5.3-flash",
+      "permissionMode": "acceptEdits",
+      "allowDelegation": true,
+      "instructions": "wiki/profiles/dsh/agents/prompt-engineer.md"
+    }
+  ]
+}
