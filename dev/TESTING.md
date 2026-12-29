@@ -30,6 +30,14 @@ GRANT CREATE USER ON *.* TO 'ri_test_provisioner'@'localhost';
 GRANT ALL PRIVILEGES ON `test\_reliefinventory%`.* TO 'ri_test_provisioner'@'localhost' WITH GRANT OPTION;
 ```
 
+**Minimal MariaDB 11 installs (containers, Alpine).** Three gotchas found the hard way (2026-12-29, branch
+`11-integration-tests`): (1) `mariadb-install-db` creates an anonymous `''@'localhost'` account that shadows every
+`@'%'` user for local connections — drop it (`DROP USER ''@'localhost'`). (2) MariaDB 11's `PUBLIC` pseudo-account
+inherits the legacy anonymous grants (`ALL` on `test\_%` in `mysql.db`), so provisioned users gain cross-schema
+rights — `DELETE FROM mysql.db WHERE User='PUBLIC'; FLUSH PRIVILEGES;`. (3) The provisioning tests configure
+`user_host='%'`, so the base user must also exist as `reliefinventory@'%'`, not only `@localhost`. PDF tests also
+need the `weasyprint` binary **with fonts installed** (`fontconfig` alone segfaults it).
+
 The pattern grant covers every schema whose name starts with `test_reliefinventory`. When granting on one
 exact schema name, escape its underscores (`` `test\_reliefinventory\_ab12` ``): MariaDB refuses a `GRANT` on a
 name that only a wildcard pattern matches. `InstanceSchemas` refuses any schema name without "test" in it.
