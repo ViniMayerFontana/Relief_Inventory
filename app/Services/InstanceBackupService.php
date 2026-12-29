@@ -213,7 +213,11 @@ class InstanceBackupService
     {
         $admin = Provisioner::fromConfig()->pdo();
         File::ensureDirectoryExists($dest, 0750);
-        $base = 'relief-instance-'.now()->format('Ymd-His').($withFiles ? '-full' : '-database').($label ? "-{$label}" : '');
+        // The stamp is second-resolution; two backups in the same second (a double-clicked `backup-now`) would collide,
+        // so wait for the next second's name rather than refusing. Labels stay exact: pruneScheduled matches them.
+        for ($tries = 0; $tries < 30 && is_file("{$dest}/".($base = 'relief-instance-'.now()->format('Ymd-His').($withFiles ? '-full' : '-database').($label ? "-{$label}" : '')).'.zip'); $tries++) {
+            usleep(100000);
+        }
         $final = "{$dest}/{$base}.zip";
         $partial = "{$dest}/.partial-{$base}.zip";
         $work = "{$dest}/.work-".bin2hex(random_bytes(4));
